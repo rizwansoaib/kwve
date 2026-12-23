@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone & MacBook Chrome Typing — Video Engine Template</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0b0d12;
+      color: #f3f4f6;
+      margin: 0;
+    }
+    /* Custom subtle range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #232836;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #3b82f6;
+      border: 2px solid #ffffff;
+      margin-top: -5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #232836;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #3b82f6;
+      border: 2px solid #ffffff;
+    }
+    .seg-btn {
+      transition: all 0.15s ease;
+    }
+    .seg-btn[data-active="true"] {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.45);
+    }
+    .seg-btn[data-active="false"] {
+      background: transparent;
+      color: #9ca3af;
+    }
+    .seg-btn[data-active="false"]:hover {
+      color: #f3f4f6;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .stage-grid {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .swatch-btn[data-active="true"] {
+      box-shadow: 0 0 0 2px #0b0d12, 0 0 0 4px #3b82f6;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-white/10 bg-[#10131b]/90 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="7" y="2" width="10" height="20" rx="2.5"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round"></line>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white truncate">iPhone &amp; MacBook Chrome Video Engine</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerSpecBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">
+          1080×1920 • 30fps • MP4
+        </span>
+        <button id="soundToggleHeader" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition">
+          <svg id="soundIconOn" class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" class="w-3.5 h-3.5 text-gray-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"></line>
+            <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"></line>
+          </svg>
+          <span id="soundLabelHeader">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- Left Controls Sidebar -->
+    <section class="lg:col-span-5 xl:col-span-4 space-y-4">
+      <!-- Content Inputs Card -->
+      <div class="rounded-2xl bg-[#131722] border border-white/10 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">1. Scene Inputs</h2>
+          <span class="text-[11px] text-gray-500">Live updates preview</span>
+        </div>
+
+        <!-- URL Input -->
+        <div class="space-y-1.5">
+          <label for="urlInput" class="block text-xs font-medium text-gray-300">Target URL</label>
+          <div class="relative">
+            <input
+              id="urlInput"
+              type="text"
+              value="https://yourwebsite.com"
+              placeholder="https://example.com"
+              autocomplete="off"
+              spellcheck="false"
+              class="w-full rounded-xl bg-[#0c0f17] border border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25 outline-none px-3.5 py-2.5 text-sm text-white placeholder-gray-500 transition"
+            />
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            <button type="button" data-preset-url="https://yourwebsite.com" class="preset-url-btn text-[11px] px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 text-gray-300 transition">yourwebsite.com</button>
+            <button type="button" data-preset-url="https://github.com/trending" class="preset-url-btn text-[11px] px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 text-gray-300 transition">github.com/trending</button>
+            <button type="button" data-preset-url="https://stripe.com" class="preset-url-btn text-[11px] px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 text-gray-300 transition">stripe.com</button>
+          </div>
+        </div>
+
+        <!-- Optional Output Photo Upload -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="photoInput" class="block text-xs font-medium text-gray-300">Opened Page Photo <span class="text-gray-500 font-normal">(Optional)</span></label>
+            <button id="clearPhotoBtn" type="button" class="hidden text-[11px] text-rose-400 hover:text-rose-300 font-medium transition">Remove</button>
+          </div>
+          <label id="photoDropZone" for="photoInput" class="block rounded-xl border border-dashed border-white/15 hover:border-blue-500/60 bg-[#0c0f17] p-3 cursor-pointer transition group">
+            <input id="photoInput" type="file" accept="image/*" class="hidden" />
+            <div id="photoEmptyState" class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white/5 group-hover:bg-blue-500/15 flex items-center justify-center shrink-0 transition">
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-blue-400 transition" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-gray-200">Upload screenshot or output photo</p>
+                <p class="text-[11px] text-gray-500 truncate">PNG, JPG, WebP — shown after URL opens</p>
+              </div>
+            </div>
+            <div id="photoPreviewState" class="hidden flex items-center gap-3">
+              <img id="photoThumb" src="" alt="Uploaded output preview" class="w-11 h-14 object-cover rounded-lg border border-white/15 shrink-0 bg-black" />
+              <div class="min-w-0 flex-1">
+                <p id="photoFileName" class="text-xs font-medium text-white truncate">screenshot.png</p>
+                <p id="photoMeta" class="text-[11px] text-emerald-400">Loaded • Click to replace</p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Typing Speed & Backdrop -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Typing Speed</span>
+            <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0c0f17] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn speed-btn py-1.5 rounded-lg" data-speed="slow" data-active="true">Slow</button>
+              <button type="button" class="seg-btn speed-btn py-1.5 rounded-lg" data-speed="normal" data-active="false">Mid</button>
+              <button type="button" class="seg-btn speed-btn py-1.5 rounded-lg" data-speed="fast" data-active="false">Fast</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Backdrop</span>
+            <div class="flex items-center gap-2.5 h-[38px] px-1">
+              <button type="button" title="Dark Studio" class="swatch-btn w-7 h-7 rounded-full border border-white/20 transition" data-bg="dark" data-active="true" style="background: radial-gradient(circle at 30% 25%, #26314a, #090b10);"></button>
+              <button type="button" title="Studio Light" class="swatch-btn w-7 h-7 rounded-full border border-white/20 transition" data-bg="light" data-active="false" style="background: linear-gradient(135deg, #f8fafc, #dbeafe);"></button>
+              <button type="button" title="Creator Gradient" class="swatch-btn w-7 h-7 rounded-full border border-white/20 transition" data-bg="gradient" data-active="false" style="background: linear-gradient(135deg, #1e1b4b, #4338ca, #0f172a);"></button>
+              <button type="button" title="Green Screen (Chroma)" class="swatch-btn w-7 h-7 rounded-full border border-white/20 transition" data-bg="chroma" data-active="false" style="background: #00b140;"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Settings Card -->
+      <div class="rounded-2xl bg-[#131722] border border-white/10 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">2. Export Settings</h2>
+          <span id="exportDimLabel" class="text-[11px] font-mono text-blue-400">1080 × 1920</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Resolution -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Resolution</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0c0f17] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn res-btn py-1.5 rounded-lg" data-res="1080" data-active="true">1080p</button>
+              <button type="button" class="seg-btn res-btn py-1.5 rounded-lg" data-res="2160" data-active="false">2160p</button>
+            </div>
+          </div>
+
+          <!-- Aspect Ratio -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Aspect Ratio</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0c0f17] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn ratio-btn py-1.5 rounded-lg" data-ratio="9:16" data-active="false">9:16</button>
+              <button type="button" class="seg-btn ratio-btn py-1.5 rounded-lg" data-ratio="16:9" data-active="true">16:9</button>
+            </div>
+          </div>
+
+          <!-- Format -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Format</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0c0f17] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn fmt-btn py-1.5 rounded-lg" data-fmt="mp4" data-active="true">MP4</button>
+              <button type="button" class="seg-btn fmt-btn py-1.5 rounded-lg" data-fmt="gif" data-active="false">GIF</button>
+            </div>
+          </div>
+
+          <!-- FPS -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Frame Rate</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0c0f17] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn fps-btn py-1.5 rounded-lg" data-fps="30" data-active="true">30 fps</button>
+              <button type="button" class="seg-btn fps-btn py-1.5 rounded-lg" data-fps="60" data-active="false">60 fps</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Format note -->
+        <p id="formatHint" class="text-[11px] text-gray-400 leading-relaxed">
+          Exports video with synchronized keyboard clicking audio. Uses native MP4 when supported by your browser (or high-bitrate WebM fallback).
+        </p>
+
+        <!-- Export Action -->
+        <div class="space-y-2.5 pt-1">
+          <button id="exportBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+            </svg>
+            <span id="exportBtnLabel">Export 1080p MP4 (30fps)</span>
+          </button>
+
+          <!-- Progress Bar -->
+          <div id="exportProgressWrap" class="hidden space-y-1.5 rounded-xl bg-[#0c0f17] border border-white/10 p-3">
+            <div class="flex items-center justify-between text-xs">
+              <span id="exportStatusText" class="text-gray-200 font-medium">Rendering frames...</span>
+              <span id="exportPercentText" class="font-mono text-blue-400">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="exportProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-400 rounded-full transition-all duration-150" style="width: 0%;"></div>
+            </div>
+            <div class="flex justify-end">
+              <button id="cancelExportBtn" type="button" class="text-[11px] text-gray-400 hover:text-rose-400 transition">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Completed Download Link -->
+          <div id="exportResultWrap" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p id="exportResultTitle" class="text-xs font-semibold text-emerald-300 truncate">Export ready</p>
+              <p id="exportResultSub" class="text-[11px] text-emerald-200/75 truncate">Saved automatically</p>
+            </div>
+            <a id="exportDownloadLink" href="#" download="iphone-chrome-mockup.mp4" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition">
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Stage & Preview -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+      <div class="rounded-2xl bg-[#131722] border border-white/10 overflow-hidden flex flex-col">
+        <!-- Stage Top Bar -->
+        <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="font-medium text-gray-200">Live Preview</span>
+            <span id="phaseBadge" class="px-2 py-0.5 rounded-md bg-white/5 text-gray-400 text-[11px]">Ready</span>
+          </div>
+          <span id="stageDurationBadge" class="font-mono text-gray-400 text-[11px]">00:00.0 / 00:06.5</span>
+        </div>
+
+        <!-- Canvas Stage -->
+        <div class="stage-grid relative flex items-center justify-center p-4 sm:p-6 min-h-[420px] sm:min-h-[540px] max-h-[680px]">
+          <canvas
+            id="previewCanvas"
+            class="max-w-full max-h-[580px] rounded-xl shadow-2xl shadow-black/70 border border-white/10"
+          ></canvas>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="px-4 py-3 border-t border-white/10 bg-[#0f131d] flex flex-wrap items-center gap-3">
+          <button id="playPauseBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition shrink-0" title="Play / Pause">
+            <svg id="playIcon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+            </svg>
+          </button>
+
+          <button id="replayBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition shrink-0" title="Restart from 0s">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.49 9A9 9 0 005.64 5.64L4 7m16 10l-1.64 1.36A9 9 0 013.51 15"></path>
+            </svg>
+          </button>
+
+          <div class="flex-1 min-w-[160px] flex items-center gap-3">
+            <input id="timelineSlider" type="range" min="0" max="1000" value="0" class="w-full" />
+          </div>
+
+          <span id="timeReadout" class="font-mono text-xs text-gray-300 shrink-0 w-24 text-right">0.0s / 6.5s</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. STATE & CONFIGURATION
+      // =========================================================================
+      const state = {
+        url: 'https://yourwebsite.com',
+        photoImg: null,
+        photoName: '',
+        speed: 'slow',       // 'slow' | 'normal' | 'fast'
+        bg: 'dark',          // 'dark' | 'light' | 'gradient' | 'chroma'
+        resolution: 1080,    // 1080 | 2160
+        aspect: '16:9',      // '9:16' | '16:9'
+        format: 'mp4',       // 'mp4' | 'gif'
+        fps: 30,             // 30 | 60
+        soundEnabled: true,
+
+        // Playback state
+        isPlaying: false,
+        currentTime: 0,
+        lastRafTs: 0,
+        lastTriggeredEventIdx: -1,
+        rafId: null,
+
+        // Export state
+        isExporting: false,
+        exportCancelled: false,
+        lastBlobUrl: null,
+      };
+
+      const SPEED_INTERVALS = {
+        slow: 0.155,
+        normal: 0.095,
+        fast: 0.055,
+      };
+
+      // =========================================================================
+      // 2. DOM REFERENCES
+      // =========================================================================
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d');
+
+      const urlInput = document.getElementById('urlInput');
+      const photoInput = document.getElementById('photoInput');
+      const photoDropZone = document.getElementById('photoDropZone');
+      const photoEmptyState = document.getElementById('photoEmptyState');
+      const photoPreviewState = document.getElementById('photoPreviewState');
+      const photoThumb = document.getElementById('photoThumb');
+      const photoFileName = document.getElementById('photoFileName');
+      const photoMeta = document.getElementById('photoMeta');
+      const clearPhotoBtn = document.getElementById('clearPhotoBtn');
+
+      const headerSpecBadge = document.getElementById('headerSpecBadge');
+      const exportDimLabel = document.getElementById('exportDimLabel');
+      const formatHint = document.getElementById('formatHint');
+      const exportBtn = document.getElementById('exportBtn');
+      const exportBtnLabel = document.getElementById('exportBtnLabel');
+      const exportProgressWrap = document.getElementById('exportProgressWrap');
+      const exportStatusText = document.getElementById('exportStatusText');
+      const exportPercentText = document.getElementById('exportPercentText');
+      const exportProgressBar = document.getElementById('exportProgressBar');
+      const cancelExportBtn = document.getElementById('cancelExportBtn');
+      const exportResultWrap = document.getElementById('exportResultWrap');
+      const exportResultTitle = document.getElementById('exportResultTitle');
+      const exportResultSub = document.getElementById('exportResultSub');
+      const exportDownloadLink = document.getElementById('exportDownloadLink');
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const replayBtn = document.getElementById('replayBtn');
+      const timelineSlider = document.getElementById('timelineSlider');
+      const timeReadout = document.getElementById('timeReadout');
+      const stageDurationBadge = document.getElementById('stageDurationBadge');
+      const phaseBadge = document.getElementById('phaseBadge');
+
+      const soundToggleHeader = document.getElementById('soundToggleHeader');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const soundLabelHeader = document.getElementById('soundLabelHeader');
+
+      // =========================================================================
+      // 3. TIMELINE BUILDER (DETERMINISTIC)
+      // =========================================================================
+      function buildTimeline() {
+        const rawUrl = (state.url || 'https://example.com').trim() || 'https://example.com';
+        const baseStep = SPEED_INTERVALS[state.speed] || 0.155;
+        const startTyping = 0.65;
+        const events = [];
+
+        let cursor = startTyping;
+        for (let i = 0; i < rawUrl.length; i++) {
+          const ch = rawUrl[i];
+          // Deterministic slight human cadence variation
+          const jitter = (((i * 37 + ch.charCodeAt(0) * 13) % 11) - 5) * (baseStep * 0.04);
+          const extraPause = (ch === '.' || ch === '/' || ch === ':') ? baseStep * 0.35 : 0;
+          events.push({
+            time: cursor,
+            char: ch,
+            index: i,
+            kind: 'key',
+          });
+          cursor += Math.max(0.035, baseStep + jitter + extraPause);
+        }
+
+        const typingEnd = cursor + 0.25;
+        const goPressTime = typingEnd;
+        events.push({
+          time: goPressTime,
+          char: 'GO',
+          index: rawUrl.length,
+          kind: 'go',
+        });
+
+        const loadStart = goPressTime + 0.18;
+        const loadDuration = 0.85;
+        const pageOpenTime = loadStart + loadDuration;
+        events.push({
+          time: pageOpenTime,
+          char: 'OPEN',
+          index: rawUrl.length + 1,
+          kind: 'open',
+        });
+
+        const holdDuration = 2.6;
+        const totalDuration = pageOpenTime + holdDuration;
+
+        return {
+          url: rawUrl,
+          startTyping,
+          typingEnd,
+          goPressTime,
+          loadStart,
+          loadDuration,
+          pageOpenTime,
+          totalDuration,
+          events,
+        };
+      }
+
+      // =========================================================================
+      // 4. WEB AUDIO ENGINE (TACTILE iOS KEYBOARD CLICKS + RECORDABLE STREAM)
+      // =========================================================================
+      let audioCtx = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playKeySound(kind, charCode, destNode) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const target = destNode || ctx.destination;
+
+        if (kind === 'key') {
+          // Crisp iOS tactile tap: short filtered noise burst + subtle body click
+          const bufferSize = Math.floor(ctx.sampleRate * 0.022);
+          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          const pitchOffset = ((charCode || 65) % 9) * 55;
+          filter.frequency.setValueAtTime(1900 + pitchOffset, now);
+          filter.Q.setValueAtTime(1.6, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(target);
+          noise.start(now);
+
+          // Tiny low thump
+          const osc = ctx.createOscillator();
+          const oscGain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(310 + (pitchOffset * 0.2), now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.018);
+          oscGain.gain.setValueAtTime(0.18, now);
+          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+          osc.connect(oscGain);
+          oscGain.connect(target);
+          osc.start(now);
+          osc.stop(now + 0.02);
+        } else if (kind === 'go') {
+          // Slightly deeper, firmer "Go" return key click
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(target);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (kind === 'open') {
+          // Soft subtle completion chime when page renders
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(target);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+      }
+
+      // =========================================================================
+      // 5. CANVAS DRAWING HELPERS & iPHONE CHROME RENDERER
+      // =========================================================================
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+      }
+
+      function easeInOutQuad(x) {
+        const t = Math.max(0, Math.min(1, x));
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function extractDomain(urlStr) {
+        return urlStr
+          .replace(/^https?:\/\//i, '')
+          .replace(/^www\./i, '')
+          .split('/')[0] || 'example.com';
+      }
+
+      const KEYBOARD_ROWS = [
+        ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+        ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+        ['SHIFT', 'z', 'x', 'c', 'v', 'b', 'n', 'm', 'DEL'],
+        ['123', '.', '/', 'space', 'GO'],
+      ];
+
+      function mapCharToKey(ch) {
+        if (!ch) return null;
+        if (ch === 'GO') return 'GO';
+        if (ch === ' ') return 'space';
+        const lower = ch.toLowerCase();
+        if (/^[a-z]$/.test(lower)) return lower;
+        if (lower === '.') return '.';
+        if (lower === '/') return '/';
+        return '123';
+      }
+
+      function drawBackground(ctx, W, H) {
+        if (state.bg === 'chroma') {
+          ctx.fillStyle = '#00b140';
+          ctx.fillRect(0, 0, W, H);
+          return;
+        }
+        if (state.bg === 'light') {
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#f8fafc');
+          g.addColorStop(0.55, '#eef2ff');
+          g.addColorStop(1, '#dbeafe');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+          return;
+        }
+        if (state.bg === 'gradient') {
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#0f172a');
+          g.addColorStop(0.45, '#1e1b4b');
+          g.addColorStop(1, '#312e81');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+
+          const orb = ctx.createRadialGradient(W * 0.25, H * 0.2, 0, W * 0.25, H * 0.2, Math.max(W, H) * 0.65);
+          orb.addColorStop(0, 'rgba(99, 102, 241, 0.35)');
+          orb.addColorStop(1, 'rgba(99, 102, 241, 0)');
+          ctx.fillStyle = orb;
+          ctx.fillRect(0, 0, W, H);
+          return;
+        }
+        // Default: Dark Studio
+        const g = ctx.createRadialGradient(W * 0.5, H * 0.35, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+        g.addColorStop(0, '#1d2436');
+        g.addColorStop(0.6, '#0f131d');
+        g.addColorStop(1, '#07090e');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      function drawDefaultOutputPage(ctx, sx, sy, sw, sh, domain, fullUrl, scrollY) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, sy, sw, sh);
+        ctx.clip();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        const p = sw * 0.06;
+        let y = sy + p - scrollY;
+
+        // Mini website navbar
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `700 ${Math.round(sw * 0.048)}px Inter, -apple-system, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(domain, sx + p, y + sw * 0.045);
+
+        // Nav pill button
+        const btnW = sw * 0.24;
+        const btnH = sw * 0.085;
+        roundRectPath(ctx, sx + sw - p - btnW, y + sw * 0.002, btnW, btnH, btnH / 2);
+        ctx.fillStyle = '#2563eb';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `600 ${Math.round(sw * 0.031)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Get Started', sx + sw - p - btnW / 2, y + sw * 0.045);
+
+        y += sw * 0.15;
+
+        // Hero Banner Card
+        const heroH = sw * 0.56;
+        roundRectPath(ctx, sx + p, y, sw - p * 2, heroH, sw * 0.045);
+        const hg = ctx.createLinearGradient(sx + p, y, sx + sw - p, y + heroH);
+        hg.addColorStop(0, '#1e3a8a');
+        hg.addColorStop(0.55, '#2563eb');
+        hg.addColorStop(1, '#4f46e5');
+        ctx.fillStyle = hg;
+        ctx.fill();
+
+        // Badge inside hero
+        roundRectPath(ctx, sx + p + sw * 0.05, y + sw * 0.06, sw * 0.34, sw * 0.065, sw * 0.032);
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.fill();
+        ctx.fillStyle = '#e0e7ff';
+        ctx.font = `600 ${Math.round(sw * 0.028)}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.fillText('LIVE PREVIEW', sx + p + sw * 0.085, y + sw * 0.093);
+
+        // Hero Title
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${Math.round(sw * 0.068)}px Inter, sans-serif`;
+        ctx.fillText('Welcome to', sx + p + sw * 0.05, y + sw * 0.21);
+        const shortDomain = domain.length > 20 ? domain.slice(0, 19) + '…' : domain;
+        ctx.fillText(shortDomain, sx + p + sw * 0.05, y + sw * 0.295);
+
+        // Hero Subtitle
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.font = `400 ${Math.round(sw * 0.034)}px Inter, sans-serif`;
+        ctx.fillText('Upload an optional output photo', sx + p + sw * 0.05, y + sw * 0.385);
+        ctx.fillText('to display your own site screen.', sx + p + sw * 0.05, y + sw * 0.435);
+
+        y += heroH + sw * 0.06;
+
+        // Feature cards row
+        const cardGap = sw * 0.035;
+        const cardW = (sw - p * 2 - cardGap) / 2;
+        const cardH = sw * 0.31;
+        const cards = [
+          { title: 'Fast Render', sub: '1080p & 4K ready', color: '#eff6ff', dot: '#2563eb' },
+          { title: 'HTTPS Secure', sub: 'Verified address', color: '#ecfdf5', dot: '#059669' },
+        ];
+        cards.forEach((c, idx) => {
+          const cx = sx + p + idx * (cardW + cardGap);
+          roundRectPath(ctx, cx, y, cardW, cardH, sw * 0.038);
+          ctx.fillStyle = c.color;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx + sw * 0.055, y + sw * 0.075, sw * 0.025, 0, Math.PI * 2);
+          ctx.fillStyle = c.dot;
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `600 ${Math.round(sw * 0.036)}px Inter, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(c.title, cx + sw * 0.04, y + sw * 0.165);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = `400 ${Math.round(sw * 0.029)}px Inter, sans-serif`;
+          ctx.fillText(c.sub, cx + sw * 0.04, y + sw * 0.225);
+        });
+
+        y += cardH + sw * 0.06;
+
+        // Content skeleton rows
+        for (let i = 0; i < 3; i++) {
+          roundRectPath(ctx, sx + p, y, sw - p * 2, sw * 0.19, sw * 0.035);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fill();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = Math.max(1, sw * 0.003);
+          ctx.stroke();
+
+          roundRectPath(ctx, sx + p + sw * 0.04, y + sw * 0.045, sw * 0.42, sw * 0.035, sw * 0.015);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fill();
+
+          roundRectPath(ctx, sx + p + sw * 0.04, y + sw * 0.105, sw * 0.68, sw * 0.028, sw * 0.014);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fill();
+
+          y += sw * 0.225;
+        }
+
+        ctx.restore();
+      }
+
+      function drawUploadedOutputPage(ctx, sx, sy, sw, sh, img, scrollProgress) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, sy, sw, sh);
+        ctx.clip();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        const scale = sw / img.naturalWidth;
+        const drawW = sw;
+        const drawH = img.naturalHeight * scale;
+
+        if (drawH <= sh) {
+          // Image is shorter or equal: cover-fit centered nicely
+          const coverScale = Math.max(sw / img.naturalWidth, sh / img.naturalHeight);
+          const cw = img.naturalWidth * coverScale;
+          const ch = img.naturalHeight * coverScale;
+          ctx.drawImage(img, sx + (sw - cw) / 2, sy + (sh - ch) / 2, cw, ch);
+        } else {
+          // Tall webpage screenshot: top-aligned with smooth gentle scroll
+          const maxScroll = Math.min(drawH - sh, sh * 0.35);
+          const offsetY = maxScroll * easeInOutQuad(scrollProgress);
+          ctx.drawImage(img, sx, sy - offsetY, drawW, drawH);
+        }
+
+        ctx.restore();
+      }
+
+      function drawIOSKeyboard(ctx, sx, sy, sw, kbH, activeKey, activeChar) {
+        // Keyboard backdrop
+        ctx.fillStyle = '#d1d5db';
+        ctx.fillRect(sx, sy, sw, kbH);
+
+        // Top hairline
+        ctx.fillStyle = '#b6bcc6';
+        ctx.fillRect(sx, sy, sw, Math.max(1, sw * 0.0025));
+
+        const padX = sw * 0.014;
+        const padTop = kbH * 0.045;
+        const rowGap = kbH * 0.042;
+        const keyGap = sw * 0.014;
+        const usableH = kbH - padTop - kbH * 0.14;
+        const rowH = (usableH - rowGap * 3) / 4;
+
+        let popupInfo = null;
+
+        KEYBOARD_ROWS.forEach((row, rIdx) => {
+          const ry = sy + padTop + rIdx * (rowH + rowGap);
+          let keySpecs = [];
+
+          if (rIdx === 0) {
+            const kw = (sw - padX * 2 - keyGap * 9) / 10;
+            row.forEach((k, i) => {
+              keySpecs.push({ key: k, label: k, x: sx + padX + i * (kw + keyGap), w: kw, type: 'char' });
+            });
+          } else if (rIdx === 1) {
+            const kw = (sw - padX * 2 - keyGap * 9) / 10;
+            const rowW = kw * 9 + keyGap * 8;
+            const startX = sx + (sw - rowW) / 2;
+            row.forEach((k, i) => {
+              keySpecs.push({ key: k, label: k, x: startX + i * (kw + keyGap), w: kw, type: 'char' });
+            });
+          } else if (rIdx === 2) {
+            const charW = (sw - padX * 2 - keyGap * 9) / 10;
+            const specW = (sw - padX * 2 - charW * 7 - keyGap * 8) / 2;
+            let cx = sx + padX;
+            row.forEach((k) => {
+              const isSpec = k === 'SHIFT' || k === 'DEL';
+              const w = isSpec ? specW : charW;
+              keySpecs.push({
+                key: k,
+                label: k === 'SHIFT' ? '⇧' : k === 'DEL' ? '⌫' : k,
+                x: cx,
+                w,
+                type: isSpec ? 'mod' : 'char',
+              });
+              cx += w + keyGap;
+            });
+          } else {
+            // Bottom row: 123 | . | / | space | Go
+            const weights = [1.45, 0.95, 0.95, 3.3, 2.05];
+            const totalWeight = weights.reduce((a, b) => a + b, 0);
+            const totalW = sw - padX * 2 - keyGap * (row.length - 1);
+            let cx = sx + padX;
+            row.forEach((k, i) => {
+              const w = totalW * (weights[i] / totalWeight);
+              const type = k === 'GO' ? 'go' : (k === '123' ? 'mod' : 'char');
+              const label = k === 'GO' ? 'Go' : k;
+              keySpecs.push({ key: k, label, x: cx, w, type });
+              cx += w + keyGap;
+            });
+          }
+
+          keySpecs.forEach((spec) => {
+            const isPressed = activeKey === spec.key;
+            const keyR = sw * 0.015;
+
+            // Key drop shadow
+            roundRectPath(ctx, spec.x, ry + sw * 0.004, spec.w, rowH, keyR);
+            ctx.fillStyle = 'rgba(0,0,0,0.28)';
+            ctx.fill();
+
+            // Key surface
+            roundRectPath(ctx, spec.x, ry, spec.w, rowH, keyR);
+            if (spec.type === 'go') {
+              ctx.fillStyle = isPressed ? '#1d4ed8' : '#007aff';
+            } else if (spec.type === 'mod') {
+              ctx.fillStyle = isPressed ? '#ffffff' : '#adb3bc';
+            } else {
+              ctx.fillStyle = isPressed ? '#e2e8f0' : '#ffffff';
+            }
+            ctx.fill();
+
+            // Key text
+            ctx.fillStyle = spec.type === 'go' ? '#ffffff' : '#111827';
+            const fontSize = spec.key === 'space' || spec.key === '123' || spec.key === 'GO'
+              ? Math.round(rowH * 0.38)
+              : Math.round(rowH * 0.5);
+            ctx.font = `${spec.type === 'go' ? '600' : '400'} ${fontSize}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(spec.label, spec.x + spec.w / 2, ry + rowH * 0.52);
+
+            if (isPressed && spec.type === 'char' && spec.key !== 'space') {
+              popupInfo = {
+                x: spec.x,
+                y: ry,
+                w: spec.w,
+                h: rowH,
+                label: (activeChar && activeChar.length === 1) ? activeChar : spec.label,
+              };
+            }
+          });
+        });
+
+        // iOS magnified key pop-up bubble when a character key is pressed
+        if (popupInfo) {
+          const pw = popupInfo.w * 1.48;
+          const ph = popupInfo.h * 1.25;
+          const px = popupInfo.x + (popupInfo.w - pw) / 2;
+          const py = popupInfo.y - ph - rowGap * 0.45;
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.28)';
+          ctx.shadowBlur = sw * 0.025;
+          ctx.shadowOffsetY = sw * 0.008;
+          roundRectPath(ctx, px, py, pw, ph, sw * 0.024);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.fillStyle = '#111827';
+          ctx.font = `500 ${Math.round(ph * 0.56)}px -apple-system, Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(popupInfo.label, px + pw / 2, py + ph * 0.52);
+        }
+      }
+
+      function drawMacDesktopOutputPage(ctx, sx, sy, sw, sh, domain, fullUrl, scrollY) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, sy, sw, sh);
+        ctx.clip();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        const pX = sw * 0.065;
+        let y = sy + sh * 0.045 - scrollY;
+
+        // Desktop website navbar
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `700 ${Math.round(sw * 0.022)}px Inter, -apple-system, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(domain, sx + pX, y + sh * 0.032);
+
+        // Nav links
+        const navItems = ['Features', 'Pricing', 'Docs', 'Blog'];
+        ctx.fillStyle = '#475569';
+        ctx.font = `500 ${Math.round(sw * 0.013)}px Inter, sans-serif`;
+        navItems.forEach((item, idx) => {
+          ctx.fillText(item, sx + sw * 0.42 + idx * sw * 0.085, y + sh * 0.032);
+        });
+
+        // CTA pill button
+        const btnW = sw * 0.115;
+        const btnH = sh * 0.056;
+        roundRectPath(ctx, sx + sw - pX - btnW, y + sh * 0.004, btnW, btnH, btnH / 2);
+        ctx.fillStyle = '#2563eb';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `600 ${Math.round(sw * 0.013)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Get Started', sx + sw - pX - btnW / 2, y + sh * 0.032);
+
+        y += sh * 0.095;
+
+        // Wide Hero Banner
+        const heroH = sh * 0.48;
+        roundRectPath(ctx, sx + pX, y, sw - pX * 2, heroH, sw * 0.018);
+        const hg = ctx.createLinearGradient(sx + pX, y, sx + sw - pX, y + heroH);
+        hg.addColorStop(0, '#0f172a');
+        hg.addColorStop(0.5, '#1d4ed8');
+        hg.addColorStop(1, '#4f46e5');
+        ctx.fillStyle = hg;
+        ctx.fill();
+
+        // Hero left copy
+        const hx = sx + pX + sw * 0.045;
+        roundRectPath(ctx, hx, y + heroH * 0.14, sw * 0.14, heroH * 0.12, heroH * 0.06);
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fill();
+        ctx.fillStyle = '#e0e7ff';
+        ctx.font = `600 ${Math.round(sw * 0.011)}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.fillText('LIVE WEB PREVIEW', hx + sw * 0.014, y + heroH * 0.2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${Math.round(sw * 0.036)}px Inter, sans-serif`;
+        const shortDom = domain.length > 26 ? domain.slice(0, 25) + '…' : domain;
+        ctx.fillText('Welcome to ' + shortDom, hx, y + heroH * 0.45);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.font = `400 ${Math.round(sw * 0.0155)}px Inter, sans-serif`;
+        ctx.fillText('Upload an optional 16:9 screenshot or output photo to showcase your real site.', hx, y + heroH * 0.63);
+
+        // Hero button
+        const ctaW = sw * 0.14;
+        const ctaH = heroH * 0.16;
+        roundRectPath(ctx, hx, y + heroH * 0.74, ctaW, ctaH, ctaH / 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = `600 ${Math.round(sw * 0.013)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Explore Now →', hx + ctaW / 2, y + heroH * 0.82);
+
+        y += heroH + sh * 0.05;
+
+        // 3-column desktop feature cards
+        const gap = sw * 0.022;
+        const cardW = (sw - pX * 2 - gap * 2) / 3;
+        const cardH = sh * 0.29;
+        const cards = [
+          { title: '4K & 1080p Export', sub: 'Crisp full-screen 16:9 MacBook render', bg: '#eff6ff', dot: '#2563eb' },
+          { title: 'Live Keystroke SFX', sub: 'Synchronized tactile clicking audio', bg: '#ecfdf5', dot: '#059669' },
+          { title: 'Custom Screenshot', sub: 'Drop any PNG/JPG to replace this page', bg: '#f5f3ff', dot: '#7c3aed' },
+        ];
+        cards.forEach((c, idx) => {
+          const cx = sx + pX + idx * (cardW + gap);
+          roundRectPath(ctx, cx, y, cardW, cardH, sw * 0.014);
+          ctx.fillStyle = c.bg;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(15,23,42,0.06)';
+          ctx.lineWidth = Math.max(1, sw * 0.0012);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx + sw * 0.024, y + cardH * 0.26, sw * 0.01, 0, Math.PI * 2);
+          ctx.fillStyle = c.dot;
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `600 ${Math.round(sw * 0.016)}px Inter, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(c.title, cx + sw * 0.018, y + cardH * 0.56);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = `400 ${Math.round(sw * 0.012)}px Inter, sans-serif`;
+          ctx.fillText(c.sub, cx + sw * 0.018, y + cardH * 0.77);
+        });
+
+        ctx.restore();
+      }
+
+      function drawMacKeyboard(ctx, sx, sy, sw, kbH, activeKey, activeChar) {
+        // Floating translucent macOS Magic Keyboard centered at bottom
+        const kbW = sw * 0.62;
+        const kx = sx + (sw - kbW) / 2;
+        const radius = sw * 0.014;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.34)';
+        ctx.shadowBlur = sw * 0.022;
+        ctx.shadowOffsetY = sw * 0.006;
+        roundRectPath(ctx, kx, sy, kbW, kbH, radius);
+        ctx.fillStyle = 'rgba(28, 32, 42, 0.92)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = Math.max(1, sw * 0.0014);
+        ctx.stroke();
+        ctx.restore();
+
+        const padX = kbW * 0.022;
+        const padY = kbH * 0.085;
+        const rowGap = kbH * 0.055;
+        const keyGap = kbW * 0.01;
+        const rowH = (kbH - padY * 2 - rowGap * 3) / 4;
+
+        const macRows = [
+          ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', 'DEL'],
+          ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'GO'],
+          ['SHIFT', 'z', 'x', 'c', 'v', 'b', 'n', 'm', '.', '/'],
+          ['123', 'space'],
+        ];
+
+        macRows.forEach((row, rIdx) => {
+          const ry = sy + padY + rIdx * (rowH + rowGap);
+          let weights;
+          if (rIdx === 0) weights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.55];
+          else if (rIdx === 1) weights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 2.05];
+          else if (rIdx === 2) weights = [1.55, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+          else weights = [1.8, 7.2];
+
+          const totalW = kbW - padX * 2 - keyGap * (row.length - 1);
+          const sumWeight = weights.reduce((a, b) => a + b, 0);
+          let cx = kx + padX;
+          if (rIdx === 3) {
+            // Center bottom row neatly
+            const rowActualW = totalW * 0.72;
+            cx = kx + (kbW - rowActualW) / 2;
+            const bTotal = rowActualW - keyGap;
+            row.forEach((k, i) => {
+              const w = bTotal * (weights[i] / sumWeight);
+              const isPressed = activeKey === k;
+              roundRectPath(ctx, cx, ry, w, rowH, kbW * 0.01);
+              ctx.fillStyle = isPressed ? '#3b82f6' : 'rgba(255,255,255,0.12)';
+              ctx.fill();
+              ctx.fillStyle = '#f8fafc';
+              ctx.font = `500 ${Math.round(rowH * 0.42)}px -apple-system, Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(k === '123' ? '123 / :' : 'space', cx + w / 2, ry + rowH * 0.52);
+              cx += w + keyGap;
+            });
+            return;
+          }
+
+          row.forEach((k, i) => {
+            const w = totalW * (weights[i] / sumWeight);
+            const isPressed = activeKey === k;
+            const isGo = k === 'GO';
+            const isMod = k === 'SHIFT' || k === 'DEL';
+            roundRectPath(ctx, cx, ry, w, rowH, kbW * 0.01);
+            if (isGo) {
+              ctx.fillStyle = isPressed ? '#60a5fa' : '#2563eb';
+            } else if (isPressed) {
+              ctx.fillStyle = '#3b82f6';
+            } else if (isMod) {
+              ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            } else {
+              ctx.fillStyle = 'rgba(255,255,255,0.14)';
+            }
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            const label = isGo ? 'return ↵' : (k === 'SHIFT' ? '⇧' : (k === 'DEL' ? '⌫' : k));
+            const fontSize = isGo ? Math.round(rowH * 0.38) : Math.round(rowH * 0.48);
+            ctx.font = `${isGo || isPressed ? '600' : '400'} ${fontSize}px -apple-system, Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, cx + w / 2, ry + rowH * 0.52);
+            cx += w + keyGap;
+          });
+        });
+      }
+
+      function renderMacBookFrame(ctx, W, H, t, timeline) {
+        ctx.save();
+        drawBackground(ctx, W, H);
+
+        // Full-screen 16:9 MacBook Pro display mockup filling the frame cleanly
+        const padX = W * 0.022;
+        const padTop = H * 0.022;
+        const baseH = H * 0.032;
+        const lidW = W - padX * 2;
+        const lidH = H - padTop - baseH - H * 0.018;
+        const lx = padX;
+        const ly = padTop;
+        const outerR = W * 0.016;
+        const bezel = Math.max(6, W * 0.009);
+        const sx = lx + bezel;
+        const sy = ly + bezel;
+        const sw = lidW - bezel * 2;
+        const sh = lidH - bezel * 2;
+        const innerR = Math.max(4, outerR - bezel * 0.7);
+
+        // Soft studio shadow
+        if (state.bg !== 'chroma') {
+          ctx.save();
+          ctx.shadowColor = state.bg === 'light' ? 'rgba(15, 23, 42, 0.22)' : 'rgba(0, 0, 0, 0.65)';
+          ctx.shadowBlur = W * 0.03;
+          ctx.shadowOffsetY = H * 0.015;
+          roundRectPath(ctx, lx, ly, lidW, lidH, outerR);
+          ctx.fillStyle = '#0d0f14';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Space-gray aluminum MacBook lid rim
+        const lidGrad = ctx.createLinearGradient(lx, ly, lx + lidW, ly + lidH);
+        lidGrad.addColorStop(0, '#525866');
+        lidGrad.addColorStop(0.5, '#2b2f3a');
+        lidGrad.addColorStop(1, '#4b515e');
+        roundRectPath(ctx, lx, ly, lidW, lidH, outerR);
+        ctx.fillStyle = lidGrad;
+        ctx.fill();
+
+        // Inner black glass bezel
+        const lip = Math.max(2, W * 0.0022);
+        roundRectPath(ctx, lx + lip, ly + lip, lidW - lip * 2, lidH - lip * 2, outerR - lip * 0.6);
+        ctx.fillStyle = '#07080b';
+        ctx.fill();
+
+        // Sleek aluminum MacBook base lip at the bottom edge
+        const deckW = W * 0.985;
+        const deckX = (W - deckW) / 2;
+        const deckY = ly + lidH - lip;
+        const deckGrad = ctx.createLinearGradient(deckX, deckY, deckX + deckW, deckY);
+        deckGrad.addColorStop(0, '#3a3f4b');
+        deckGrad.addColorStop(0.15, '#8a919e');
+        deckGrad.addColorStop(0.5, '#b6bcc8');
+        deckGrad.addColorStop(0.85, '#8a919e');
+        deckGrad.addColorStop(1, '#3a3f4b');
+        roundRectPath(ctx, deckX, deckY, deckW, baseH, baseH * 0.45);
+        ctx.fillStyle = deckGrad;
+        ctx.fill();
+        // Thumb indent notch on MacBook base
+        const indentW = deckW * 0.12;
+        roundRectPath(ctx, (W - indentW) / 2, deckY, indentW, baseH * 0.38, baseH * 0.2);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+        ctx.fill();
+
+        // Clip to MacBook screen area
+        ctx.save();
+        roundRectPath(ctx, sx, sy, sw, sh, innerR);
+        ctx.clip();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        // Determine typed characters & active key at time t
+        let typedCount = 0;
+        let activeKey = null;
+        let activeChar = null;
+        const keyFlashWindow = Math.min(0.11, (SPEED_INTERVALS[state.speed] || 0.15) * 0.72);
+
+        for (let i = 0; i < timeline.events.length; i++) {
+          const ev = timeline.events[i];
+          if (ev.kind === 'key') {
+            if (t >= ev.time) {
+              typedCount = ev.index + 1;
+              if (t - ev.time < keyFlashWindow) {
+                activeKey = mapCharToKey(ev.char);
+                activeChar = ev.char;
+              }
+            }
+          } else if (ev.kind === 'go') {
+            if (t >= ev.time && t - ev.time < 0.16) {
+              activeKey = 'GO';
+              activeChar = 'GO';
+            }
+          }
+        }
+
+        const typedStr = timeline.url.slice(0, typedCount);
+        const isLoaded = t >= timeline.pageOpenTime;
+        const isLoading = t >= timeline.loadStart && t < timeline.pageOpenTime;
+        const loadProg = isLoading ? (t - timeline.loadStart) / timeline.loadDuration : (isLoaded ? 1 : 0);
+        const domain = extractDomain(timeline.url);
+
+        // --- macOS Top Menu Bar ---
+        const menuH = sh * 0.044;
+        ctx.fillStyle = '#1d2028';
+        ctx.fillRect(sx, sy, sw, menuH);
+
+        // MacBook camera notch centered in menu bar
+        const notchW = sw * 0.11;
+        const notchH = menuH * 0.96;
+        roundRectPath(ctx, sx + (sw - notchW) / 2, sy - notchH * 0.25, notchW, notchH * 1.25, menuH * 0.35);
+        ctx.fillStyle = '#07080b';
+        ctx.fill();
+
+        // Left macOS menus (cross-platform vector icon + Chrome)
+        const appleX = sx + sw * 0.018;
+        const appleY = sy + menuH * 0.52;
+        ctx.beginPath();
+        ctx.arc(appleX, appleY, menuH * 0.21, 0, Math.PI * 2);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = `600 ${Math.round(menuH * 0.52)}px -apple-system, Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Chrome', sx + sw * 0.036, sy + menuH * 0.52);
+
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.8)';
+        ctx.font = `400 ${Math.round(menuH * 0.48)}px -apple-system, Inter, sans-serif`;
+        const macMenus = ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Window'];
+        let mx = sx + sw * 0.112;
+        macMenus.forEach((m) => {
+          ctx.fillText(m, mx, sy + menuH * 0.52);
+          mx += ctx.measureText(m).width + sw * 0.018;
+        });
+
+        // Right macOS status items
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.9)';
+        ctx.font = `500 ${Math.round(menuH * 0.48)}px -apple-system, Inter, sans-serif`;
+        ctx.fillText('100%  •  Tue 9:41 AM', sx + sw - sw * 0.016, sy + menuH * 0.52);
+
+        // --- Chrome Desktop Tab Strip ---
+        const tabBarY = sy + menuH;
+        const tabBarH = sh * 0.056;
+        ctx.fillStyle = '#dee1e6';
+        ctx.fillRect(sx, tabBarY, sw, tabBarH);
+
+        // Traffic light window buttons (red / yellow / green)
+        const tlY = tabBarY + tabBarH * 0.5;
+        const tlR = tabBarH * 0.16;
+        const tlColors = ['#ff5f57', '#febc2e', '#28c840'];
+        tlColors.forEach((c, idx) => {
+          ctx.beginPath();
+          ctx.arc(sx + sw * 0.02 + idx * (tlR * 3.1), tlY, tlR, 0, Math.PI * 2);
+          ctx.fillStyle = c;
+          ctx.fill();
+        });
+
+        // Active Chrome Tab
+        const tabX = sx + sw * 0.075;
+        const tabW = sw * 0.21;
+        const tabH = tabBarH * 0.82;
+        const tabY = tabBarY + tabBarH - tabH;
+        roundRectPath(ctx, tabX, tabY, tabW, tabH + tabBarH * 0.2, tabBarH * 0.26);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        // Tab favicon dot & title
+        ctx.beginPath();
+        ctx.arc(tabX + tabW * 0.09, tabY + tabH * 0.5, tabH * 0.18, 0, Math.PI * 2);
+        ctx.fillStyle = isLoaded ? '#2563eb' : '#4285f4';
+        ctx.fill();
+
+        ctx.fillStyle = '#1f2937';
+        ctx.font = `500 ${Math.round(tabH * 0.38)}px -apple-system, Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const tabTitle = isLoaded ? domain : (typedStr ? typedStr : 'New Tab');
+        const clippedTab = tabTitle.length > 20 ? tabTitle.slice(0, 19) + '…' : tabTitle;
+        ctx.fillText(clippedTab, tabX + tabW * 0.17, tabY + tabH * 0.52);
+
+        // Plus icon for new tab
+        ctx.fillStyle = '#4b5563';
+        ctx.font = `400 ${Math.round(tabH * 0.55)}px -apple-system, sans-serif`;
+        ctx.fillText('+', tabX + tabW + sw * 0.012, tabY + tabH * 0.5);
+
+        // --- Chrome Desktop Toolbar & Omnibox ---
+        const toolY = tabBarY + tabBarH;
+        const toolH = sh * 0.068;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, toolY, sw, toolH);
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillRect(sx, toolY + toolH - 1, sw, 1);
+
+        // Back / Forward / Reload arrows
+        const navChars = ['←', '→', '↻'];
+        ctx.font = `500 ${Math.round(toolH * 0.42)}px -apple-system, Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        navChars.forEach((ch, idx) => {
+          ctx.fillStyle = idx === 1 ? '#9ca3af' : '#374151';
+          ctx.fillText(ch, sx + sw * (0.024 + idx * 0.028), toolY + toolH * 0.5);
+        });
+
+        // Wide Chrome Desktop Address Bar Pill
+        const pillX = sx + sw * 0.11;
+        const pillW = sw * 0.81;
+        const pillH = toolH * 0.68;
+        const pillY = toolY + (toolH - pillH) / 2;
+        roundRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.fillStyle = isLoaded ? '#f1f3f4' : '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = isLoaded ? 'transparent' : '#3b82f6';
+        ctx.lineWidth = Math.max(1.5, sw * 0.002);
+        ctx.stroke();
+
+        // Address bar icon
+        const icX = pillX + pillH * 0.52;
+        const icY = pillY + pillH * 0.5;
+        if (isLoaded) {
+          ctx.fillStyle = '#16a34a';
+          const lw = pillH * 0.25;
+          const lh = pillH * 0.23;
+          roundRectPath(ctx, icX - lw / 2, icY - lh * 0.2, lw, lh, lw * 0.18);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(icX, icY - lh * 0.2, lw * 0.34, Math.PI, 0);
+          ctx.strokeStyle = '#16a34a';
+          ctx.lineWidth = Math.max(1.3, sw * 0.0018);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(icX, icY, pillH * 0.18, 0, Math.PI * 2);
+          ctx.strokeStyle = '#4285f4';
+          ctx.lineWidth = Math.max(1.5, sw * 0.002);
+          ctx.stroke();
+        }
+
+        // Address bar live typing text
+        const textX = pillX + pillH * 0.95;
+        const textMaxW = pillW - pillH * 1.4;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(textX, pillY, textMaxW, pillH);
+        ctx.clip();
+
+        ctx.font = `400 ${Math.round(pillH * 0.46)}px -apple-system, Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        if (isLoaded) {
+          ctx.fillStyle = '#111827';
+          ctx.font = `500 ${Math.round(pillH * 0.46)}px -apple-system, Inter, sans-serif`;
+          ctx.fillText(timeline.url, textX, icY + 0.5);
+        } else if (!typedStr) {
+          ctx.fillStyle = '#9ca3af';
+          ctx.fillText('Search Google or type a URL', textX, icY + 0.5);
+          if (t >= 0.25 && Math.floor(t * 2.2) % 2 === 0) {
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(textX, pillY + pillH * 0.2, Math.max(1.5, sw * 0.002), pillH * 0.6);
+          }
+        } else {
+          ctx.fillStyle = '#111827';
+          const measured = ctx.measureText(typedStr).width;
+          const shiftX = measured > textMaxW - sw * 0.015 ? measured - (textMaxW - sw * 0.015) : 0;
+          ctx.fillText(typedStr, textX - shiftX, icY + 0.5);
+
+          const caretBlink = Math.floor(t * 2.2) % 2 === 0 || activeKey !== null;
+          if (caretBlink && t < timeline.loadStart) {
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(textX + measured - shiftX + 2, pillY + pillH * 0.2, Math.max(1.5, sw * 0.002), pillH * 0.6);
+          }
+        }
+        ctx.restore();
+
+        // Profile avatar & menu dots on right of toolbar
+        ctx.beginPath();
+        ctx.arc(sx + sw * 0.952, toolY + toolH * 0.5, pillH * 0.32, 0, Math.PI * 2);
+        ctx.fillStyle = '#3b82f6';
+        ctx.fill();
+        ctx.fillStyle = '#4b5563';
+        ctx.font = `600 ${Math.round(toolH * 0.36)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('⋮', sx + sw * 0.98, toolY + toolH * 0.5);
+
+        // Chrome Blue Loading Progress Bar
+        if (isLoading) {
+          const barH = Math.max(2.5, sh * 0.005);
+          ctx.fillStyle = '#1a73e8';
+          ctx.fillRect(sx, toolY + toolH - barH, sw * easeOutCubic(loadProg), barH);
+        }
+
+        // --- Chrome Desktop Viewport Body ---
+        const bodyY = toolY + toolH;
+        const bodyH = sh - menuH - tabBarH - toolH;
+
+        if (!isLoaded) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(sx, bodyY, sw, bodyH);
+
+          // Centered Chrome New Tab wordmark when address bar is empty
+          if (typedStr.length === 0) {
+            const logoY = bodyY + bodyH * 0.24;
+            ctx.font = `700 ${Math.round(sw * 0.052)}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            const letters = [
+              { ch: 'C', c: '#4285F4' },
+              { ch: 'h', c: '#EA4335' },
+              { ch: 'r', c: '#FBBC05' },
+              { ch: 'o', c: '#4285F4' },
+              { ch: 'm', c: '#34A853' },
+              { ch: 'e', c: '#EA4335' },
+            ];
+            const totalLogoW = letters.reduce((acc, l) => acc + ctx.measureText(l.ch).width, 0);
+            let curLX = sx + (sw - totalLogoW) / 2;
+            letters.forEach((l) => {
+              ctx.fillStyle = l.c;
+              ctx.fillText(l.ch, curLX, logoY);
+              curLX += ctx.measureText(l.ch).width;
+            });
+          } else {
+            const dropY = pillY + pillH + sh * 0.008;
+            const rowH = sh * 0.062;
+            const dropH = rowH * 2 + sh * 0.016;
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.16)';
+            ctx.shadowBlur = sw * 0.018;
+            ctx.shadowOffsetY = sw * 0.005;
+            roundRectPath(ctx, pillX, dropY, pillW, dropH, sw * 0.012);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+
+            const suggestions = [
+              { title: typedStr, sub: ' — Go to website' },
+              { title: typedStr, sub: ' — Google Search' },
+            ];
+            suggestions.forEach((item, idx) => {
+              const ry = dropY + sh * 0.008 + idx * rowH;
+              if (idx === 0) {
+                roundRectPath(ctx, pillX + sw * 0.006, ry, pillW - sw * 0.012, rowH, sw * 0.008);
+                ctx.fillStyle = '#eff6ff';
+                ctx.fill();
+              }
+              ctx.fillStyle = idx === 0 ? '#2563eb' : '#6b7280';
+              ctx.font = `600 ${Math.round(rowH * 0.38)}px Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(idx === 0 ? '↗' : '⌕', pillX + pillH * 0.52, ry + rowH * 0.5);
+
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#111827';
+              ctx.font = `500 ${Math.round(rowH * 0.36)}px -apple-system, Inter, sans-serif`;
+              const tText = item.title.length > 52 ? item.title.slice(0, 51) + '…' : item.title;
+              ctx.fillText(tText, textX, ry + rowH * 0.5);
+              const tW = ctx.measureText(tText).width;
+
+              ctx.fillStyle = '#6b7280';
+              ctx.font = `400 ${Math.round(rowH * 0.34)}px -apple-system, Inter, sans-serif`;
+              ctx.fillText(item.sub, textX + tW, ry + rowH * 0.5);
+            });
+          }
+        } else {
+          // Opened Output Page (full-screen 16:9 Chrome viewport)
+          const sinceOpen = t - timeline.pageOpenTime;
+          const revealAlpha = easeOutCubic(Math.min(1, sinceOpen / 0.28));
+          const revealOffset = (1 - revealAlpha) * sh * 0.028;
+          const scrollProg = Math.max(0, Math.min(1, (sinceOpen - 0.65) / 1.65));
+
+          ctx.save();
+          ctx.globalAlpha = revealAlpha;
+          if (state.photoImg) {
+            drawUploadedOutputPage(ctx, sx, bodyY + revealOffset, sw, bodyH, state.photoImg, scrollProg);
+          } else {
+            drawMacDesktopOutputPage(ctx, sx, bodyY + revealOffset, sw, bodyH, domain, timeline.url, scrollProg * sh * 0.08);
+          }
+          ctx.restore();
+        }
+
+        // --- Floating macOS Magic Keyboard (visible while typing, slides out on Go) ---
+        const kbH = sh * 0.31;
+        let kbSlide = 0;
+        if (t < 0.32) {
+          kbSlide = 1 - easeOutCubic(t / 0.32);
+        } else if (t >= timeline.loadStart) {
+          kbSlide = easeOutCubic(Math.min(1, (t - timeline.loadStart) / 0.28));
+        }
+        if (kbSlide < 0.995) {
+          const kbY = sy + sh - kbH - sh * 0.025 + kbSlide * (kbH + sh * 0.05);
+          drawMacKeyboard(ctx, sx, kbY, sw, kbH, activeKey, activeChar);
+        }
+
+        ctx.restore(); // end MacBook screen clip
+        ctx.restore();
+      }
+
+      function renderFrame(ctx, W, H, t, timeline) {
+        if (state.aspect === '16:9') {
+          renderMacBookFrame(ctx, W, H, t, timeline);
+          return;
+        }
+        ctx.save();
+        drawBackground(ctx, W, H);
+
+        // Compute iPhone dimensions inside frame (9:19.5 aspect)
+        const phoneAspect = 9 / 19.3;
+        const marginY = H * (state.aspect === '9:16' ? 0.055 : 0.065);
+        let phoneH = H - marginY * 2;
+        let phoneW = phoneH * phoneAspect;
+        const maxPhoneW = W * 0.84;
+        if (phoneW > maxPhoneW) {
+          phoneW = maxPhoneW;
+          phoneH = phoneW / phoneAspect;
+        }
+
+        const px = (W - phoneW) / 2;
+        const py = (H - phoneH) / 2;
+        const outerR = phoneW * 0.145;
+        const bezel = phoneW * 0.036;
+        const sx = px + bezel;
+        const sy = py + bezel;
+        const sw = phoneW - bezel * 2;
+        const sh = phoneH - bezel * 2;
+        const innerR = outerR - bezel * 0.85;
+
+        // Outer soft drop shadow
+        if (state.bg !== 'chroma') {
+          ctx.save();
+          ctx.shadowColor = state.bg === 'light' ? 'rgba(15, 23, 42, 0.24)' : 'rgba(0, 0, 0, 0.65)';
+          ctx.shadowBlur = phoneW * 0.14;
+          ctx.shadowOffsetY = phoneW * 0.045;
+          roundRectPath(ctx, px, py, phoneW, phoneH, outerR);
+          ctx.fillStyle = '#181a20';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Titanium outer frame
+        const frameGrad = ctx.createLinearGradient(px, py, px + phoneW, py + phoneH);
+        frameGrad.addColorStop(0, '#4a4f5a');
+        frameGrad.addColorStop(0.25, '#252830');
+        frameGrad.addColorStop(0.5, '#3b404c');
+        frameGrad.addColorStop(0.8, '#1e2027');
+        frameGrad.addColorStop(1, '#414652');
+        roundRectPath(ctx, px, py, phoneW, phoneH, outerR);
+        ctx.fillStyle = frameGrad;
+        ctx.fill();
+
+        // Inner black screen bezel
+        const lip = phoneW * 0.011;
+        roundRectPath(ctx, px + lip, py + lip, phoneW - lip * 2, phoneH - lip * 2, outerR - lip * 0.7);
+        ctx.fillStyle = '#090a0d';
+        ctx.fill();
+
+        // Side hardware buttons
+        ctx.fillStyle = '#363b45';
+        const btnThick = Math.max(2, phoneW * 0.009);
+        ctx.fillRect(px - btnThick, py + phoneH * 0.18, btnThick, phoneH * 0.06);
+        ctx.fillRect(px - btnThick, py + phoneH * 0.26, btnThick, phoneH * 0.06);
+        ctx.fillRect(px + phoneW, py + phoneH * 0.22, btnThick, phoneH * 0.09);
+
+        // Clip to iPhone screen area
+        ctx.save();
+        roundRectPath(ctx, sx, sy, sw, sh, innerR);
+        ctx.clip();
+
+        // Screen background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy, sw, sh);
+
+        // Determine typed characters & active key at time t
+        let typedCount = 0;
+        let activeKey = null;
+        let activeChar = null;
+        const keyFlashWindow = Math.min(0.11, (SPEED_INTERVALS[state.speed] || 0.15) * 0.72);
+
+        for (let i = 0; i < timeline.events.length; i++) {
+          const ev = timeline.events[i];
+          if (ev.kind === 'key') {
+            if (t >= ev.time) {
+              typedCount = ev.index + 1;
+              if (t - ev.time < keyFlashWindow) {
+                activeKey = mapCharToKey(ev.char);
+                activeChar = ev.char;
+              }
+            }
+          } else if (ev.kind === 'go') {
+            if (t >= ev.time && t - ev.time < 0.16) {
+              activeKey = 'GO';
+              activeChar = 'GO';
+            }
+          }
+        }
+
+        const typedStr = timeline.url.slice(0, typedCount);
+        const isLoaded = t >= timeline.pageOpenTime;
+        const isLoading = t >= timeline.loadStart && t < timeline.pageOpenTime;
+        const loadProg = isLoading ? (t - timeline.loadStart) / timeline.loadDuration : (isLoaded ? 1 : 0);
+
+        // Keyboard slide animation (visible during typing, slides down after Go)
+        const kbH = sh * 0.345;
+        let kbSlide = 0; // 0 = fully visible, 1 = hidden below
+        if (t < 0.32) {
+          kbSlide = 1 - easeOutCubic(t / 0.32);
+        } else if (t >= timeline.loadStart) {
+          kbSlide = easeOutCubic(Math.min(1, (t - timeline.loadStart) / 0.28));
+        }
+
+        // --- iOS Status Bar ---
+        const statusH = sh * 0.062;
+        ctx.fillStyle = '#f8f9fa';
+        ctx.fillRect(sx, sy, sw, statusH);
+
+        // Time on left
+        ctx.fillStyle = '#111827';
+        ctx.font = `600 ${Math.round(sw * 0.04)}px -apple-system, Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('9:41', sx + sw * 0.085, sy + statusH * 0.56);
+
+        // Dynamic Island
+        const diW = sw * 0.29;
+        const diH = statusH * 0.52;
+        roundRectPath(ctx, sx + (sw - diW) / 2, sy + statusH * 0.26, diW, diH, diH / 2);
+        ctx.fillStyle = '#090a0d';
+        ctx.fill();
+
+        // Status icons on right (signal bars + battery)
+        const rx = sx + sw - sw * 0.075;
+        const ryMid = sy + statusH * 0.56;
+        // Battery outline
+        const batW = sw * 0.062;
+        const batH = sw * 0.03;
+        roundRectPath(ctx, rx - batW, ryMid - batH / 2, batW, batH, batH * 0.28);
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = Math.max(1.2, sw * 0.004);
+        ctx.stroke();
+        roundRectPath(ctx, rx - batW + sw * 0.005, ryMid - batH / 2 + sw * 0.005, batW - sw * 0.014, batH - sw * 0.01, batH * 0.15);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        // Signal bars
+        for (let b = 0; b < 4; b++) {
+          const bh = sw * (0.012 + b * 0.005);
+          const bx = rx - batW - sw * 0.072 + b * sw * 0.013;
+          roundRectPath(ctx, bx, ryMid + batH / 2 - bh, sw * 0.0085, bh, sw * 0.003);
+          ctx.fillStyle = '#111827';
+          ctx.fill();
+        }
+
+        // --- Chrome Address Bar Header ---
+        const chromeHeaderH = sh * 0.072;
+        const headerY = sy + statusH;
+        ctx.fillStyle = '#f8f9fa';
+        ctx.fillRect(sx, headerY, sw, chromeHeaderH);
+
+        // Bottom divider
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillRect(sx, headerY + chromeHeaderH - Math.max(1, sw * 0.0025), sw, Math.max(1, sw * 0.0025));
+
+        // Address bar pill
+        const pillPadX = sw * 0.04;
+        const pillH = chromeHeaderH * 0.68;
+        const pillY = headerY + (chromeHeaderH - pillH) / 2;
+        const pillW = sw - pillPadX * 2;
+        roundRectPath(ctx, sx + pillPadX, pillY, pillW, pillH, pillH / 2);
+        ctx.fillStyle = isLoaded ? '#edf0f5' : '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = isLoaded ? 'transparent' : '#3b82f6';
+        ctx.lineWidth = Math.max(1.5, sw * 0.0045);
+        ctx.stroke();
+
+        // Address bar icon (Google/Search while typing, Lock when loaded)
+        const iconX = sx + pillPadX + pillH * 0.5;
+        const iconY = pillY + pillH * 0.5;
+        if (isLoaded) {
+          // Lock icon
+          ctx.fillStyle = '#16a34a';
+          const lw = pillH * 0.24;
+          const lh = pillH * 0.22;
+          roundRectPath(ctx, iconX - lw / 2, iconY - lh * 0.2, lw, lh, lw * 0.18);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(iconX, iconY - lh * 0.2, lw * 0.34, Math.PI, 0);
+          ctx.strokeStyle = '#16a34a';
+          ctx.lineWidth = Math.max(1.4, sw * 0.0045);
+          ctx.stroke();
+        } else {
+          // Chrome / Search circle icon
+          ctx.beginPath();
+          ctx.arc(iconX, iconY, pillH * 0.18, 0, Math.PI * 2);
+          ctx.strokeStyle = '#4285f4';
+          ctx.lineWidth = Math.max(1.6, sw * 0.005);
+          ctx.stroke();
+        }
+
+        // Address bar text
+        const textStartX = sx + pillPadX + pillH * 0.9;
+        const textMaxW = pillW - pillH * 1.25;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(textStartX, pillY, textMaxW, pillH);
+        ctx.clip();
+
+        ctx.font = `400 ${Math.round(pillH * 0.42)}px -apple-system, Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        const domain = extractDomain(timeline.url);
+        if (isLoaded) {
+          ctx.fillStyle = '#111827';
+          ctx.font = `500 ${Math.round(pillH * 0.42)}px -apple-system, Inter, sans-serif`;
+          ctx.fillText(domain, textStartX, iconY + 0.5);
+        } else {
+          const displayStr = typedStr;
+          if (!displayStr) {
+            ctx.fillStyle = '#9ca3af';
+            ctx.fillText('Search or type URL', textStartX, iconY + 0.5);
+          } else {
+            ctx.fillStyle = '#111827';
+            const measured = ctx.measureText(displayStr).width;
+            const shiftX = measured > textMaxW - sw * 0.025 ? measured - (textMaxW - sw * 0.025) : 0;
+            ctx.fillText(displayStr, textStartX - shiftX, iconY + 0.5);
+
+            // Blinking iOS blue caret
+            const caretBlink = Math.floor(t * 2.2) % 2 === 0 || activeKey !== null;
+            if (caretBlink && t < timeline.loadStart) {
+              const cx = textStartX + measured - shiftX + sw * 0.005;
+              ctx.fillStyle = '#007aff';
+              ctx.fillRect(cx, pillY + pillH * 0.22, Math.max(1.5, sw * 0.005), pillH * 0.56);
+            }
+          }
+          // Caret at start when empty
+          if (!displayStr && t >= 0.28 && Math.floor(t * 2.2) % 2 === 0) {
+            ctx.fillStyle = '#007aff';
+            ctx.fillRect(textStartX, pillY + pillH * 0.22, Math.max(1.5, sw * 0.005), pillH * 0.56);
+          }
+        }
+        ctx.restore();
+
+        // Chrome Blue Loading Progress Bar
+        if (isLoading) {
+          const barH = Math.max(2.5, sw * 0.0075);
+          const barW = sw * easeOutCubic(loadProg);
+          ctx.fillStyle = '#1a73e8';
+          ctx.fillRect(sx, headerY + chromeHeaderH - barH, barW, barH);
+        }
+
+        // --- Chrome Viewport Body ---
+        const bodyY = headerY + chromeHeaderH;
+        const bottomToolbarH = sh * 0.078;
+        const bodyH = sh - statusH - chromeHeaderH - (isLoaded ? bottomToolbarH : 0);
+
+        if (!isLoaded) {
+          // Chrome New Tab / Autocomplete Suggestions View
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(sx, bodyY, sw, sh - statusH - chromeHeaderH);
+
+          if (typedStr.length === 0) {
+            // Subtle Chrome logo + shortcuts before typing starts
+            const logoY = bodyY + sh * 0.13;
+            ctx.font = `700 ${Math.round(sw * 0.11)}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const letters = [
+              { ch: 'C', c: '#4285F4' },
+              { ch: 'h', c: '#EA4335' },
+              { ch: 'r', c: '#FBBC05' },
+              { ch: 'o', c: '#4285F4' },
+              { ch: 'm', c: '#34A853' },
+              { ch: 'e', c: '#EA4335' },
+            ];
+            const spacing = sw * 0.072;
+            const startLX = sx + sw / 2 - (letters.length - 1) * spacing / 2;
+            letters.forEach((l, idx) => {
+              ctx.fillStyle = l.c;
+              ctx.fillText(l.ch, startLX + idx * spacing, logoY);
+            });
+          } else {
+            // Live Chrome Omnibox Autocomplete Rows
+            const rowH = sh * 0.068;
+            const suggestions = [
+              { icon: 'globe', title: typedStr, sub: 'Go to website' },
+              { icon: 'search', title: typedStr, sub: 'Google Search' },
+            ];
+            suggestions.forEach((item, idx) => {
+              const ry = bodyY + idx * rowH;
+              if (idx === 0) {
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(sx, ry, sw, rowH);
+              }
+              // Icon circle
+              const icx = sx + sw * 0.09;
+              const icy = ry + rowH * 0.5;
+              ctx.beginPath();
+              ctx.arc(icx, icy, sw * 0.032, 0, Math.PI * 2);
+              ctx.fillStyle = idx === 0 ? '#dbeafe' : '#f3f4f6';
+              ctx.fill();
+
+              ctx.fillStyle = idx === 0 ? '#2563eb' : '#6b7280';
+              ctx.font = `600 ${Math.round(sw * 0.032)}px Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(idx === 0 ? '↗' : '⌕', icx, icy);
+
+              // Text
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#111827';
+              ctx.font = `500 ${Math.round(sw * 0.038)}px -apple-system, Inter, sans-serif`;
+              const clippedTitle = item.title.length > 28 ? item.title.slice(0, 27) + '…' : item.title;
+              ctx.fillText(clippedTitle, sx + sw * 0.16, ry + rowH * 0.38);
+
+              ctx.fillStyle = '#6b7280';
+              ctx.font = `400 ${Math.round(sw * 0.03)}px -apple-system, Inter, sans-serif`;
+              ctx.fillText(item.sub, sx + sw * 0.16, ry + rowH * 0.72);
+
+              // Divider
+              ctx.fillStyle = '#f1f5f9';
+              ctx.fillRect(sx + sw * 0.16, ry + rowH - 1, sw * 0.84, 1);
+            });
+          }
+        } else {
+          // Opened Output Page (with crisp fade-in + subtle scroll)
+          const sinceOpen = t - timeline.pageOpenTime;
+          const revealAlpha = easeOutCubic(Math.min(1, sinceOpen / 0.28));
+          const revealOffset = (1 - revealAlpha) * sw * 0.035;
+          const scrollProg = Math.max(0, Math.min(1, (sinceOpen - 0.65) / 1.65));
+
+          ctx.save();
+          ctx.globalAlpha = revealAlpha;
+          if (state.photoImg) {
+            drawUploadedOutputPage(ctx, sx, bodyY + revealOffset, sw, bodyH, state.photoImg, scrollProg);
+          } else {
+            drawDefaultOutputPage(ctx, sx, bodyY + revealOffset, sw, bodyH, domain, timeline.url, scrollProg * sw * 0.14);
+          }
+          ctx.restore();
+
+          // Chrome Bottom Navigation Toolbar
+          const tbY = sy + sh - bottomToolbarH;
+          ctx.fillStyle = '#f8f9fa';
+          ctx.fillRect(sx, tbY, sw, bottomToolbarH);
+          ctx.fillStyle = '#e5e7eb';
+          ctx.fillRect(sx, tbY, sw, Math.max(1, sw * 0.0025));
+
+          const navSymbols = ['‹', '›', '+', '1', '•••'];
+          navSymbols.forEach((sym, i) => {
+            const nx = sx + (sw / 5) * (i + 0.5);
+            const ny = tbY + bottomToolbarH * 0.42;
+            if (sym === '1') {
+              const boxS = sw * 0.056;
+              roundRectPath(ctx, nx - boxS / 2, ny - boxS / 2, boxS, boxS, boxS * 0.24);
+              ctx.strokeStyle = '#374151';
+              ctx.lineWidth = Math.max(1.5, sw * 0.0045);
+              ctx.stroke();
+              ctx.fillStyle = '#374151';
+              ctx.font = `700 ${Math.round(sw * 0.031)}px Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('1', nx, ny + 0.5);
+            } else {
+              ctx.fillStyle = i === 1 ? '#9ca3af' : '#374151';
+              ctx.font = `500 ${Math.round(sw * (sym === '•••' ? 0.034 : 0.062))}px -apple-system, Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(sym, nx, ny);
+            }
+          });
+        }
+
+        // --- iOS Keyboard (slides in/out smoothly) ---
+        if (kbSlide < 0.995) {
+          const kbY = sy + sh - kbH + kbSlide * kbH;
+          drawIOSKeyboard(ctx, sx, kbY, sw, kbH, activeKey, activeChar);
+        }
+
+        // --- iOS Home Indicator ---
+        const indW = sw * 0.36;
+        const indH = Math.max(3, sw * 0.012);
+        roundRectPath(ctx, sx + (sw - indW) / 2, sy + sh - indH * 2.4, indW, indH, indH / 2);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+
+        ctx.restore(); // end screen clip
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 6. PURE-JS GIF89a ENCODER (ZERO EXTERNAL DEPENDENCIES)
+      // =========================================================================
+      function encodeGIF(framesRGBA, width, height, delayCs) {
+        // Fast 6-8-5 uniform RGB palette (240 colors) + 16 grayscale = 256 colors
+        const palette = new Uint8Array(256 * 3);
+        let pIdx = 0;
+        for (let r = 0; r < 6; r++) {
+          for (let g = 0; g < 8; g++) {
+            for (let b = 0; b < 5; b++) {
+              palette[pIdx++] = Math.round(r * 255 / 5);
+              palette[pIdx++] = Math.round(g * 255 / 7);
+              palette[pIdx++] = Math.round(b * 255 / 4);
+            }
+          }
+        }
+        for (let i = 0; i < 16; i++) {
+          const v = Math.round(i * 255 / 15);
+          palette[pIdx++] = v;
+          palette[pIdx++] = v;
+          palette[pIdx++] = v;
+        }
+
+        const out = [];
+        const writeBytes = (arr) => { for (let i = 0; i < arr.length; i++) out.push(arr[i]); };
+        const writeStr = (s) => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+        const writeU16 = (v) => { out.push(v & 0xff, (v >> 8) & 0xff); };
+
+        // Header
+        writeStr('GIF89a');
+        writeU16(width);
+        writeU16(height);
+        out.push(0xf7, 0x00, 0x00); // Global Color Table flag, 8-bit color, 256 entries
+        writeBytes(palette);
+
+        // Netscape looping extension (infinite loop)
+        writeBytes([0x21, 0xff, 0x0b]);
+        writeStr('NETSCAPE2.0');
+        writeBytes([0x03, 0x01, 0x00, 0x00, 0x00]);
+
+        const minCodeSize = 8;
+        const clearCode = 1 << minCodeSize;
+        const eoiCode = clearCode + 1;
+
+        function lzwCompress(indices) {
+          const subBlocks = [];
+          let block = new Uint8Array(256);
+          let blockLen = 0;
+          let bitBuf = 0;
+          let bitCount = 0;
+
+          const flushBits = (final) => {
+            while (bitCount >= 8) {
+              block[blockLen++] = bitBuf & 0xff;
+              bitBuf >>= 8;
+              bitCount -= 8;
+              if (blockLen === 255) {
+                subBlocks.push(255);
+                for (let i = 0; i < 255; i++) subBlocks.push(block[i]);
+                blockLen = 0;
+              }
+            }
+            if (final) {
+              if (bitCount > 0) {
+                block[blockLen++] = bitBuf & 0xff;
+                bitBuf = 0;
+                bitCount = 0;
+              }
+              if (blockLen > 0) {
+                subBlocks.push(blockLen);
+                for (let i = 0; i < blockLen; i++) subBlocks.push(block[i]);
+                blockLen = 0;
+              }
+              subBlocks.push(0);
+            }
+          };
+
+          let codeSize = minCodeSize + 1;
+          let nextCode = eoiCode + 1;
+          const dict = new Int32Array(4096 * 256);
+          dict.fill(-1);
+          const usedKeys = [];
+
+          const resetDict = () => {
+            for (let i = 0; i < usedKeys.length; i++) dict[usedKeys[i]] = -1;
+            usedKeys.length = 0;
+            codeSize = minCodeSize + 1;
+            nextCode = eoiCode + 1;
+          };
+
+          const emit = (code) => {
+            bitBuf |= (code << bitCount);
+            bitCount += codeSize;
+            flushBits(false);
+          };
+
+          emit(clearCode);
+          let prefix = indices[0];
+
+          for (let i = 1; i < indices.length; i++) {
+            const k = indices[i];
+            const key = (prefix << 8) | k;
+            const found = dict[key];
+            if (found !== -1) {
+              prefix = found;
+            } else {
+              emit(prefix);
+              if (nextCode < 4096) {
+                dict[key] = nextCode++;
+                usedKeys.push(key);
+                if (nextCode > (1 << codeSize) && codeSize < 12) {
+                  codeSize++;
+                }
+              } else {
+                emit(clearCode);
+                resetDict();
+              }
+              prefix = k;
+            }
+          }
+          emit(prefix);
+          emit(eoiCode);
+          flushBits(true);
+          return subBlocks;
+        }
+
+        const pixelCount = width * height;
+        const indices = new Uint8Array(pixelCount);
+
+        for (let f = 0; f < framesRGBA.length; f++) {
+          const rgba = framesRGBA[f];
+          for (let p = 0, j = 0; p < pixelCount; p++, j += 4) {
+            const r = rgba[j];
+            const g = rgba[j + 1];
+            const b = rgba[j + 2];
+            // Check near-grayscale for crisp UI text/borders
+            const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+            const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+            if (maxC - minC < 10) {
+              const gray = Math.round(((r + g + b) / 3) * 15 / 255);
+              indices[p] = 240 + gray;
+            } else {
+              const ri = Math.round(r * 5 / 255);
+              const gi = Math.round(g * 7 / 255);
+              const bi = Math.round(b * 4 / 255);
+              indices[p] = (ri * 40) + (gi * 5) + bi;
+            }
+          }
+
+          // Graphic Control Extension
+          writeBytes([0x21, 0xf9, 0x04, 0x04]);
+          writeU16(delayCs);
+          writeBytes([0x00, 0x00]);
+
+          // Image Descriptor
+          out.push(0x2c);
+          writeU16(0);
+          writeU16(0);
+          writeU16(width);
+          writeU16(height);
+          out.push(0x00);
+
+          // LZW Image Data
+          out.push(minCodeSize);
+          writeBytes(lzwCompress(indices));
+        }
+
+        // GIF Trailer
+        out.push(0x3b);
+        return new Blob([new Uint8Array(out)], { type: 'image/gif' });
+      }
+
+      // =========================================================================
+      // 7. DIMENSION HELPERS & UI SYNCHRONIZATION
+      // =========================================================================
+      function getExportDimensions() {
+        const shortSide = state.resolution === 2160 ? 2160 : 1080;
+        const longSide = state.resolution === 2160 ? 3840 : 1920;
+        if (state.aspect === '9:16') {
+          return { width: shortSide, height: longSide };
+        }
+        return { width: longSide, height: shortSide };
+      }
+
+      function getPreviewDimensions() {
+        if (state.aspect === '9:16') {
+          return { width: 540, height: 960 };
+        }
+        return { width: 960, height: 540 };
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, sec);
+        return `${s.toFixed(1)}s`;
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, sec);
+        const mins = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(mins).padStart(2, '0')}:${rem}`;
+      }
+
+      function syncSpecLabels() {
+        const { width, height } = getExportDimensions();
+        const fmtUpper = state.format.toUpperCase();
+        const resTag = state.resolution === 2160 ? '2160p' : '1080p';
+
+        exportDimLabel.textContent = `${width} × ${height}`;
+        const deviceTag = state.aspect === '16:9' ? 'MacBook' : 'iPhone';
+        headerSpecBadge.textContent = `${deviceTag} • ${width}×${height} • ${state.fps}fps • ${fmtUpper}`;
+        exportBtnLabel.textContent = state.format === 'gif'
+          ? `Export ${resTag} GIF (${state.fps}fps)`
+          : `Export ${resTag} MP4 (${state.fps}fps)`;
+
+        if (state.format === 'gif') {
+          formatHint.textContent = 'Encodes an animated looping GIF directly in your browser (silent; optimized palette for crisp UI edges).';
+        } else {
+          formatHint.textContent = 'Exports video with synchronized keyboard clicking audio. Uses native MP4 when supported by your browser (or high-bitrate WebM fallback).';
+        }
+
+        // Resize preview canvas if aspect changed
+        const prev = getPreviewDimensions();
+        if (previewCanvas.width !== prev.width || previewCanvas.height !== prev.height) {
+          previewCanvas.width = prev.width;
+          previewCanvas.height = prev.height;
+        }
+      }
+
+      function updatePhaseUI(t, timeline) {
+        const pct = timeline.totalDuration > 0 ? Math.round((t / timeline.totalDuration) * 1000) : 0;
+        timelineSlider.value = String(Math.min(1000, Math.max(0, pct)));
+        timeReadout.textContent = `${formatTime(t)} / ${formatTime(timeline.totalDuration)}`;
+        stageDurationBadge.textContent = `${formatMMSS(t)} / ${formatMMSS(timeline.totalDuration)}`;
+
+        if (t < timeline.startTyping) {
+          phaseBadge.textContent = 'Opening Chrome';
+        } else if (t < timeline.typingEnd) {
+          phaseBadge.textContent = 'Typing URL';
+        } else if (t < timeline.pageOpenTime) {
+          phaseBadge.textContent = 'Loading Page';
+        } else {
+          phaseBadge.textContent = 'URL Opened';
+        }
+      }
+
+      function renderPreviewNow() {
+        const timeline = buildTimeline();
+        if (state.currentTime > timeline.totalDuration) {
+          state.currentTime = timeline.totalDuration;
+        }
+        renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTime, timeline);
+        updatePhaseUI(state.currentTime, timeline);
+      }
+
+      // =========================================================================
+      // 8. PLAYBACK LOOP
+      // =========================================================================
+      function setPlayButtonUI(playing) {
+        playIcon.classList.toggle('hidden', playing);
+        pauseIcon.classList.toggle('hidden', !playing);
+      }
+
+      function stopPlayback() {
+        state.isPlaying = false;
+        setPlayButtonUI(false);
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+      }
+
+      function startPlayback(fromStart) {
+        if (state.isExporting) return;
+        const timeline = buildTimeline();
+        if (fromStart || state.currentTime >= timeline.totalDuration - 0.05) {
+          state.currentTime = 0;
+          state.lastTriggeredEventIdx = -1;
+        } else {
+          // Sync event index to currentTime so we don't replay past clicks
+          let idx = -1;
+          for (let i = 0; i < timeline.events.length; i++) {
+            if (timeline.events[i].time <= state.currentTime) idx = i;
+          }
+          state.lastTriggeredEventIdx = idx;
+        }
+
+        if (state.soundEnabled) ensureAudioCtx();
+        state.isPlaying = true;
+        setPlayButtonUI(true);
+        state.lastRafTs = performance.now();
+
+        const tick = (now) => {
+          if (!state.isPlaying) return;
+          const dt = Math.min(0.1, (now - state.lastRafTs) / 1000);
+          state.lastRafTs = now;
+          state.currentTime += dt;
+
+          const tl = buildTimeline();
+          // Trigger clicking audio events crossed in this frame
+          if (state.soundEnabled) {
+            for (let i = state.lastTriggeredEventIdx + 1; i < tl.events.length; i++) {
+              const ev = tl.events[i];
+              if (ev.time <= state.currentTime) {
+                playKeySound(ev.kind, ev.char ? ev.char.charCodeAt(0) : 65, null);
+                state.lastTriggeredEventIdx = i;
+              } else {
+                break;
+              }
+            }
+          }
+
+          if (state.currentTime >= tl.totalDuration) {
+            state.currentTime = tl.totalDuration;
+            renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTime, tl);
+            updatePhaseUI(state.currentTime, tl);
+            stopPlayback();
+            return;
+          }
+
+          renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTime, tl);
+          updatePhaseUI(state.currentTime, tl);
+          state.rafId = requestAnimationFrame(tick);
+        };
+
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
+      // 9. EXPORT ENGINE (MP4 / WEBM WITH AUDIO + PURE-JS GIF)
+      // =========================================================================
+      function pickSupportedVideoMime() {
+        if (typeof MediaRecorder === 'undefined') return null;
+        const candidates = [
+          { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+          { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
+          { mime: 'video/webm;codecs=vp9,opus', ext: 'webm', label: 'WebM (VP9 + Opus)' },
+          { mime: 'video/webm;codecs=vp8,opus', ext: 'webm', label: 'WebM (VP8 + Opus)' },
+          { mime: 'video/webm', ext: 'webm', label: 'WebM' },
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          if (MediaRecorder.isTypeSupported(candidates[i].mime)) {
+            return candidates[i];
+          }
+        }
+        return null;
+      }
+
+      function finishExportDownload(blob, filename, subtitle) {
+        if (state.lastBlobUrl) {
+          URL.revokeObjectURL(state.lastBlobUrl);
+        }
+        const url = URL.createObjectURL(blob);
+        state.lastBlobUrl = url;
+
+        const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+        exportResultTitle.textContent = `${filename} (${sizeMB} MB)`;
+        exportResultSub.textContent = subtitle;
+        exportDownloadLink.href = url;
+        exportDownloadLink.download = filename;
+        exportResultWrap.classList.remove('hidden');
+
+        // Trigger automatic download
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      async function exportVideoMP4() {
+        const mimeInfo = pickSupportedVideoMime();
+        if (!mimeInfo) {
+          exportStatusText.textContent = 'MediaRecorder is not supported in this browser.';
+          return;
+        }
+
+        const { width, height } = getExportDimensions();
+        const timeline = buildTimeline();
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = width;
+        offCanvas.height = height;
+        const offCtx = offCanvas.getContext('2d');
+
+        // Draw initial frame
+        renderFrame(offCtx, width, height, 0, timeline);
+
+        const videoStream = offCanvas.captureStream(state.fps);
+        const tracks = [...videoStream.getVideoTracks()];
+
+        // Attach synchronized audio track if enabled
+        let audioDest = null;
+        if (state.soundEnabled) {
+          const ctx = ensureAudioCtx();
+          if (ctx) {
+            audioDest = ctx.createMediaStreamDestination();
+            // Subtle silent keep-alive oscillator so audio track stays active across the full duration
+            const silentOsc = ctx.createOscillator();
+            const silentGain = ctx.createGain();
+            silentGain.gain.setValueAtTime(0.00001, ctx.currentTime);
+            silentOsc.connect(silentGain);
+            silentGain.connect(audioDest);
+            silentOsc.start();
+            audioDest._keepAliveOsc = silentOsc;
+            tracks.push(...audioDest.stream.getAudioTracks());
+          }
+        }
+
+        const combinedStream = new MediaStream(tracks);
+        const bitrate = state.resolution === 2160 ? 28000000 : 12000000;
+        const chunks = [];
+        let recorder;
+        try {
+          recorder = new MediaRecorder(combinedStream, {
+            mimeType: mimeInfo.mime,
+            videoBitsPerSecond: bitrate,
+          });
+        } catch (err) {
+          recorder = new MediaRecorder(combinedStream);
+        }
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        const stoppedPromise = new Promise((resolve) => {
+          recorder.onstop = () => resolve();
+        });
+
+        recorder.start(250);
+        const startPerf = performance.now();
+        let nextEvIdx = 0;
+
+        await new Promise((resolve) => {
+          const step = (now) => {
+            if (state.exportCancelled) {
+              resolve();
+              return;
+            }
+            const elapsed = (now - startPerf) / 1000;
+            const t = Math.min(elapsed, timeline.totalDuration);
+
+            // Trigger clicking sound directly into recording stream
+            if (state.soundEnabled && audioDest) {
+              while (nextEvIdx < timeline.events.length && timeline.events[nextEvIdx].time <= t) {
+                const ev = timeline.events[nextEvIdx];
+                playKeySound(ev.kind, ev.char ? ev.char.charCodeAt(0) : 65, audioDest);
+                nextEvIdx++;
+              }
+            }
+
+            renderFrame(offCtx, width, height, t, timeline);
+            // Mirror to live preview so user sees recording progress
+            previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+            updatePhaseUI(t, timeline);
+
+            const pct = Math.min(100, Math.round((t / timeline.totalDuration) * 100));
+            exportPercentText.textContent = `${pct}%`;
+            exportProgressBar.style.width = `${pct}%`;
+            exportStatusText.textContent = `Recording ${width}×${height} @ ${state.fps}fps...`;
+
+            if (elapsed >= timeline.totalDuration) {
+              resolve();
+              return;
+            }
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+
+        if (audioDest && audioDest._keepAliveOsc) {
+          try { audioDest._keepAliveOsc.stop(); } catch (e) {}
+        }
+
+        if (recorder.state !== 'inactive') {
+          recorder.stop();
+        }
+        await stoppedPromise;
+
+        if (state.exportCancelled) return;
+
+        const blob = new Blob(chunks, { type: mimeInfo.mime.split(';')[0] });
+        const domainSlug = extractDomain(timeline.url).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+        const deviceSlug = state.aspect === '16:9' ? 'macbook' : 'iphone';
+        const filename = `${deviceSlug}-chrome-${domainSlug}-${state.resolution}p-${state.fps}fps.${mimeInfo.ext}`;
+        const sub = mimeInfo.ext === 'mp4'
+          ? `${width}×${height} • ${state.fps}fps • ${mimeInfo.label}`
+          : `${width}×${height} • ${state.fps}fps • Browser used ${mimeInfo.label} fallback`;
+        finishExportDownload(blob, filename, sub);
+      }
+
+      async function exportGIF() {
+        const timeline = buildTimeline();
+        // GIF encoding in JS: scale cleanly so memory & encoding stay fast while respecting aspect & resolution tier
+        const baseShort = state.resolution === 2160 ? 540 : 360;
+        const baseLong = state.resolution === 2160 ? 960 : 640;
+        const gifW = state.aspect === '9:16' ? baseShort : baseLong;
+        const gifH = state.aspect === '9:16' ? baseLong : baseShort;
+
+        // GIF spec frame delay is in 1/100s units (min 2cs = 50fps; 30fps -> 3cs, 60fps -> 2cs)
+        const effectiveFps = state.fps === 60 ? 30 : 20;
+        const delayCs = Math.max(2, Math.round(100 / effectiveFps));
+        const totalFrames = Math.max(10, Math.ceil(timeline.totalDuration * effectiveFps));
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = gifW;
+        offCanvas.height = gifH;
+        const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+        const framesRGBA = [];
+        for (let i = 0; i < totalFrames; i++) {
+          if (state.exportCancelled) return;
+          const t = (i / (totalFrames - 1)) * timeline.totalDuration;
+          renderFrame(offCtx, gifW, gifH, t, timeline);
+          framesRGBA.push(offCtx.getImageData(0, 0, gifW, gifH).data);
+
+          previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+          updatePhaseUI(t, timeline);
+
+          const pct = Math.round(((i + 1) / totalFrames) * 75);
+          exportPercentText.textContent = `${pct}%`;
+          exportProgressBar.style.width = `${pct}%`;
+          exportStatusText.textContent = `Capturing GIF frame ${i + 1} / ${totalFrames}...`;
+
+          if (i % 4 === 0) {
+            await new Promise((r) => setTimeout(r, 0));
+          }
+        }
+
+        if (state.exportCancelled) return;
+
+        exportStatusText.textContent = 'Compressing GIF89a (LZW)...';
+        exportPercentText.textContent = '85%';
+        exportProgressBar.style.width = '85%';
+        await new Promise((r) => setTimeout(r, 20));
+
+        const blob = encodeGIF(framesRGBA, gifW, gifH, delayCs);
+        exportPercentText.textContent = '100%';
+        exportProgressBar.style.width = '100%';
+
+        const domainSlug = extractDomain(timeline.url).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+        const deviceSlug = state.aspect === '16:9' ? 'macbook' : 'iphone';
+        const filename = `${deviceSlug}-chrome-${domainSlug}-${state.resolution}p.gif`;
+        finishExportDownload(blob, filename, `${gifW}×${gifH} • ${effectiveFps}fps looping GIF`);
+      }
+
+      async function handleExport() {
+        if (state.isExporting) return;
+        stopPlayback();
+        state.isExporting = true;
+        state.exportCancelled = false;
+
+        exportBtn.disabled = true;
+        exportResultWrap.classList.add('hidden');
+        exportProgressWrap.classList.remove('hidden');
+        exportProgressBar.style.width = '0%';
+        exportPercentText.textContent = '0%';
+
+        try {
+          if (state.format === 'gif') {
+            await exportGIF();
+          } else {
+            await exportVideoMP4();
+          }
+        } catch (err) {
+          exportStatusText.textContent = `Export failed: ${err.message || 'Unknown error'}`;
+        } finally {
+          state.isExporting = false;
+          exportBtn.disabled = false;
+          if (state.exportCancelled) {
+            exportProgressWrap.classList.add('hidden');
+          } else {
+            setTimeout(() => {
+              if (!state.isExporting) exportProgressWrap.classList.add('hidden');
+            }, 900);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 10. EVENT LISTENERS
+      // =========================================================================
+      urlInput.addEventListener('input', () => {
+        state.url = urlInput.value;
+        stopPlayback();
+        state.currentTime = 0;
+        renderPreviewNow();
+      });
+
+      document.querySelectorAll('.preset-url-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          urlInput.value = btn.dataset.presetUrl;
+          state.url = btn.dataset.presetUrl;
+          stopPlayback();
+          startPlayback(true);
+        });
+      });
+
+      function handlePhotoFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            state.photoImg = img;
+            state.photoName = file.name;
+            photoThumb.src = e.target.result;
+            photoFileName.textContent = file.name;
+            photoMeta.textContent = `${img.naturalWidth}×${img.naturalHeight} • Click to replace`;
+            photoEmptyState.classList.add('hidden');
+            photoPreviewState.classList.remove('hidden');
+            clearPhotoBtn.classList.remove('hidden');
+            // Jump to opened page preview so creator immediately sees their uploaded photo
+            const tl = buildTimeline();
+            stopPlayback();
+            state.currentTime = Math.min(tl.totalDuration, tl.pageOpenTime + 0.5);
+            renderPreviewNow();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      photoInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handlePhotoFile(e.target.files[0]);
+        }
+      });
+
+      photoDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        photoDropZone.classList.add('border-blue-500');
+      });
+      photoDropZone.addEventListener('dragleave', () => {
+        photoDropZone.classList.remove('border-blue-500');
+      });
+      photoDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        photoDropZone.classList.remove('border-blue-500');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handlePhotoFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      clearPhotoBtn.addEventListener('click', () => {
+        state.photoImg = null;
+        state.photoName = '';
+        photoInput.value = '';
+        photoThumb.src = '';
+        photoPreviewState.classList.add('hidden');
+        photoEmptyState.classList.remove('hidden');
+        clearPhotoBtn.classList.add('hidden');
+        renderPreviewNow();
+      });
+
+      function bindSegmentGroup(selector, attr, onSelect) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => { b.dataset.active = 'false'; });
+            btn.dataset.active = 'true';
+            onSelect(btn.dataset[attr]);
+          });
+        });
+      }
+
+      bindSegmentGroup('.speed-btn', 'speed', (val) => {
+        state.speed = val;
+        stopPlayback();
+        state.currentTime = 0;
+        renderPreviewNow();
+      });
+
+      bindSegmentGroup('.swatch-btn', 'bg', (val) => {
+        state.bg = val;
+        renderPreviewNow();
+      });
+
+      bindSegmentGroup('.res-btn', 'res', (val) => {
+        state.resolution = Number(val);
+        syncSpecLabels();
+      });
+
+      bindSegmentGroup('.ratio-btn', 'ratio', (val) => {
+        state.aspect = val;
+        syncSpecLabels();
+        renderPreviewNow();
+      });
+
+      bindSegmentGroup('.fmt-btn', 'fmt', (val) => {
+        state.format = val;
+        syncSpecLabels();
+      });
+
+      bindSegmentGroup('.fps-btn', 'fps', (val) => {
+        state.fps = Number(val);
+        syncSpecLabels();
+      });
+
+      soundToggleHeader.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundIconOn.classList.toggle('hidden', !state.soundEnabled);
+        soundIconOff.classList.toggle('hidden', state.soundEnabled);
+        soundLabelHeader.textContent = state.soundEnabled ? 'SFX On' : 'SFX Off';
+        if (state.soundEnabled) ensureAudioCtx();
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (state.isPlaying) {
+          stopPlayback();
+        } else {
+          startPlayback(false);
+        }
+      });
+
+      replayBtn.addEventListener('click', () => {
+        startPlayback(true);
+      });
+
+      timelineSlider.addEventListener('input', () => {
+        stopPlayback();
+        const tl = buildTimeline();
+        state.currentTime = (Number(timelineSlider.value) / 1000) * tl.totalDuration;
+        renderPreviewNow();
+      });
+
+      exportBtn.addEventListener('click', handleExport);
+
+      cancelExportBtn.addEventListener('click', () => {
+        state.exportCancelled = true;
+      });
+
+      // =========================================================================
+      // 11. INIT
+      // =========================================================================
+      syncSpecLabels();
+      // Start at an inviting mid-typing preview frame so the stage looks alive immediately
+      const initTl = buildTimeline();
+      state.currentTime = Math.min(initTl.typingEnd * 0.65, initTl.totalDuration);
+      renderPreviewNow();
+    })();
+  </script>
+</body>
+</html>
