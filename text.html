@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence &amp; Documentary Text-to-Video Engine</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #090b10;
+      color: #f3f4f6;
+      margin: 0;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #232836;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #ffffff;
+      margin-top: -4.5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #232836;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #ffffff;
+    }
+    .seg-btn {
+      transition: all 0.14s ease;
+    }
+    .seg-btn[data-active="true"] {
+      background: #d97706;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(217, 119, 6, 0.45);
+    }
+    .seg-btn[data-active="false"] {
+      background: transparent;
+      color: #9ca3af;
+    }
+    .seg-btn[data-active="false"]:hover {
+      color: #f3f4f6;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .chip-toggle {
+      transition: all 0.14s ease;
+    }
+    .chip-toggle[data-active="true"] {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+    }
+    .chip-toggle[data-active="false"] {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #9ca3af;
+    }
+    .chip-toggle[data-active="false"]:hover {
+      color: #e5e7eb;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .color-dot[data-active="true"] {
+      box-shadow: 0 0 0 2px #090b10, 0 0 0 4px #ffffff;
+      transform: scale(1.08);
+    }
+    .stage-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-white/10 bg-[#0e1118]/95 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center shrink-0 shadow-md shadow-amber-500/20">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white truncate">Evidence &amp; Documentary Video Engine</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerSpecBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">
+          1080×1920 • 30fps • MP4
+        </span>
+        <button id="safeZoneBtn" type="button" class="chip-toggle text-xs font-medium px-2.5 py-1.5 rounded-lg border inline-flex items-center gap-1.5" data-active="false" title="Show Reels/Shorts safe-zone guide in preview only">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="4" y="3" width="16" height="18" rx="2" stroke-dasharray="3 2"></rect>
+          </svg>
+          <span class="hidden sm:inline">Safe Zone</span>
+        </button>
+        <button id="masterSoundBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition">
+          <svg id="soundOnIcon" class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="w-3.5 h-3.5 text-gray-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"></line>
+            <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"></line>
+          </svg>
+          <span id="soundLabel">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- Left Controls Panel -->
+    <section class="lg:col-span-5 xl:col-span-4 space-y-4">
+      <!-- 1. Script & Evidence Markup -->
+      <div class="rounded-2xl bg-[#121620] border border-white/10 p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">1. Evidence Script</h2>
+          <span id="beatCountBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">3 beats detected</span>
+        </div>
+
+        <!-- Sample Presets -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-sample="whistleblower" class="sample-btn text-[11px] px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-gray-200 transition">Tech Leak</button>
+          <button type="button" data-sample="financial" class="sample-btn text-[11px] px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-gray-200 transition">Financial Audit</button>
+          <button type="button" data-sample="patent" class="sample-btn text-[11px] px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-gray-200 transition">Secret Patent</button>
+          <button type="button" data-sample="technews" class="sample-btn text-[11px] px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-gray-200 transition">Tech News</button>
+          <button type="button" data-sample="geopolitics" class="sample-btn text-[11px] px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-gray-200 transition">Geopolitics</button>
+        </div>
+
+        <!-- Inline Markup Toolbar -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <button type="button" data-wrap="highlight" class="markup-btn text-[11px] font-medium px-2 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 transition">
+            + Highlight <span class="opacity-65">== ==</span>
+          </button>
+          <button type="button" data-wrap="redact" class="markup-btn text-[11px] font-medium px-2 py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 transition">
+            + Redact <span class="opacity-65">[[ ]]</span>
+          </button>
+          <button type="button" data-wrap="circle" class="markup-btn text-[11px] font-medium px-2 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition">
+            + Red Circle <span class="opacity-65">(( ))</span>
+          </button>
+        </div>
+
+        <textarea
+          id="scriptInput"
+          rows="6"
+          spellcheck="false"
+          class="custom-scroll w-full rounded-xl bg-[#0a0d14] border border-white/10 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none p-3 text-xs sm:text-sm leading-relaxed text-gray-100 placeholder-gray-500 resize-y"
+          placeholder="Paste text here. Use ==highlight==, [[redacted reveal]], and ((circled evidence))."
+        ></textarea>
+
+        <!-- Header / Case ID & Stamp -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label for="docHeaderInput" class="block text-[11px] font-medium text-gray-400">Document Header</label>
+            <input id="docHeaderInput" type="text" value="EXHIBIT A — INTERNAL MEMO #409" class="w-full rounded-lg bg-[#0a0d14] border border-white/10 focus:border-amber-500 outline-none px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div class="space-y-1">
+            <label for="stampSelect" class="block text-[11px] font-medium text-gray-400">Finale Stamp Slam</label>
+            <select id="stampSelect" class="w-full rounded-lg bg-[#0a0d14] border border-white/10 focus:border-amber-500 outline-none px-2.5 py-1.5 text-xs text-white">
+              <option value="CONFIDENTIAL" selected>CONFIDENTIAL</option>
+              <option value="LEAKED">LEAKED</option>
+              <option value="DECLASSIFIED">DECLASSIFIED</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="EXHIBIT A">EXHIBIT A</option>
+              <option value="NONE">No Stamp</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional Custom Background Texture Upload -->
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <label for="bgPhotoInput" class="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0a0d14] border border-dashed border-white/15 hover:border-amber-500/50 cursor-pointer transition min-w-0">
+            <input id="bgPhotoInput" type="file" accept="image/*" class="hidden" />
+            <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span id="bgPhotoLabel" class="text-[11px] text-gray-300 truncate">Optional backdrop / texture photo...</span>
+          </label>
+          <button id="clearBgPhotoBtn" type="button" class="hidden text-[11px] px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-medium transition">Clear</button>
+        </div>
+      </div>
+
+      <!-- 2. Documentary Style & Effects Suite -->
+      <div class="rounded-2xl bg-[#121620] border border-white/10 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">2. Style &amp; FX Suite</h2>
+          <span class="text-[11px] text-gray-500">Real-time canvas</span>
+        </div>
+
+        <!-- Theme Presets -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-medium text-gray-300">Document Theme</span>
+          <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-2 gap-1.5 text-[11px] font-medium">
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="declassified" data-active="true">Declassified</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="newspaper" data-active="false">Newspaper</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="noir" data-active="false">Dark Noir</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="vox" data-active="false">Editorial</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="court" data-active="false">Court File</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="technical" data-active="false">Technical</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="techadvance" data-active="false">Tech Advance</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="technews" data-active="false">Tech News</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="geopolitics" data-active="false">Geopolitics</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="world" data-active="false">World Brief</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="cybervault" data-active="false">Cyber Vault</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="radarops" data-active="false">Radar Ops</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="datacenter" data-active="false">Data Stream</button>
+            <button type="button" class="seg-btn theme-btn py-1.5 px-2 rounded-lg border border-white/10" data-theme="blackbox" data-active="false">Black Box</button>
+          </div>
+        </div>
+
+        <!-- Highlight Marker Color + Pacing -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Highlight Color</span>
+            <div class="flex items-center gap-2 h-[34px]">
+              <button type="button" title="Evidence Yellow" class="color-dot w-6 h-6 rounded-full transition" data-color="#fde047" data-active="true" style="background:#fde047;"></button>
+              <button type="button" title="Alert Crimson" class="color-dot w-6 h-6 rounded-full transition" data-color="#fb7185" data-active="false" style="background:#fb7185;"></button>
+              <button type="button" title="Forensic Cyan" class="color-dot w-6 h-6 rounded-full transition" data-color="#38bdf8" data-active="false" style="background:#38bdf8;"></button>
+              <button type="button" title="Signal Green" class="color-dot w-6 h-6 rounded-full transition" data-color="#4ade80" data-active="false" style="background:#4ade80;"></button>
+              <button type="button" title="Amber" class="color-dot w-6 h-6 rounded-full transition" data-color="#fb923c" data-active="false" style="background:#fb923c;"></button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Pacing</span>
+            <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0a0d14] border border-white/10 text-[11px] font-medium">
+              <button type="button" class="seg-btn pace-btn py-1 rounded-lg" data-pace="slow" data-active="false">Slow</button>
+              <button type="button" class="seg-btn pace-btn py-1 rounded-lg" data-pace="mid" data-active="true">Docu</button>
+              <button type="button" class="seg-btn pace-btn py-1 rounded-lg" data-pace="fast" data-active="false">Shorts</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zoom Intensity Slider -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-gray-300">Camera Zoom-In Depth</span>
+            <span id="zoomValLabel" class="font-mono text-amber-400">1.45×</span>
+          </div>
+          <input id="zoomSlider" type="range" min="110" max="185" value="145" class="w-full" />
+        </div>
+
+        <!-- Visual FX Toggles (32 Effects) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="block text-xs font-medium text-gray-300">Visual Effects <span id="fxActiveCount" class="text-[10px] font-mono text-amber-400">(6/32)</span></span>
+            <div class="flex items-center gap-1.5">
+              <button id="fxPresetDocuBtn" type="button" class="text-[10px] px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-gray-300 transition">Reset</button>
+              <button id="fxClearAllBtn" type="button" class="text-[10px] px-2 py-0.5 rounded bg-white/5 hover:bg-rose-500/20 text-gray-300 hover:text-rose-300 transition">All Off</button>
+            </div>
+          </div>
+          <div class="custom-scroll max-h-48 overflow-y-auto pr-1 flex flex-wrap gap-1.5">
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="stampOverlay" data-active="true">Confidential Stamp</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="scanBeam" data-active="true">Scanning Beam</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="spotlight" data-active="true">Focus Spotlight</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="filmGrain" data-active="true">35mm Grain</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="handheld" data-active="true">Camera Drift</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="vignette" data-active="true">Noir Vignette</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="crtScanlines" data-active="false">CRT Scanlines</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="chromatic" data-active="false">Chromatic Split</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="glitchSlices" data-active="false">Glitch Slices</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="letterbox" data-active="false">Cinema Letterbox</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="cameraRec" data-active="false">REC Viewfinder</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="crosshair" data-active="false">Target Crosshair</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="lightLeak" data-active="false">Film Light Leak</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="flicker" data-active="false">Projector Flicker</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="sepiaTone" data-active="false">Sepia Archive</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="grayscale" data-active="false">B&amp;W Noir</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="blueprintGrid" data-active="false">HUD Grid</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="cornerTicks" data-active="false">Frame Brackets</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="dustSpecs" data-active="false">Dust &amp; Hair</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="paperFold" data-active="false">Paper Crease</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="highlighterGlow" data-active="false">Marker Glow</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="heartbeatPulse" data-active="false">Beat Pulse Zoom</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="flashTransition" data-active="false">Reveal Flash</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="edgeBurn" data-active="false">Burnt Edge</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="halftone" data-active="false">Print Halftone</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="barcodeTag" data-active="false">Case Barcode</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="progressBar" data-active="false">Timeline Bar</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="timestampHud" data-active="false">Live Timestamp</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="matrixTicks" data-active="false">Cipher Rain</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="radarPingRing" data-active="false">Sonar Ping Ring</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="shutterBars" data-active="false">Venetian Blinds</button>
+            <button type="button" class="chip-toggle fx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-fx="watermark" data-active="false">Classified Watermark</button>
+          </div>
+        </div>
+
+        <!-- Optional Outro Logo Reveal -->
+        <div class="space-y-1">
+          <label for="logoRevealInput" class="block text-[11px] font-medium text-gray-400">Outro Logo Reveal Text <span class="text-gray-500">(Optional)</span></label>
+          <input id="logoRevealInput" type="text" placeholder="e.g. KERNEL WAY" class="w-full rounded-lg bg-[#0a0d14] border border-white/10 focus:border-amber-500 outline-none px-2.5 py-1.5 text-xs text-white placeholder-gray-600" />
+        </div>
+
+        <!-- SFX Mixer Toggles -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="block text-xs font-medium text-gray-300">Audio SFX Mixer (Baked into MP4)</span>
+            <span class="text-[10px] text-gray-500">Tap to toggle &amp; preview</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="drone" data-active="true">Cinematic Drone</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="typing" data-active="true">Keyboard Typing</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="encryption" data-active="true">Encryption</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="radar" data-active="true">Radar / Scan</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="door" data-active="true">Metallic Door</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="nav" data-active="true">Digital Nav</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="data" data-active="true">Data Stream</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="uiclick" data-active="true">UI Click</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="impact" data-active="true">Impact + Reveal</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="marker" data-active="true">Marker Swipe</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="boom" data-active="true">Sub-Bass Hit</button>
+            <button type="button" class="chip-toggle sfx-btn text-[11px] font-medium px-2 py-1 rounded-lg border" data-sfx="tick" data-active="false">Scanner Tick</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Export Settings -->
+      <div class="rounded-2xl bg-[#121620] border border-white/10 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">3. Export Video</h2>
+          <span id="exportDimLabel" class="text-[11px] font-mono text-amber-400">1080 × 1920</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Resolution</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0a0d14] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn res-btn py-1.5 rounded-lg" data-res="1080" data-active="true">1080p</button>
+              <button type="button" class="seg-btn res-btn py-1.5 rounded-lg" data-res="2160" data-active="false">2160p</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Aspect Ratio</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0a0d14] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn ratio-btn py-1.5 rounded-lg" data-ratio="9:16" data-active="true">9:16</button>
+              <button type="button" class="seg-btn ratio-btn py-1.5 rounded-lg" data-ratio="16:9" data-active="false">16:9</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Format</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0a0d14] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn fmt-btn py-1.5 rounded-lg" data-fmt="mp4" data-active="true">MP4</button>
+              <button type="button" class="seg-btn fmt-btn py-1.5 rounded-lg" data-fmt="gif" data-active="false">GIF</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-gray-300">Frame Rate</span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0a0d14] border border-white/10 text-xs font-medium">
+              <button type="button" class="seg-btn fps-btn py-1.5 rounded-lg" data-fps="30" data-active="true">30 fps</button>
+              <button type="button" class="seg-btn fps-btn py-1.5 rounded-lg" data-fps="60" data-active="false">60 fps</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="exportBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-600/25 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+          </svg>
+          <span id="exportBtnLabel">Export 1080p MP4 (30fps)</span>
+        </button>
+
+        <div id="exportProgressWrap" class="hidden space-y-1.5 rounded-xl bg-[#0a0d14] border border-white/10 p-3">
+          <div class="flex items-center justify-between text-xs">
+            <span id="exportStatusText" class="text-gray-200 font-medium">Rendering...</span>
+            <span id="exportPercentText" class="font-mono text-amber-400">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="exportProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-rose-500 rounded-full transition-all duration-150" style="width: 0%;"></div>
+          </div>
+          <div class="flex justify-end">
+            <button id="cancelExportBtn" type="button" class="text-[11px] text-gray-400 hover:text-rose-400 transition">Cancel</button>
+          </div>
+        </div>
+
+        <div id="exportResultWrap" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="exportResultTitle" class="text-xs font-semibold text-emerald-300 truncate">Export ready</p>
+            <p id="exportResultSub" class="text-[11px] text-emerald-200/75 truncate">Saved automatically</p>
+          </div>
+          <a id="exportDownloadLink" href="#" download="evidence-docu.mp4" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition">
+            Download
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Stage & Timeline -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4 lg:sticky lg:top-20">
+      <div class="rounded-2xl bg-[#121620] border border-white/10 overflow-hidden flex flex-col">
+        <!-- Stage Top Bar -->
+        <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="font-medium text-gray-200">Documentary Stage</span>
+            <span id="phaseBadge" class="px-2 py-0.5 rounded-md bg-white/5 text-amber-300 text-[11px] truncate">Scanning</span>
+          </div>
+          <span id="stageDurationBadge" class="font-mono text-gray-400 text-[11px] shrink-0">00:00.0 / 00:09.0</span>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div class="stage-grid relative flex items-center justify-center p-4 sm:p-6 min-h-[420px] sm:min-h-[560px] max-h-[700px]">
+          <canvas
+            id="previewCanvas"
+            class="max-w-full max-h-[600px] rounded-xl shadow-2xl shadow-black/80 border border-white/10"
+          ></canvas>
+        </div>
+
+        <!-- Transport & Beat Marker Scrubber -->
+        <div class="px-4 py-3.5 border-t border-white/10 bg-[#0d1018] space-y-2.5">
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="playPauseBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-600 hover:bg-amber-500 text-white transition shrink-0" title="Play / Pause">
+              <svg id="playIcon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+              </svg>
+            </button>
+
+            <button id="replayBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition shrink-0" title="Replay from 0s">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.49 9A9 9 0 005.64 5.64L4 7m16 10l-1.64 1.36A9 9 0 013.51 15"></path>
+              </svg>
+            </button>
+
+            <div class="flex-1 min-w-[180px] relative pt-1">
+              <div id="beatMarkersRow" class="relative h-2.5 mb-0.5 pointer-events-none"></div>
+              <input id="timelineSlider" type="range" min="0" max="1000" value="0" class="w-full" />
+            </div>
+
+            <span id="timeReadout" class="font-mono text-xs text-gray-300 shrink-0 w-24 text-right">0.0s / 9.0s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SAMPLE SCRIPTS & THEME DEFINITIONS
+      // =========================================================================
+      const SAMPLES = {
+        whistleblower: {
+          header: 'EXHIBIT A — INTERNAL MEMO #409',
+          stamp: 'CONFIDENTIAL',
+          text:
+            'On October 14, internal logs confirmed that ==4.2 million user sessions== were silently routed through an undocumented proxy cluster.\n\n' +
+            'Senior leadership approved the bypass under project [[NIGHTSHADE]] without filing a public security disclosure.\n\n' +
+            'Audit timestamps show the patch was delayed by ((118 days)) while acquisition talks were finalized.',
+        },
+        financial: {
+          header: 'SEC FILING 10-K — FOOTNOTE 19',
+          stamp: 'VERIFIED',
+          text:
+            'Between Q2 and Q4, offshore holding entities absorbed ==$840 million in operating losses== that never appeared on the consolidated balance sheet.\n\n' +
+            'External auditors flagged account [[CAYMAN-77B]] three weeks prior to the earnings call.\n\n' +
+            'Executive stock sales spiked ((412%)) in the forty-eight hours before the restatement.',
+        },
+        patent: {
+          header: 'USPTO ARCHIVE — DOCKET #2026-881',
+          stamp: 'DECLASSIFIED',
+          text:
+            'Buried inside a routine hardware filing, engineers described ==zero-latency neural compression== running entirely offline on consumer silicon.\n\n' +
+            'The original co-inventor listed as [[DR. A. VANCE]] was removed from all subsequent press releases.\n\n' +
+            'Prototype benchmarks achieved ((9.4x throughput)) at one-tenth the power envelope.',
+        },
+        technews: {
+          header: 'TECH WIRE — BREAKING BRIEF',
+          stamp: 'VERIFIED',
+          text:
+            'Foundry benchmarks leaked this morning reveal ==a 38% performance-per-watt jump== on the next-generation 2nm mobile node.\n\n' +
+            'Early wafer allocations were quietly reserved by [[HYPERSCALE LABS]] ahead of the Q3 keynote.\n\n' +
+            'Thermal throttling dropped by ((62%)) under sustained AI inference workloads.',
+        },
+        geopolitics: {
+          header: 'GLOBAL DESK — SITUATION BRIEF #14',
+          stamp: 'CONFIDENTIAL',
+          text:
+            'Satellite tracking confirmed that ==three undersea fiber corridors== experienced simultaneous rerouting across the strait overnight.\n\n' +
+            'Diplomatic cables point to an emergency summit hosted in [[GENEVA]] within forty-eight hours.\n\n' +
+            'Energy shipping insurance premiums surged ((29%)) before regional markets opened.',
+        },
+      };
+
+      const THEMES = {
+        declassified: {
+          name: 'Declassified',
+          stageBg: ['#141210', '#0a0908'],
+          paperBg: '#efe7d6',
+          paperEdge: '#d8cbb2',
+          ink: '#1e1b18',
+          mutedInk: '#6b5f4f',
+          ruleColor: 'rgba(65, 52, 38, 0.22)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#b91c1c',
+          scanColor: 'rgba(245, 158, 11, 0.35)',
+          isDarkPaper: false,
+          lineNumbers: false,
+        },
+        newspaper: {
+          name: 'Newspaper',
+          stageBg: ['#181716', '#0b0a0a'],
+          paperBg: '#f3efe6',
+          paperEdge: '#dcd5c7',
+          ink: '#141414',
+          mutedInk: '#57534e',
+          ruleColor: 'rgba(20, 20, 20, 0.25)',
+          headerFont: '"Playfair Display", Georgia, serif',
+          bodyFont: '"Playfair Display", Georgia, serif',
+          stampColor: '#991b1b',
+          scanColor: 'rgba(234, 179, 8, 0.32)',
+          isDarkPaper: false,
+          lineNumbers: false,
+        },
+        noir: {
+          name: 'Dark Noir',
+          stageBg: ['#06080f', '#020306'],
+          paperBg: '#111827',
+          paperEdge: '#1f2937',
+          ink: '#f1f5f9',
+          mutedInk: '#94a3b8',
+          ruleColor: 'rgba(148, 163, 184, 0.2)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: 'Inter, -apple-system, sans-serif',
+          stampColor: '#f43f5e',
+          scanColor: 'rgba(56, 189, 248, 0.42)',
+          isDarkPaper: true,
+          lineNumbers: false,
+        },
+        vox: {
+          name: 'Editorial',
+          stageBg: ['#11141d', '#090b10'],
+          paperBg: '#fafafa',
+          paperEdge: '#e5e7eb',
+          ink: '#0f172a',
+          mutedInk: '#64748b',
+          ruleColor: 'rgba(15, 23, 42, 0.14)',
+          headerFont: 'Inter, -apple-system, sans-serif',
+          bodyFont: 'Inter, -apple-system, sans-serif',
+          stampColor: '#dc2626',
+          scanColor: 'rgba(37, 99, 235, 0.3)',
+          isDarkPaper: false,
+          lineNumbers: false,
+        },
+        court: {
+          name: 'Court File',
+          stageBg: ['#13151a', '#090a0d'],
+          paperBg: '#f8f6f0',
+          paperEdge: '#e2ddd1',
+          ink: '#18181b',
+          mutedInk: '#71717a',
+          ruleColor: 'rgba(185, 28, 28, 0.28)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#b91c1c',
+          scanColor: 'rgba(220, 38, 38, 0.3)',
+          isDarkPaper: false,
+          lineNumbers: true,
+        },
+        technical: {
+          name: 'Technical',
+          stageBg: ['#07111f', '#030810'],
+          paperBg: '#0b192c',
+          paperEdge: '#1e3a5f',
+          ink: '#e2f1ff',
+          mutedInk: '#7dd3fc',
+          ruleColor: 'rgba(56, 189, 248, 0.28)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#38bdf8',
+          scanColor: 'rgba(56, 189, 248, 0.45)',
+          isDarkPaper: true,
+          lineNumbers: true,
+          motif: 'grid',
+        },
+        techadvance: {
+          name: 'Tech Advance',
+          stageBg: ['#090d1a', '#04060c'],
+          paperBg: '#0f172a',
+          paperEdge: '#2e3c5c',
+          ink: '#f8fafc',
+          mutedInk: '#5eead4',
+          ruleColor: 'rgba(45, 212, 191, 0.28)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: 'Inter, -apple-system, sans-serif',
+          stampColor: '#2dd4bf',
+          scanColor: 'rgba(45, 212, 191, 0.45)',
+          isDarkPaper: true,
+          lineNumbers: false,
+          motif: 'circuit',
+        },
+        technews: {
+          name: 'Tech News',
+          stageBg: ['#0c1220', '#060912'],
+          paperBg: '#ffffff',
+          paperEdge: '#cbd5e1',
+          ink: '#0f172a',
+          mutedInk: '#2563eb',
+          ruleColor: 'rgba(37, 99, 235, 0.24)',
+          headerFont: 'Inter, -apple-system, sans-serif',
+          bodyFont: 'Inter, -apple-system, sans-serif',
+          stampColor: '#2563eb',
+          scanColor: 'rgba(37, 99, 235, 0.32)',
+          isDarkPaper: false,
+          lineNumbers: false,
+          motif: 'breaking',
+        },
+        geopolitics: {
+          name: 'Geopolitics',
+          stageBg: ['#0e1210', '#060807'],
+          paperBg: '#161b18',
+          paperEdge: '#2c3530',
+          ink: '#ecefe9',
+          mutedInk: '#f59e0b',
+          ruleColor: 'rgba(245, 158, 11, 0.26)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#ef4444',
+          scanColor: 'rgba(245, 158, 11, 0.38)',
+          isDarkPaper: true,
+          lineNumbers: false,
+          motif: 'intel',
+        },
+        world: {
+          name: 'World Brief',
+          stageBg: ['#14161e', '#0a0b10'],
+          paperBg: '#f6f3ec',
+          paperEdge: '#d6cfc0',
+          ink: '#1c1917',
+          mutedInk: '#9a3412',
+          ruleColor: 'rgba(154, 52, 18, 0.25)',
+          headerFont: '"Playfair Display", Georgia, serif',
+          bodyFont: '"Playfair Display", Georgia, serif',
+          stampColor: '#9a3412',
+          scanColor: 'rgba(194, 65, 12, 0.28)',
+          isDarkPaper: false,
+          lineNumbers: false,
+          motif: 'globe',
+        },
+        cybervault: {
+          name: 'Cyber Vault',
+          stageBg: ['#060c0a', '#020403'],
+          paperBg: '#0b1411',
+          paperEdge: '#1f3b31',
+          ink: '#dcfce7',
+          mutedInk: '#34d399',
+          ruleColor: 'rgba(52, 211, 153, 0.28)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#10b981',
+          scanColor: 'rgba(16, 185, 129, 0.42)',
+          isDarkPaper: true,
+          lineNumbers: true,
+          motif: 'vault',
+        },
+        radarops: {
+          name: 'Radar Ops',
+          stageBg: ['#050c0e', '#020506'],
+          paperBg: '#07171c',
+          paperEdge: '#155e75',
+          ink: '#ecfeff',
+          mutedInk: '#22d3ee',
+          ruleColor: 'rgba(34, 211, 238, 0.28)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#22d3ee',
+          scanColor: 'rgba(34, 211, 238, 0.45)',
+          isDarkPaper: true,
+          lineNumbers: false,
+          motif: 'radar',
+        },
+        datacenter: {
+          name: 'Data Stream',
+          stageBg: ['#090716', '#030208'],
+          paperBg: '#120e24',
+          paperEdge: '#3b2e6e',
+          ink: '#f5f3ff',
+          mutedInk: '#a78bfa',
+          ruleColor: 'rgba(167, 139, 250, 0.28)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: 'Inter, -apple-system, sans-serif',
+          stampColor: '#a78bfa',
+          scanColor: 'rgba(139, 92, 246, 0.45)',
+          isDarkPaper: true,
+          lineNumbers: false,
+          motif: 'stream',
+        },
+        blackbox: {
+          name: 'Black Box',
+          stageBg: ['#0c0a09', '#050404'],
+          paperBg: '#171412',
+          paperEdge: '#443c35',
+          ink: '#fafaf9',
+          mutedInk: '#fb923c',
+          ruleColor: 'rgba(251, 146, 60, 0.3)',
+          headerFont: '"IBM Plex Mono", monospace',
+          bodyFont: '"IBM Plex Mono", monospace',
+          stampColor: '#f97316',
+          scanColor: 'rgba(249, 115, 22, 0.42)',
+          isDarkPaper: true,
+          lineNumbers: true,
+          motif: 'blackbox',
+        },
+      };
+
+      const PACE_CONFIG = {
+        slow: { intro: 1.5, beatMove: 0.85, beatAct: 0.9, beatHold: 1.25, outro: 1.75 },
+        mid:  { intro: 1.15, beatMove: 0.65, beatAct: 0.68, beatHold: 0.95, outro: 1.45 },
+        fast: { intro: 0.8, beatMove: 0.45, beatAct: 0.48, beatHold: 0.65, outro: 1.1 },
+      };
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        script: SAMPLES.whistleblower.text,
+        docHeader: SAMPLES.whistleblower.header,
+        stamp: SAMPLES.whistleblower.stamp,
+        bgPhotoImg: null,
+        theme: 'declassified',
+        highlightColor: '#fde047',
+        pace: 'mid',
+        zoomDepth: 1.45,
+        fx: {
+          stampOverlay: true,
+          scanBeam: true,
+          spotlight: true,
+          filmGrain: true,
+          handheld: true,
+          vignette: true,
+          crtScanlines: false,
+          chromatic: false,
+          glitchSlices: false,
+          letterbox: false,
+          cameraRec: false,
+          crosshair: false,
+          lightLeak: false,
+          flicker: false,
+          sepiaTone: false,
+          grayscale: false,
+          blueprintGrid: false,
+          cornerTicks: false,
+          dustSpecs: false,
+          paperFold: false,
+          highlighterGlow: false,
+          heartbeatPulse: false,
+          flashTransition: false,
+          edgeBurn: false,
+          halftone: false,
+          barcodeTag: false,
+          progressBar: false,
+          timestampHud: false,
+          matrixTicks: false,
+          radarPingRing: false,
+          shutterBars: false,
+          watermark: false,
+        },
+        logoRevealText: '',
+        sfx: {
+          master: true,
+          drone: true,
+          typing: true,
+          encryption: true,
+          radar: true,
+          door: true,
+          nav: true,
+          data: true,
+          uiclick: true,
+          impact: true,
+          marker: true,
+          boom: true,
+          tick: false,
+        },
+        showSafeZone: false,
+        resolution: 1080,
+        aspect: '9:16',
+        format: 'mp4',
+        fps: 30,
+
+        isPlaying: false,
+        currentTime: 0,
+        lastRafTs: 0,
+        lastTriggeredCueIdx: -1,
+        rafId: null,
+        activeDroneNode: null,
+
+        isExporting: false,
+        exportCancelled: false,
+        lastBlobUrl: null,
+      };
+
+      // =========================================================================
+      // 3. DOM ELEMENTS
+      // =========================================================================
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d');
+
+      const scriptInput = document.getElementById('scriptInput');
+      const docHeaderInput = document.getElementById('docHeaderInput');
+      const stampSelect = document.getElementById('stampSelect');
+      const logoRevealInput = document.getElementById('logoRevealInput');
+      const beatCountBadge = document.getElementById('beatCountBadge');
+      const bgPhotoInput = document.getElementById('bgPhotoInput');
+      const bgPhotoLabel = document.getElementById('bgPhotoLabel');
+      const clearBgPhotoBtn = document.getElementById('clearBgPhotoBtn');
+
+      const zoomSlider = document.getElementById('zoomSlider');
+      const zoomValLabel = document.getElementById('zoomValLabel');
+      const fxActiveCount = document.getElementById('fxActiveCount');
+      const fxPresetDocuBtn = document.getElementById('fxPresetDocuBtn');
+      const fxClearAllBtn = document.getElementById('fxClearAllBtn');
+      const safeZoneBtn = document.getElementById('safeZoneBtn');
+      const masterSoundBtn = document.getElementById('masterSoundBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      const headerSpecBadge = document.getElementById('headerSpecBadge');
+      const exportDimLabel = document.getElementById('exportDimLabel');
+      const exportBtn = document.getElementById('exportBtn');
+      const exportBtnLabel = document.getElementById('exportBtnLabel');
+      const exportProgressWrap = document.getElementById('exportProgressWrap');
+      const exportStatusText = document.getElementById('exportStatusText');
+      const exportPercentText = document.getElementById('exportPercentText');
+      const exportProgressBar = document.getElementById('exportProgressBar');
+      const cancelExportBtn = document.getElementById('cancelExportBtn');
+      const exportResultWrap = document.getElementById('exportResultWrap');
+      const exportResultTitle = document.getElementById('exportResultTitle');
+      const exportResultSub = document.getElementById('exportResultSub');
+      const exportDownloadLink = document.getElementById('exportDownloadLink');
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const replayBtn = document.getElementById('replayBtn');
+      const timelineSlider = document.getElementById('timelineSlider');
+      const beatMarkersRow = document.getElementById('beatMarkersRow');
+      const timeReadout = document.getElementById('timeReadout');
+      const stageDurationBadge = document.getElementById('stageDurationBadge');
+      const phaseBadge = document.getElementById('phaseBadge');
+
+      // Procedural 35mm film grain tile (generated once for fast 60fps 4K rendering)
+      const grainCanvas = document.createElement('canvas');
+      grainCanvas.width = 160;
+      grainCanvas.height = 160;
+      const grainCtx = grainCanvas.getContext('2d');
+      (function buildGrainTile() {
+        const imgData = grainCtx.createImageData(160, 160);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.floor(Math.random() * 255);
+          d[i] = v;
+          d[i + 1] = v;
+          d[i + 2] = v;
+          d[i + 3] = 28;
+        }
+        grainCtx.putImageData(imgData, 0, 0);
+      })();
+
+      // =========================================================================
+      // 4. MARKUP PARSER & TIMELINE BUILDER
+      // =========================================================================
+      function parseScriptTokens(rawText) {
+        const text = (rawText || '').trim() || 'Paste text using ==highlights==, [[redactions]], and ((circles)).';
+        const regex = /(==[^=]+==|\[\[[^\]]+\]\]|\(\([^)]+\)\)|\n)/g;
+        const segments = [];
+        let lastIdx = 0;
+        let beatId = 0;
+        let match;
+
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            segments.push({ type: 'plain', text: text.slice(lastIdx, match.index), beatId: -1 });
+          }
+          const tok = match[0];
+          if (tok === '\n') {
+            segments.push({ type: 'newline', text: '\n', beatId: -1 });
+          } else if (tok.startsWith('==')) {
+            segments.push({ type: 'highlight', text: tok.slice(2, -2), beatId: beatId++ });
+          } else if (tok.startsWith('[[')) {
+            segments.push({ type: 'redact', text: tok.slice(2, -2), beatId: beatId++ });
+          } else if (tok.startsWith('((')) {
+            segments.push({ type: 'circle', text: tok.slice(2, -2), beatId: beatId++ });
+          }
+          lastIdx = regex.lastIndex;
+        }
+        if (lastIdx < text.length) {
+          segments.push({ type: 'plain', text: text.slice(lastIdx), beatId: -1 });
+        }
+
+        // Split segments into word-level tokens while preserving beatId
+        const words = [];
+        segments.forEach((seg) => {
+          if (seg.type === 'newline') {
+            words.push({ type: 'newline', text: '', beatId: -1 });
+            return;
+          }
+          const parts = seg.text.split(/(\s+)/).filter((p) => p.length > 0);
+          parts.forEach((p) => {
+            words.push({ type: seg.type, text: p, beatId: seg.beatId });
+          });
+        });
+
+        const beats = [];
+        segments.forEach((seg) => {
+          if (seg.beatId >= 0) {
+            beats.push({ id: seg.beatId, type: seg.type, text: seg.text });
+          }
+        });
+
+        return { words, beats };
+      }
+
+      function buildTimeline() {
+        const parsed = parseScriptTokens(state.script);
+        const cfg = PACE_CONFIG[state.pace] || PACE_CONFIG.mid;
+        const beats = parsed.beats;
+        const beatWindows = [];
+        const audioCues = [];
+
+        // Intro cinematic cues
+        audioCues.push({ time: 0.08, kind: 'door' });
+        if (state.fx.scanBeam) {
+          audioCues.push({ time: 0.28, kind: 'radar' });
+          audioCues.push({ time: 0.36, kind: 'tick' });
+        }
+        audioCues.push({ time: 0.58, kind: 'typing' });
+
+        let cursor = cfg.intro;
+        beats.forEach((b, idx) => {
+          const moveStart = cursor;
+          const actStart = moveStart + cfg.beatMove;
+          const actEnd = actStart + cfg.beatAct;
+          const holdEnd = actEnd + cfg.beatHold;
+
+          beatWindows.push({
+            id: b.id,
+            index: idx,
+            type: b.type,
+            text: b.text,
+            moveStart,
+            actStart,
+            actEnd,
+            holdEnd,
+          });
+
+          audioCues.push({ time: moveStart, kind: 'nav' });
+          audioCues.push({ time: Math.max(moveStart, actStart - 0.06), kind: 'uiclick' });
+
+          if (b.type === 'highlight' || b.type === 'circle') {
+            audioCues.push({ time: actStart, kind: 'marker' });
+            audioCues.push({ time: actStart + 0.03, kind: 'data' });
+            audioCues.push({ time: actStart + 0.05, kind: 'boom' });
+          } else if (b.type === 'redact') {
+            audioCues.push({ time: actStart, kind: 'encryption' });
+            audioCues.push({ time: actStart + 0.08, kind: 'boom' });
+          }
+
+          cursor = holdEnd;
+        });
+
+        const outroStart = cursor;
+        const stampTime = (state.stamp !== 'NONE' && state.fx.stampOverlay) ? outroStart + 0.35 : -1;
+        if (stampTime >= 0) {
+          audioCues.push({ time: stampTime, kind: 'stamp' });
+        }
+        audioCues.push({ time: outroStart + 0.42, kind: 'impact' });
+
+        const totalDuration = outroStart + cfg.outro;
+        audioCues.sort((a, b) => a.time - b.time);
+
+        return {
+          words: parsed.words,
+          beats: beatWindows,
+          introEnd: cfg.intro,
+          outroStart,
+          stampTime,
+          totalDuration,
+          audioCues,
+        };
+      }
+
+      // =========================================================================
+      // 5. WEB AUDIO SFX ENGINE (MARKER SWIPE, SUB-BASS HIT, SCAN TICK, DRONE)
+      // =========================================================================
+      let audioCtx = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playDocuCue(kind, destNode) {
+        if (!state.sfx.master) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const target = destNode || ctx.destination;
+
+        if (kind === 'marker' && state.sfx.marker) {
+          // Organic highlighter felt-tip swipe across paper
+          const dur = 0.28;
+          const bufLen = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            const env = Math.sin((i / bufLen) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env * 0.6;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.linearRampToValueAtTime(1950, now + dur);
+          filter.Q.setValueAtTime(1.8, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(target);
+          src.start(now);
+        } else if ((kind === 'boom' || kind === 'stamp') && state.sfx.boom) {
+          // Documentary sub-bass hit / stamp thud
+          const isStamp = kind === 'stamp';
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(isStamp ? 140 : 105, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + (isStamp ? 0.34 : 0.42));
+
+          gain.gain.setValueAtTime(isStamp ? 0.55 : 0.38, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (isStamp ? 0.38 : 0.48));
+
+          osc.connect(gain);
+          gain.connect(target);
+          osc.start(now);
+          osc.stop(now + 0.5);
+
+          if (isStamp) {
+            // Crisp impact slap for rubber stamp
+            const slapLen = Math.floor(ctx.sampleRate * 0.05);
+            const slapBuf = ctx.createBuffer(1, slapLen, ctx.sampleRate);
+            const d = slapBuf.getChannelData(0);
+            for (let i = 0; i < slapLen; i++) {
+              d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (slapLen * 0.2));
+            }
+            const slap = ctx.createBufferSource();
+            slap.buffer = slapBuf;
+            const sg = ctx.createGain();
+            sg.gain.setValueAtTime(0.42, now);
+            sg.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            slap.connect(sg);
+            sg.connect(target);
+            slap.start(now);
+          }
+        } else if (kind === 'tick' && state.sfx.tick) {
+          for (let n = 0; n < 3; n++) {
+            const t0 = now + n * 0.055;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1650 + n * 180, t0);
+            osc.frequency.exponentialRampToValueAtTime(600, t0 + 0.025);
+            g.gain.setValueAtTime(0.16, t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.028);
+            osc.connect(g);
+            g.connect(target);
+            osc.start(t0);
+            osc.stop(t0 + 0.03);
+          }
+        } else if (kind === 'typing' && state.sfx.typing) {
+          // Rapid tactile mechanical keyboard burst (5 clicks)
+          for (let k = 0; k < 5; k++) {
+            const t0 = now + k * 0.075;
+            const bufLen = Math.floor(ctx.sampleRate * 0.02);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.25));
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const flt = ctx.createBiquadFilter();
+            flt.type = 'bandpass';
+            flt.frequency.setValueAtTime(1750 + (k % 3) * 260, t0);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.28, t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.02);
+            src.connect(flt); flt.connect(g); g.connect(target);
+            src.start(t0);
+          }
+        } else if (kind === 'encryption' && state.sfx.encryption) {
+          // Digital cipher scramble / decryption chirp sequence
+          const freqs = [920, 1480, 680, 1840, 1120, 2240];
+          freqs.forEach((f, idx) => {
+            const t0 = now + idx * 0.042;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(f, t0);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.65, t0 + 0.032);
+            const flt = ctx.createBiquadFilter();
+            flt.type = 'bandpass';
+            flt.frequency.setValueAtTime(f, t0);
+            g.gain.setValueAtTime(0.11, t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.038);
+            osc.connect(flt); flt.connect(g); g.connect(target);
+            osc.start(t0);
+            osc.stop(t0 + 0.04);
+          });
+        } else if (kind === 'radar' && state.sfx.radar) {
+          // Domain scanning / sonar radar ping + metallic tail
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1320, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.52);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.22, now + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+          osc.connect(g); g.connect(target);
+          osc.start(now); osc.stop(now + 0.7);
+        } else if (kind === 'door' && state.sfx.door) {
+          // Heavy metallic vault door thud + low resonant clang
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(92, now);
+          osc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+          const lpf = ctx.createBiquadFilter();
+          lpf.type = 'lowpass';
+          lpf.frequency.setValueAtTime(260, now);
+          og.gain.setValueAtTime(0.45, now);
+          og.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          osc.connect(lpf); lpf.connect(og); og.connect(target);
+          osc.start(now); osc.stop(now + 0.62);
+          // Metallic clang overtone
+          const bufLen = Math.floor(ctx.sampleRate * 0.28);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.18));
+          const ns = ctx.createBufferSource(); ns.buffer = buf;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(620, now); bp.Q.setValueAtTime(4.5, now);
+          const ng = ctx.createGain(); ng.gain.setValueAtTime(0.26, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          ns.connect(bp); bp.connect(ng); ng.connect(target);
+          ns.start(now);
+        } else if (kind === 'nav' && state.sfx.nav) {
+          // Smooth digital navigation swoosh
+          const bufLen = Math.floor(ctx.sampleRate * 0.24);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / bufLen) * Math.PI);
+          const ns = ctx.createBufferSource(); ns.buffer = buf;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(380, now);
+          bp.frequency.exponentialRampToValueAtTime(1650, now + 0.22);
+          bp.Q.setValueAtTime(2.2, now);
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          ns.connect(bp); bp.connect(g); g.connect(target);
+          ns.start(now);
+        } else if (kind === 'data' && state.sfx.data) {
+          // Fast data transmission packet telemetry burst
+          for (let p = 0; p < 7; p++) {
+            const t0 = now + p * 0.028;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1500 + ((p * 430) % 1400), t0);
+            g.gain.setValueAtTime(0.09, t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.022);
+            osc.connect(g); g.connect(target);
+            osc.start(t0); osc.stop(t0 + 0.024);
+          }
+        } else if (kind === 'uiclick' && state.sfx.uiclick) {
+          // Crisp minimalist UI lock click
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1080, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.028);
+          g.gain.setValueAtTime(0.22, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          osc.connect(g); g.connect(target);
+          osc.start(now); osc.stop(now + 0.032);
+        } else if (kind === 'impact' && state.sfx.impact) {
+          // Cinematic impact sub-drop + shimmering harmonic logo reveal chord
+          const sub = ctx.createOscillator();
+          const sg = ctx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(125, now);
+          sub.frequency.exponentialRampToValueAtTime(30, now + 0.85);
+          sg.gain.setValueAtTime(0.55, now);
+          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+          sub.connect(sg); sg.connect(target);
+          sub.start(now); sub.stop(now + 0.98);
+
+          const chord = [220, 329.63, 440, 659.25];
+          chord.forEach((f) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + 0.04);
+            g.gain.setValueAtTime(0.001, now + 0.04);
+            g.gain.linearRampToValueAtTime(0.07, now + 0.14);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+            osc.connect(g); g.connect(target);
+            osc.start(now + 0.04); osc.stop(now + 1.08);
+          });
+        }
+      }
+
+      function startTensionDrone(destNode) {
+        if (!state.sfx.master || !state.sfx.drone) return null;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return null;
+        const target = destNode || ctx.destination;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(55, ctx.currentTime);
+        osc2.frequency.setValueAtTime(55.6, ctx.currentTime);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140, ctx.currentTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.09, ctx.currentTime + 0.4);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(target);
+        osc1.start();
+        osc2.start();
+
+        return {
+          stop() {
+            try {
+              gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.15);
+              osc1.stop(ctx.currentTime + 0.18);
+              osc2.stop(ctx.currentTime + 0.18);
+            } catch (e) {}
+          },
+        };
+      }
+
+      // =========================================================================
+      // 6. DOCUMENT LAYOUT & CINEMATIC CANVAS RENDERER
+      // =========================================================================
+      function easeInOutCubic(x) {
+        const t = Math.max(0, Math.min(1, x));
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function easeOutCubic(x) {
+        const t = Math.max(0, Math.min(1, x));
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeOutBack(x) {
+        const t = Math.max(0, Math.min(1, x));
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function layoutDocument(ctx, words, areaX, areaY, areaW, fontSize, lineH, fontFamily) {
+        ctx.font = `500 ${fontSize}px ${fontFamily}`;
+        const lines = [];
+        let curLine = [];
+        let curX = 0;
+
+        words.forEach((tok) => {
+          if (tok.type === 'newline') {
+            lines.push(curLine);
+            curLine = [];
+            curX = 0;
+            return;
+          }
+          const isSpace = /^\s+$/.test(tok.text);
+          if (isSpace && curLine.length === 0) return;
+
+          const w = ctx.measureText(tok.text).width;
+          if (!isSpace && curLine.length > 0 && curX + w > areaW) {
+            // Trim trailing space on previous line
+            if (curLine.length > 0 && /^\s+$/.test(curLine[curLine.length - 1].text)) {
+              curLine.pop();
+            }
+            lines.push(curLine);
+            curLine = [];
+            curX = 0;
+          }
+          curLine.push({ ...tok, x: areaX + curX, w });
+          curX += w;
+        });
+        if (curLine.length > 0) lines.push(curLine);
+
+        // Build per-beat bounding boxes across lines
+        const beatBoxes = {};
+        lines.forEach((line, lIdx) => {
+          const y = areaY + lIdx * lineH;
+          let activeBeat = null;
+
+          line.forEach((item) => {
+            item.y = y;
+            if (item.beatId >= 0) {
+              if (!beatBoxes[item.beatId]) {
+                beatBoxes[item.beatId] = { segments: [], minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+              }
+              if (activeBeat && activeBeat.beatId === item.beatId && activeBeat.lineIdx === lIdx) {
+                activeBeat.w = (item.x + item.w) - activeBeat.x;
+              } else {
+                activeBeat = {
+                  beatId: item.beatId,
+                  type: item.type,
+                  lineIdx: lIdx,
+                  x: item.x,
+                  y: y - fontSize * 0.12,
+                  w: item.w,
+                  h: fontSize * 1.24,
+                };
+                beatBoxes[item.beatId].segments.push(activeBeat);
+              }
+              const bb = beatBoxes[item.beatId];
+              bb.minX = Math.min(bb.minX, activeBeat.x);
+              bb.minY = Math.min(bb.minY, activeBeat.y);
+              bb.maxX = Math.max(bb.maxX, activeBeat.x + activeBeat.w);
+              bb.maxY = Math.max(bb.maxY, activeBeat.y + activeBeat.h);
+            } else {
+              activeBeat = null;
+            }
+          });
+        });
+
+        return { lines, beatBoxes, totalHeight: lines.length * lineH };
+      }
+
+      function computeCameraState(t, timeline, docRect, beatBoxes) {
+        const defaultFocus = {
+          cx: docRect.x + docRect.w * 0.5,
+          cy: docRect.y + docRect.h * 0.5,
+          zoom: 1.0,
+        };
+
+        if (timeline.beats.length === 0) {
+          const prog = timeline.totalDuration > 0 ? t / timeline.totalDuration : 0;
+          return {
+            cx: defaultFocus.cx,
+            cy: defaultFocus.cy,
+            zoom: 1.0 + prog * 0.12,
+            activeBeatId: -1,
+            phaseLabel: 'Documentary Pan',
+          };
+        }
+
+        // Intro: slow establishing push-in
+        if (t < timeline.introEnd) {
+          const p = easeOutCubic(t / timeline.introEnd);
+          return {
+            cx: defaultFocus.cx,
+            cy: defaultFocus.cy,
+            zoom: 0.96 + p * 0.08,
+            activeBeatId: -1,
+            phaseLabel: 'Scanning Document',
+          };
+        }
+
+        // Beat sequence: glide & zoom smoothly from previous focus to active beat
+        let prev = { cx: defaultFocus.cx, cy: defaultFocus.cy, zoom: 1.04 };
+        for (let i = 0; i < timeline.beats.length; i++) {
+          const b = timeline.beats[i];
+          const box = beatBoxes[b.id];
+          const rawCx = box ? (box.minX + box.maxX) / 2 : defaultFocus.cx;
+          const rawCy = box ? (box.minY + box.maxY) / 2 : defaultFocus.cy;
+          // Blend horizontal focus gently toward document center so margins stay well-framed
+          const target = {
+            cx: defaultFocus.cx + (rawCx - defaultFocus.cx) * 0.45,
+            cy: rawCy,
+            zoom: state.zoomDepth,
+          };
+
+          if (t < b.holdEnd) {
+            if (t < b.actStart) {
+              const mp = easeInOutCubic((t - b.moveStart) / Math.max(0.01, b.actStart - b.moveStart));
+              return {
+                cx: prev.cx + (target.cx - prev.cx) * mp,
+                cy: prev.cy + (target.cy - prev.cy) * mp,
+                zoom: prev.zoom + (target.zoom - prev.zoom) * mp,
+                activeBeatId: b.id,
+                phaseLabel: `Zooming to Beat ${i + 1}`,
+              };
+            }
+            const subtlePush = ((t - b.actStart) / Math.max(0.01, b.holdEnd - b.actStart)) * 0.045;
+            const kindLabel = b.type === 'highlight' ? 'Highlighting Evidence' : (b.type === 'redact' ? 'Declassifying Redaction' : 'Circling Evidence');
+            return {
+              cx: target.cx,
+              cy: target.cy,
+              zoom: target.zoom + subtlePush,
+              activeBeatId: b.id,
+              phaseLabel: kindLabel,
+            };
+          }
+          prev = { cx: target.cx, cy: target.cy, zoom: target.zoom + 0.045 };
+        }
+
+        // Outro: smooth pull-back to full document + stamp reveal
+        const op = easeInOutCubic((t - timeline.outroStart) / Math.max(0.01, (timeline.totalDuration - timeline.outroStart) * 0.55));
+        return {
+          cx: prev.cx + (defaultFocus.cx - prev.cx) * op,
+          cy: prev.cy + (defaultFocus.cy - prev.cy) * op,
+          zoom: prev.zoom + (1.02 - prev.zoom) * op,
+          activeBeatId: -1,
+          phaseLabel: (state.stamp !== 'NONE' && state.fx.stampOverlay) ? 'Stamp Reveal' : 'Final Pullback',
+        };
+      }
+
+      function drawHandDrawnCircle(ctx, x, y, w, h, progress, color, strokeW) {
+        if (progress <= 0) return;
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const rx = w * 0.56 + strokeW * 2;
+        const ry = h * 0.68 + strokeW;
+        const steps = 64;
+        const maxStep = Math.floor(steps * Math.min(1, progress));
+        if (maxStep < 2) return;
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = strokeW;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        for (let i = 0; i <= maxStep; i++) {
+          const frac = i / steps;
+          // Slightly overdraw (1.06 full turns) with organic hand-drawn wobble
+          const angle = -Math.PI * 0.72 + frac * Math.PI * 2.12;
+          const wobble = 1 + Math.sin(angle * 3) * 0.035 + Math.cos(angle * 5) * 0.018;
+          const px = cx + Math.cos(angle) * rx * wobble;
+          const py = cy + Math.sin(angle) * ry * wobble;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSafeZoneOverlay(ctx, W, H) {
+        if (state.aspect !== '9:16') return;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.lineWidth = Math.max(1.5, W * 0.0025);
+        ctx.setLineDash([8, 6]);
+
+        // Safe box (top 14%, bottom 22%, right 16%)
+        const topY = H * 0.14;
+        const botY = H * 0.78;
+        const rightX = W * 0.84;
+        ctx.strokeRect(W * 0.04, topY, rightX - W * 0.04, botY - topY);
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+        ctx.fillRect(0, botY, W, H - botY);
+        ctx.fillRect(rightX, topY, W - rightX, botY - topY);
+
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.85)';
+        ctx.font = `600 ${Math.round(W * 0.026)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('REELS / SHORTS CAPTION ZONE (NOT EXPORTED)', W * 0.5, botY + (H - botY) * 0.5);
+        ctx.restore();
+      }
+
+      function renderFrame(ctx, W, H, t, timeline, isExportRender) {
+        const theme = THEMES[state.theme] || THEMES.declassified;
+        ctx.save();
+
+        // 1. Studio Stage Backdrop
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+        bgGrad.addColorStop(0, theme.stageBg[0]);
+        bgGrad.addColorStop(1, theme.stageBg[1]);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Optional uploaded custom backdrop photo (subtle dimmed behind document)
+        if (state.bgPhotoImg) {
+          ctx.save();
+          const img = state.bgPhotoImg;
+          const sc = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+          const dw = img.naturalWidth * sc;
+          const dh = img.naturalHeight * sc;
+          ctx.globalAlpha = 0.28;
+          ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          ctx.restore();
+        }
+
+        // 2. Document Card Geometry (scales cleanly for 9:16 and 16:9)
+        const isVertical = state.aspect === '9:16';
+        const docW = isVertical ? W * 0.88 : W * 0.76;
+        const docH = isVertical ? H * 0.80 : H * 0.84;
+        const docX = (W - docW) / 2;
+        const docY = (H - docH) / 2;
+        const docRect = { x: docX, y: docY, w: docW, h: docH };
+
+        const padX = docW * (theme.lineNumbers ? 0.13 : 0.085);
+        const padTop = docH * 0.135;
+        const textAreaW = docW - padX - docW * 0.085;
+        const fontSize = Math.round(isVertical ? docW * 0.041 : docW * 0.0255);
+        const lineH = fontSize * 1.62;
+
+        // Pre-layout text in document coordinates so camera knows exact beat locations
+        const layout = layoutDocument(ctx, timeline.words, docX + padX, docY + padTop, textAreaW, fontSize, lineH, theme.bodyFont);
+        const cam = computeCameraState(t, timeline, docRect, layout.beatBoxes);
+
+        // Subtle organic handheld camera drift + stamp micro-shake
+        let driftX = 0;
+        let driftY = 0;
+        let driftRot = 0;
+        if (state.fx.handheld) {
+          driftX = Math.sin(t * 1.15) * W * 0.0045;
+          driftY = Math.cos(t * 0.85) * H * 0.004;
+          driftRot = Math.sin(t * 0.65) * 0.0055;
+        }
+        if (timeline.stampTime >= 0 && t >= timeline.stampTime && t < timeline.stampTime + 0.22) {
+          const decay = 1 - (t - timeline.stampTime) / 0.22;
+          driftX += Math.sin(t * 95) * W * 0.008 * decay;
+          driftY += Math.cos(t * 110) * H * 0.008 * decay;
+        }
+
+        // 2b. Optional stage-space Cipher Rain (margin telemetry)
+        if (state.fx.matrixTicks) {
+          ctx.save();
+          ctx.fillStyle = theme.isDarkPaper ? 'rgba(52, 211, 153, 0.22)' : 'rgba(245, 158, 11, 0.16)';
+          const colStep = Math.max(26, W * 0.045);
+          const fSize = Math.max(10, Math.round(W * 0.017));
+          ctx.font = `500 ${fSize}px "IBM Plex Mono", monospace`;
+          for (let col = 0; col < Math.ceil(W / colStep); col++) {
+            const cx = col * colStep + 6;
+            const speed = 70 + (col % 5) * 32;
+            const cy = ((t * speed + col * 197) % (H + 120)) - 60;
+            for (let row = 0; row < 4; row++) {
+              const ch = ((col * 17 + row * 31 + Math.floor(t * 8)) % 16).toString(16).toUpperCase();
+              ctx.globalAlpha = 0.08 + (row / 4) * 0.2;
+              ctx.fillText(ch, cx, cy + row * fSize * 1.15);
+            }
+          }
+          ctx.restore();
+        }
+
+        // Beat Pulse Zoom boost
+        let pulseBoost = 0;
+        if (state.fx.heartbeatPulse) {
+          timeline.beats.forEach((b) => {
+            if (t >= b.actStart && t < b.actStart + 0.35) {
+              const p = 1 - (t - b.actStart) / 0.35;
+              pulseBoost = Math.max(pulseBoost, Math.sin(p * Math.PI) * 0.065);
+            }
+          });
+        }
+
+        // 3. Apply Camera Transform (Zoom & Pan onto target beat)
+        ctx.save();
+        ctx.translate(W / 2 + driftX, H / 2 + driftY);
+        ctx.rotate(driftRot);
+        ctx.scale(cam.zoom + pulseBoost, cam.zoom + pulseBoost);
+        ctx.translate(-cam.cx, -cam.cy);
+
+        // Document drop shadow
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = docW * 0.06;
+        ctx.shadowOffsetY = docH * 0.02;
+        roundRectPath(ctx, docX, docY, docW, docH, docW * 0.012);
+        ctx.fillStyle = theme.paperBg;
+        ctx.fill();
+        ctx.restore();
+
+        // Clip inside document sheet
+        ctx.save();
+        roundRectPath(ctx, docX, docY, docW, docH, docW * 0.012);
+        ctx.clip();
+
+        // Paper surface + subtle theme-specific motif
+        ctx.fillStyle = theme.paperBg;
+        ctx.fillRect(docX, docY, docW, docH);
+
+        if (theme.motif === 'grid') {
+          const step = Math.max(18, docW * 0.045);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+          ctx.lineWidth = 1;
+          for (let gx = docX; gx <= docX + docW; gx += step) {
+            ctx.beginPath(); ctx.moveTo(gx, docY); ctx.lineTo(gx, docY + docH); ctx.stroke();
+          }
+          for (let gy = docY; gy <= docY + docH; gy += step) {
+            ctx.beginPath(); ctx.moveTo(docX, gy); ctx.lineTo(docX + docW, gy); ctx.stroke();
+          }
+          ctx.restore();
+        } else if (theme.motif === 'circuit') {
+          const step = Math.max(22, docW * 0.055);
+          ctx.save();
+          ctx.fillStyle = 'rgba(45, 212, 191, 0.14)';
+          for (let gx = docX + step * 0.5; gx < docX + docW; gx += step) {
+            for (let gy = docY + step * 0.5; gy < docY + docH; gy += step) {
+              ctx.beginPath(); ctx.arc(gx, gy, Math.max(1, docW * 0.0022), 0, Math.PI * 2); ctx.fill();
+            }
+          }
+          // Subtle glowing top edge
+          const topG = ctx.createLinearGradient(docX, docY, docX + docW, docY);
+          topG.addColorStop(0, '#0ea5e9');
+          topG.addColorStop(0.5, '#2dd4bf');
+          topG.addColorStop(1, '#6366f1');
+          ctx.fillStyle = topG;
+          ctx.fillRect(docX, docY, docW, Math.max(4, docH * 0.007));
+          ctx.restore();
+        } else if (theme.motif === 'breaking') {
+          ctx.save();
+          const barH = Math.max(6, docH * 0.011);
+          ctx.fillStyle = '#2563eb';
+          ctx.fillRect(docX, docY, docW, barH);
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(docX, docY, docW * 0.22, barH);
+          ctx.restore();
+        } else if (theme.motif === 'intel') {
+          ctx.save();
+          const step = Math.max(36, docW * 0.11);
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.07)';
+          ctx.lineWidth = 1;
+          for (let gx = docX + step; gx < docX + docW; gx += step) {
+            ctx.beginPath(); ctx.moveTo(gx, docY); ctx.lineTo(gx, docY + docH); ctx.stroke();
+          }
+          for (let gy = docY + step; gy < docY + docH; gy += step) {
+            ctx.beginPath(); ctx.moveTo(docX, gy); ctx.lineTo(docX + docW, gy); ctx.stroke();
+          }
+          // Tactical corner brackets
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.lineWidth = Math.max(2, docW * 0.004);
+          const br = docW * 0.04;
+          const m = docW * 0.03;
+          ctx.beginPath();
+          ctx.moveTo(docX + m, docY + m + br); ctx.lineTo(docX + m, docY + m); ctx.lineTo(docX + m + br, docY + m);
+          ctx.moveTo(docX + docW - m - br, docY + m); ctx.lineTo(docX + docW - m, docY + m); ctx.lineTo(docX + docW - m, docY + m + br);
+          ctx.moveTo(docX + m, docY + docH - m - br); ctx.lineTo(docX + m, docY + docH - m); ctx.lineTo(docX + m + br, docY + docH - m);
+          ctx.moveTo(docX + docW - m - br, docY + docH - m); ctx.lineTo(docX + docW - m, docY + docH - m); ctx.lineTo(docX + docW - m, docY + docH - m - br);
+          ctx.stroke();
+          ctx.restore();
+        } else if (theme.motif === 'globe') {
+          ctx.save();
+          const cx = docX + docW * 0.88;
+          const cy = docY + docH * 0.86;
+          const rad = docW * 0.34;
+          ctx.strokeStyle = 'rgba(154, 52, 18, 0.09)';
+          ctx.lineWidth = Math.max(1, docW * 0.0022);
+          ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad * 0.62, rad, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad * 0.28, rad, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy, rad, rad * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy); ctx.stroke();
+          ctx.fillStyle = '#9a3412';
+          ctx.fillRect(docX, docY, docW, Math.max(5, docH * 0.009));
+          ctx.restore();
+        } else if (theme.motif === 'vault') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.14)';
+          ctx.lineWidth = Math.max(2, docW * 0.005);
+          const pad = docW * 0.025;
+          roundRectPath(ctx, docX + pad, docY + pad, docW - pad * 2, docH - pad * 2, docW * 0.01);
+          ctx.stroke();
+          // Faint hex cipher ticks down right edge
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.11)';
+          ctx.font = `500 ${Math.round(docW * 0.018)}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'right';
+          for (let i = 0; i < 14; i++) {
+            const hex = ((i * 7919 + 4096) & 0xffff).toString(16).toUpperCase().padStart(4, '0');
+            ctx.fillText('0x' + hex, docX + docW - docW * 0.04, docY + docH * 0.14 + i * docH * 0.06);
+          }
+          ctx.restore();
+        } else if (theme.motif === 'radar') {
+          ctx.save();
+          const cx = docX + docW * 0.5;
+          const cy = docY + docH * 0.52;
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.09)';
+          ctx.lineWidth = Math.max(1, docW * 0.002);
+          [0.16, 0.3, 0.44, 0.58].forEach((rFrac) => {
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(docW, docH) * rFrac, 0, Math.PI * 2); ctx.stroke();
+          });
+          ctx.beginPath();
+          ctx.moveTo(docX, cy); ctx.lineTo(docX + docW, cy);
+          ctx.moveTo(cx, docY); ctx.lineTo(cx, docY + docH);
+          ctx.stroke();
+          // Rotating subtle radar sweep wedge
+          const ang = (t * 1.15) % (Math.PI * 2);
+          const sweepR = Math.max(docW, docH) * 0.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, sweepR, ang - 0.38, ang);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.07)';
+          ctx.fill();
+          ctx.restore();
+        } else if (theme.motif === 'stream') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.12)';
+          ctx.lineWidth = Math.max(1, docW * 0.002);
+          for (let i = 0; i < 8; i++) {
+            const ry = docY + docH * (0.1 + i * 0.11);
+            ctx.beginPath(); ctx.moveTo(docX, ry); ctx.lineTo(docX + docW, ry); ctx.stroke();
+            const px = docX + (((t * 190 + i * 140) % (docW + 120)) - 60);
+            ctx.fillStyle = 'rgba(167, 139, 250, 0.32)';
+            roundRectPath(ctx, px, ry - 2, docW * 0.09, 4, 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        } else if (theme.motif === 'blackbox') {
+          ctx.save();
+          // Hazard / flight-recorder orange stripe top & bottom
+          const sh2 = Math.max(6, docH * 0.012);
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(docX, docY, docW, sh2);
+          ctx.fillRect(docX, docY + docH - sh2, docW, sh2);
+          ctx.restore();
+        }
+
+        // Court Transcript line numbers & vertical margin rule
+        if (theme.lineNumbers) {
+          const ruleX = docX + docW * 0.095;
+          ctx.strokeStyle = theme.ruleColor;
+          ctx.lineWidth = Math.max(1, docW * 0.002);
+          ctx.beginPath();
+          ctx.moveTo(ruleX, docY);
+          ctx.lineTo(ruleX, docY + docH);
+          ctx.moveTo(ruleX + docW * 0.008, docY);
+          ctx.lineTo(ruleX + docW * 0.008, docY + docH);
+          ctx.stroke();
+
+          ctx.fillStyle = theme.mutedInk;
+          ctx.font = `400 ${Math.round(fontSize * 0.7)}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'top';
+          for (let i = 0; i < Math.max(12, layout.lines.length + 2); i++) {
+            const ly = docY + padTop + i * lineH + fontSize * 0.15;
+            if (ly < docY + docH - docH * 0.06) {
+              ctx.fillText(String(i + 1).padStart(2, '0'), ruleX - docW * 0.015, ly);
+            }
+          }
+        }
+
+        // Document Header Bar
+        const hdrY = docY + docH * 0.055;
+        ctx.fillStyle = theme.mutedInk;
+        ctx.font = `700 ${Math.round(fontSize * 0.74)}px ${theme.headerFont}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((state.docHeader || 'EXHIBIT A — DOCUMENT').toUpperCase(), docX + padX, hdrY);
+
+        // Right metadata tag
+        ctx.textAlign = 'right';
+        ctx.font = `500 ${Math.round(fontSize * 0.62)}px "IBM Plex Mono", monospace`;
+        ctx.fillText('PAGE 01 / 01', docX + docW - docW * 0.085, hdrY);
+
+        // Header horizontal divider
+        ctx.fillStyle = theme.ruleColor;
+        ctx.fillRect(docX + padX, hdrY + fontSize * 0.72, textAreaW, Math.max(1.5, docW * 0.0025));
+
+        // 4. Draw Highlights UNDER text (so text stays razor-sharp)
+        timeline.beats.forEach((b) => {
+          if (b.type !== 'highlight') return;
+          const box = layout.beatBoxes[b.id];
+          if (!box) return;
+          const prog = t < b.actStart ? 0 : Math.min(1, (t - b.actStart) / Math.max(0.01, b.actEnd - b.actStart));
+          if (prog <= 0) return;
+
+          const segCount = box.segments.length;
+          box.segments.forEach((seg, sIdx) => {
+            const segStart = sIdx / segCount;
+            const segEnd = (sIdx + 1) / segCount;
+            const localP = easeOutCubic(Math.max(0, Math.min(1, (prog - segStart) / (segEnd - segStart))));
+            if (localP <= 0) return;
+
+            ctx.save();
+            ctx.fillStyle = state.highlightColor;
+            if (state.fx.highlighterGlow) {
+              ctx.shadowColor = state.highlightColor;
+              ctx.shadowBlur = fontSize * 0.65;
+            }
+            ctx.globalAlpha = theme.isDarkPaper ? 0.4 : 0.78;
+            const padH = fontSize * 0.08;
+            roundRectPath(ctx, seg.x - padH, seg.y, (seg.w + padH * 2) * localP, seg.h, fontSize * 0.14);
+            ctx.fill();
+            ctx.restore();
+          });
+        });
+
+        // 5. Draw Document Text (with optional Spotlight Focus Dimming on non-active beats)
+        const spotlightActive = state.fx.spotlight && cam.activeBeatId >= 0;
+        ctx.font = `500 ${fontSize}px ${theme.bodyFont}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        layout.lines.forEach((line) => {
+          line.forEach((item) => {
+            const isActiveBeat = item.beatId === cam.activeBeatId;
+            ctx.save();
+            ctx.globalAlpha = spotlightActive ? (isActiveBeat ? 1.0 : 0.34) : 1.0;
+            ctx.fillStyle = theme.ink;
+            ctx.fillText(item.text, item.x, item.y);
+            ctx.restore();
+          });
+        });
+
+        // 6. Draw Redaction Bars (slide open on cue) & Hand-Drawn Red Circles
+        timeline.beats.forEach((b) => {
+          const box = layout.beatBoxes[b.id];
+          if (!box) return;
+
+          if (b.type === 'redact') {
+            // 0 = fully redacted black bar, 1 = completely revealed
+            const revealP = t < b.actStart ? 0 : easeInOutCubic(Math.min(1, (t - b.actStart) / Math.max(0.01, b.actEnd - b.actStart)));
+            if (revealP < 0.995) {
+              box.segments.forEach((seg) => {
+                const pad = fontSize * 0.06;
+                const remW = (seg.w + pad * 2) * (1 - revealP);
+                const startX = seg.x - pad + (seg.w + pad * 2) * revealP;
+                ctx.fillStyle = theme.isDarkPaper ? '#e2e8f0' : '#0f1115';
+                roundRectPath(ctx, startX, seg.y, remW, seg.h, fontSize * 0.08);
+                ctx.fill();
+              });
+            }
+          } else if (b.type === 'circle') {
+            const prog = t < b.actStart ? 0 : easeOutCubic(Math.min(1, (t - b.actStart) / Math.max(0.01, b.actEnd - b.actStart)));
+            if (prog > 0) {
+              const strokeW = Math.max(2.5, fontSize * 0.11);
+              box.segments.forEach((seg) => {
+                drawHandDrawnCircle(ctx, seg.x, seg.y, seg.w, seg.h, prog, '#dc2626', strokeW);
+              });
+            }
+          }
+        });
+
+        // 6b. Optional Document-Space Overlays (Sonar Ping, Watermark, Paper Fold, Burnt Edge, Halftone, Barcode)
+        if (state.fx.radarPingRing && cam.activeBeatId >= 0) {
+          const activeBox = layout.beatBoxes[cam.activeBeatId];
+          const activeBeatObj = timeline.beats.find((b) => b.id === cam.activeBeatId);
+          if (activeBox && activeBeatObj && t >= activeBeatObj.actStart) {
+            const rp = ((t - activeBeatObj.actStart) * 1.15) % 1;
+            const rcx = (activeBox.minX + activeBox.maxX) / 2;
+            const rcy = (activeBox.minY + activeBox.maxY) / 2;
+            ctx.save();
+            ctx.strokeStyle = theme.stampColor;
+            ctx.globalAlpha = (1 - rp) * 0.6;
+            ctx.lineWidth = Math.max(2, docW * 0.004);
+            ctx.beginPath();
+            ctx.arc(rcx, rcy, docW * 0.05 + rp * docW * 0.34, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        if (state.fx.watermark) {
+          ctx.save();
+          ctx.translate(docX + docW / 2, docY + docH / 2);
+          ctx.rotate(-0.55);
+          ctx.fillStyle = theme.isDarkPaper ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.065)';
+          const wmSize = Math.round(docW * 0.095);
+          ctx.font = `800 ${wmSize}px "IBM Plex Mono", Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const wmLabel = state.stamp !== 'NONE' ? state.stamp : 'CLASSIFIED';
+          for (let row = -2; row <= 2; row++) {
+            ctx.fillText(wmLabel, 0, row * wmSize * 2.1);
+          }
+          ctx.restore();
+        }
+
+        if (state.fx.paperFold) {
+          ctx.save();
+          const midY = docY + docH * 0.5;
+          const fg = ctx.createLinearGradient(0, midY - docH * 0.025, 0, midY + docH * 0.025);
+          fg.addColorStop(0, 'rgba(0,0,0,0)');
+          fg.addColorStop(0.48, 'rgba(0,0,0,0.16)');
+          fg.addColorStop(0.52, 'rgba(255,255,255,0.18)');
+          fg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = fg;
+          ctx.fillRect(docX, midY - docH * 0.025, docW, docH * 0.05);
+          ctx.restore();
+        }
+
+        if (state.fx.edgeBurn) {
+          ctx.save();
+          const eb = ctx.createRadialGradient(docX + docW / 2, docY + docH / 2, Math.min(docW, docH) * 0.34, docX + docW / 2, docY + docH / 2, Math.max(docW, docH) * 0.65);
+          eb.addColorStop(0, 'rgba(0,0,0,0)');
+          eb.addColorStop(0.8, 'rgba(82, 46, 18, 0.25)');
+          eb.addColorStop(1, 'rgba(35, 18, 6, 0.68)');
+          ctx.fillStyle = eb;
+          ctx.fillRect(docX, docY, docW, docH);
+          ctx.restore();
+        }
+
+        if (state.fx.halftone) {
+          ctx.save();
+          const hs = Math.max(10, docW * 0.024);
+          ctx.fillStyle = theme.isDarkPaper ? 'rgba(255,255,255,0.055)' : 'rgba(15,23,42,0.055)';
+          for (let hx = docX; hx < docX + docW; hx += hs) {
+            for (let hy = docY; hy < docY + docH; hy += hs) {
+              ctx.beginPath();
+              ctx.arc(hx + ((Math.floor(hy / hs) % 2) * hs * 0.5), hy, Math.max(1, hs * 0.14), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        if (state.fx.barcodeTag) {
+          ctx.save();
+          const bcW = docW * 0.28;
+          const bcH = docH * 0.045;
+          const bcX = docX + padX;
+          const bcY = docY + docH - docH * 0.085;
+          ctx.fillStyle = theme.ink;
+          ctx.globalAlpha = 0.72;
+          let curX = bcX;
+          for (let b = 0; b < 26 && curX < bcX + bcW; b++) {
+            const bw = ((b * 7 + 3) % 3 + 1) * Math.max(1.5, docW * 0.003);
+            if (b % 2 === 0) ctx.fillRect(curX, bcY, bw, bcH);
+            curX += bw + Math.max(1.2, docW * 0.0035);
+          }
+          ctx.font = `500 ${Math.max(9, Math.round(docW * 0.016))}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'left';
+          ctx.fillText('DOC-ID // 2026-X91', bcX, bcY + bcH + Math.max(9, docW * 0.02));
+          ctx.restore();
+        }
+
+        // 7. Finale Rubber Stamp Slam (controlled by Confidential Stamp FX toggle)
+        if (state.fx.stampOverlay && timeline.stampTime >= 0 && t >= timeline.stampTime) {
+          const sp = Math.min(1, (t - timeline.stampTime) / 0.22);
+          const scale = 2.1 - 1.1 * easeOutBack(sp);
+          const alpha = Math.min(0.88, sp * 1.4);
+
+          ctx.save();
+          ctx.translate(docX + docW * 0.68, docY + docH * 0.80);
+          ctx.rotate(-0.19);
+          ctx.scale(scale, scale);
+          ctx.globalAlpha = alpha;
+
+          const stFont = Math.round(fontSize * 1.25);
+          ctx.font = `800 ${stFont}px "IBM Plex Mono", Inter, sans-serif`;
+          const tw = ctx.measureText(state.stamp).width;
+          const bw = tw + stFont * 0.9;
+          const bh = stFont * 1.65;
+
+          ctx.strokeStyle = theme.stampColor;
+          ctx.lineWidth = Math.max(3, stFont * 0.11);
+          roundRectPath(ctx, -bw / 2, -bh / 2, bw, bh, stFont * 0.16);
+          ctx.stroke();
+
+          ctx.fillStyle = theme.stampColor;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(state.stamp, 0, 2);
+          ctx.restore();
+        }
+
+        // 8. Document Scanning Beam Effect
+        if (state.fx.scanBeam && t < timeline.outroStart) {
+          const scanCycle = (t * 0.42) % 1;
+          const scanY = docY + scanCycle * docH;
+          const beamH = docH * 0.14;
+          const sg = ctx.createLinearGradient(0, scanY - beamH, 0, scanY + beamH * 0.15);
+          sg.addColorStop(0, 'rgba(255,255,255,0)');
+          sg.addColorStop(0.85, theme.scanColor);
+          sg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(docX, scanY - beamH, docW, beamH * 1.15);
+
+          ctx.fillStyle = theme.scanColor;
+          ctx.fillRect(docX, scanY, docW, Math.max(2, docH * 0.003));
+        }
+
+        // Paper border hairline
+        roundRectPath(ctx, docX, docY, docW, docH, docW * 0.012);
+        ctx.strokeStyle = theme.paperEdge;
+        ctx.lineWidth = Math.max(1.5, docW * 0.003);
+        ctx.stroke();
+
+        ctx.restore(); // end document clip
+        ctx.restore(); // end camera transform
+
+        // 8b. Screen-Space Grade & Camera Overlays
+        if (state.fx.grayscale || state.fx.sepiaTone) {
+          ctx.save();
+          if (state.fx.grayscale) {
+            ctx.globalCompositeOperation = 'saturation';
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, W, H);
+          }
+          if (state.fx.sepiaTone) {
+            ctx.globalCompositeOperation = 'color';
+            ctx.fillStyle = 'rgba(112, 66, 20, 0.55)';
+            ctx.fillRect(0, 0, W, H);
+          }
+          ctx.restore();
+        }
+
+        if (state.fx.shutterBars) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+          const slatH = H * 0.04;
+          for (let sy2 = 0; sy2 < H; sy2 += slatH * 2.2) {
+            ctx.fillRect(0, sy2, W, slatH);
+          }
+          ctx.restore();
+        }
+
+        if (state.fx.blueprintGrid) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+          ctx.lineWidth = 1;
+          const gs = Math.max(32, Math.min(W, H) * 0.075);
+          for (let x = 0; x <= W; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = 0; y <= H; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+          ctx.restore();
+        }
+
+        if (state.fx.crtScanlines) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+          const step = Math.max(3, Math.round(H * 0.0045));
+          for (let y = 0; y < H; y += step * 2) {
+            ctx.fillRect(0, y, W, step);
+          }
+          ctx.restore();
+        }
+
+        if (state.fx.chromatic) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const shift = Math.max(2, W * 0.0045);
+          ctx.fillStyle = 'rgba(255, 0, 60, 0.08)';
+          ctx.fillRect(shift, 0, W, H);
+          ctx.fillStyle = 'rgba(0, 220, 255, 0.08)';
+          ctx.fillRect(-shift, 0, W, H);
+          ctx.restore();
+        }
+
+        if (state.fx.glitchSlices) {
+          const glitchGate = Math.sin(t * 21) > 0.72;
+          if (glitchGate) {
+            ctx.save();
+            for (let s = 0; s < 5; s++) {
+              const gh = Math.max(4, H * 0.015);
+              const gy = ((Math.sin(t * 13 + s * 4.7) * 0.5 + 0.5) * H);
+              const gxShift = Math.sin(t * 47 + s * 9.1) * W * 0.03;
+              ctx.fillStyle = s % 2 === 0 ? 'rgba(56, 189, 248, 0.24)' : 'rgba(244, 63, 94, 0.22)';
+              ctx.fillRect(gxShift, gy, W, gh);
+            }
+            ctx.restore();
+          }
+        }
+
+        if (state.fx.lightLeak) {
+          ctx.save();
+          const lx = W * (0.15 + Math.sin(t * 0.55) * 0.15);
+          const ly = H * (0.2 + Math.cos(t * 0.4) * 0.1);
+          const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * 0.55);
+          lg.addColorStop(0, 'rgba(251, 146, 60, 0.28)');
+          lg.addColorStop(0.5, 'rgba(239, 68, 68, 0.12)');
+          lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.globalCompositeOperation = 'screen';
+          ctx.fillStyle = lg;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+
+        if (state.fx.flicker) {
+          const fl = Math.sin(t * 43) * 0.03 + Math.cos(t * 29) * 0.025;
+          if (fl > 0) {
+            ctx.fillStyle = `rgba(0, 0, 0, ${fl})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+
+        if (state.fx.dustSpecs) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 250, 235, 0.35)';
+          for (let i = 0; i < 14; i++) {
+            const dx = ((Math.sin(i * 19.3 + Math.floor(t * 10)) * 0.5 + 0.5) * W);
+            const dy = ((Math.cos(i * 31.7 + Math.floor(t * 8)) * 0.5 + 0.5) * H);
+            const dr = Math.max(1, (i % 3 + 1) * W * 0.0014);
+            ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (state.fx.flashTransition) {
+          let flashAlpha = 0;
+          timeline.beats.forEach((b) => {
+            if (t >= b.actStart && t < b.actStart + 0.18) {
+              flashAlpha = Math.max(flashAlpha, (1 - (t - b.actStart) / 0.18) * 0.42);
+            }
+          });
+          if (flashAlpha > 0) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${flashAlpha})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+
+        // 9. Noir Vignette Overlay (screen-space)
+        if (state.fx.vignette) {
+          const vg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.28, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+          vg.addColorStop(0, 'rgba(0,0,0,0)');
+          vg.addColorStop(1, 'rgba(0,0,0,0.62)');
+          ctx.fillStyle = vg;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 10. 35mm Film Grain Overlay (screen-space, shifted per frame)
+        if (state.fx.filmGrain) {
+          ctx.save();
+          const gx = Math.floor((t * 173) % 160);
+          const gy = Math.floor((t * 251) % 160);
+          const pat = ctx.createPattern(grainCanvas, 'repeat');
+          if (pat) {
+            ctx.translate(-gx, -gy);
+            ctx.fillStyle = pat;
+            ctx.fillRect(gx, gy, W + 160, H + 160);
+          }
+          ctx.restore();
+        }
+
+        // 10a. Viewfinder, Crosshair, Frame Brackets, Timestamp, Letterbox & Progress Bar
+        if (state.fx.crosshair) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+          ctx.lineWidth = Math.max(1.5, W * 0.0022);
+          const chR = Math.min(W, H) * 0.045;
+          ctx.beginPath();
+          ctx.arc(W / 2, H / 2, chR, 0, Math.PI * 2);
+          ctx.moveTo(W / 2 - chR * 1.45, H / 2); ctx.lineTo(W / 2 - chR * 0.55, H / 2);
+          ctx.moveTo(W / 2 + chR * 0.55, H / 2); ctx.lineTo(W / 2 + chR * 1.45, H / 2);
+          ctx.moveTo(W / 2, H / 2 - chR * 1.45); ctx.lineTo(W / 2, H / 2 - chR * 0.55);
+          ctx.moveTo(W / 2, H / 2 + chR * 0.55); ctx.lineTo(W / 2, H / 2 + chR * 1.45);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (state.fx.cornerTicks) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.lineWidth = Math.max(2, W * 0.003);
+          const m = Math.min(W, H) * 0.04;
+          const l = Math.min(W, H) * 0.05;
+          ctx.beginPath();
+          ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
+          ctx.moveTo(W - m - l, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + l);
+          ctx.moveTo(m, H - m - l); ctx.lineTo(m, H - m); ctx.lineTo(m + l, H - m);
+          ctx.moveTo(W - m - l, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - l);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (state.fx.cameraRec) {
+          ctx.save();
+          const rm = Math.min(W, H) * 0.05;
+          const rf = Math.max(12, Math.round(Math.min(W, H) * 0.028));
+          if (Math.floor(t * 2) % 2 === 0) {
+            ctx.beginPath(); ctx.arc(rm + rf * 0.4, rm + rf * 0.45, rf * 0.36, 0, Math.PI * 2);
+            ctx.fillStyle = '#ef4444'; ctx.fill();
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `700 ${rf}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText('REC  ' + formatMMSS(t), rm + rf * 1.1, rm + rf * 0.48);
+          ctx.restore();
+        }
+
+        if (state.fx.timestampHud) {
+          ctx.save();
+          const tf = Math.max(10, Math.round(Math.min(W, H) * 0.022));
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.font = `500 ${tf}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+          ctx.fillText(`UTC 2026-12-23 // ${formatMMSS(t)}`, W - Math.min(W, H) * 0.045, H - Math.min(W, H) * 0.045);
+          ctx.restore();
+        }
+
+        if (state.fx.letterbox) {
+          const barH = H * (state.aspect === '9:16' ? 0.08 : 0.11);
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, W, barH);
+          ctx.fillRect(0, H - barH, W, barH);
+        }
+
+        if (state.fx.progressBar) {
+          const pFrac = timeline.totalDuration > 0 ? Math.min(1, t / timeline.totalDuration) : 0;
+          const pH = Math.max(4, H * 0.008);
+          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          ctx.fillRect(0, H - pH, W, pH);
+          ctx.fillStyle = theme.stampColor;
+          ctx.fillRect(0, H - pH, W * pFrac, pH);
+        }
+
+        // 10b. Optional Outro Logo Reveal synced with Cinematic Impact
+        if (state.logoRevealText && t >= timeline.outroStart + 0.38) {
+          const lp = easeOutCubic(Math.min(1, (t - (timeline.outroStart + 0.38)) / 0.32));
+          ctx.save();
+          ctx.fillStyle = `rgba(5, 7, 12, ${lp * 0.82})`;
+          ctx.fillRect(0, 0, W, H);
+          const sc = 0.86 + lp * 0.14;
+          ctx.translate(W / 2, H / 2);
+          ctx.scale(sc, sc);
+          ctx.globalAlpha = lp;
+          ctx.fillStyle = '#ffffff';
+          const lSize = Math.round(Math.min(W, H) * 0.085);
+          ctx.font = `800 ${lSize}px Inter, -apple-system, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(state.logoRevealText.toUpperCase(), 0, -lSize * 0.08);
+
+          const lineW = Math.min(W * 0.42, ctx.measureText(state.logoRevealText.toUpperCase()).width) * lp;
+          ctx.fillStyle = theme.stampColor;
+          ctx.fillRect(-lineW / 2, lSize * 0.56, lineW, Math.max(3, lSize * 0.06));
+          ctx.restore();
+        }
+
+        // 11. Reels / Shorts Safe Zone (preview only, never exported)
+        if (state.showSafeZone && !isExportRender) {
+          drawSafeZoneOverlay(ctx, W, H);
+        }
+
+        ctx.restore();
+        return cam.phaseLabel;
+      }
+
+      // =========================================================================
+      // 7. PURE-JS GIF89a LZW ENCODER
+      // =========================================================================
+      function encodeGIF(framesRGBA, width, height, delayCs) {
+        const palette = new Uint8Array(256 * 3);
+        let pIdx = 0;
+        for (let r = 0; r < 6; r++) {
+          for (let g = 0; g < 8; g++) {
+            for (let b = 0; b < 5; b++) {
+              palette[pIdx++] = Math.round(r * 255 / 5);
+              palette[pIdx++] = Math.round(g * 255 / 7);
+              palette[pIdx++] = Math.round(b * 255 / 4);
+            }
+          }
+        }
+        for (let i = 0; i < 16; i++) {
+          const v = Math.round(i * 255 / 15);
+          palette[pIdx++] = v;
+          palette[pIdx++] = v;
+          palette[pIdx++] = v;
+        }
+
+        const out = [];
+        const writeBytes = (arr) => { for (let i = 0; i < arr.length; i++) out.push(arr[i]); };
+        const writeStr = (s) => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+        const writeU16 = (v) => { out.push(v & 0xff, (v >> 8) & 0xff); };
+
+        writeStr('GIF89a');
+        writeU16(width);
+        writeU16(height);
+        out.push(0xf7, 0x00, 0x00);
+        writeBytes(palette);
+
+        writeBytes([0x21, 0xff, 0x0b]);
+        writeStr('NETSCAPE2.0');
+        writeBytes([0x03, 0x01, 0x00, 0x00, 0x00]);
+
+        const minCodeSize = 8;
+        const clearCode = 1 << minCodeSize;
+        const eoiCode = clearCode + 1;
+
+        function lzwCompress(indices) {
+          const subBlocks = [];
+          const block = new Uint8Array(256);
+          let blockLen = 0;
+          let bitBuf = 0;
+          let bitCount = 0;
+
+          const flushBits = (final) => {
+            while (bitCount >= 8) {
+              block[blockLen++] = bitBuf & 0xff;
+              bitBuf >>= 8;
+              bitCount -= 8;
+              if (blockLen === 255) {
+                subBlocks.push(255);
+                for (let i = 0; i < 255; i++) subBlocks.push(block[i]);
+                blockLen = 0;
+              }
+            }
+            if (final) {
+              if (bitCount > 0) {
+                block[blockLen++] = bitBuf & 0xff;
+                bitBuf = 0;
+                bitCount = 0;
+              }
+              if (blockLen > 0) {
+                subBlocks.push(blockLen);
+                for (let i = 0; i < blockLen; i++) subBlocks.push(block[i]);
+                blockLen = 0;
+              }
+              subBlocks.push(0);
+            }
+          };
+
+          let codeSize = minCodeSize + 1;
+          let nextCode = eoiCode + 1;
+          const dict = new Int32Array(4096 * 256);
+          dict.fill(-1);
+          const usedKeys = [];
+
+          const resetDict = () => {
+            for (let i = 0; i < usedKeys.length; i++) dict[usedKeys[i]] = -1;
+            usedKeys.length = 0;
+            codeSize = minCodeSize + 1;
+            nextCode = eoiCode + 1;
+          };
+
+          const emit = (code) => {
+            bitBuf |= (code << bitCount);
+            bitCount += codeSize;
+            flushBits(false);
+          };
+
+          emit(clearCode);
+          let prefix = indices[0];
+          for (let i = 1; i < indices.length; i++) {
+            const k = indices[i];
+            const key = (prefix << 8) | k;
+            const found = dict[key];
+            if (found !== -1) {
+              prefix = found;
+            } else {
+              emit(prefix);
+              if (nextCode < 4096) {
+                dict[key] = nextCode++;
+                usedKeys.push(key);
+                if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+              } else {
+                emit(clearCode);
+                resetDict();
+              }
+              prefix = k;
+            }
+          }
+          emit(prefix);
+          emit(eoiCode);
+          flushBits(true);
+          return subBlocks;
+        }
+
+        const pixelCount = width * height;
+        const indices = new Uint8Array(pixelCount);
+
+        for (let f = 0; f < framesRGBA.length; f++) {
+          const rgba = framesRGBA[f];
+          for (let p = 0, j = 0; p < pixelCount; p++, j += 4) {
+            const r = rgba[j], g = rgba[j + 1], b = rgba[j + 2];
+            const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+            const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+            if (maxC - minC < 10) {
+              indices[p] = 240 + Math.round(((r + g + b) / 3) * 15 / 255);
+            } else {
+              indices[p] = (Math.round(r * 5 / 255) * 40) + (Math.round(g * 7 / 255) * 5) + Math.round(b * 4 / 255);
+            }
+          }
+          writeBytes([0x21, 0xf9, 0x04, 0x04]);
+          writeU16(delayCs);
+          writeBytes([0x00, 0x00]);
+          out.push(0x2c);
+          writeU16(0); writeU16(0); writeU16(width); writeU16(height);
+          out.push(0x00, minCodeSize);
+          writeBytes(lzwCompress(indices));
+        }
+
+        out.push(0x3b);
+        return new Blob([new Uint8Array(out)], { type: 'image/gif' });
+      }
+
+      // =========================================================================
+      // 8. UI SYNC, BEAT MARKERS & PLAYBACK
+      // =========================================================================
+      function getExportDimensions() {
+        const shortSide = state.resolution === 2160 ? 2160 : 1080;
+        const longSide = state.resolution === 2160 ? 3840 : 1920;
+        return state.aspect === '9:16'
+          ? { width: shortSide, height: longSide }
+          : { width: longSide, height: shortSide };
+      }
+
+      function getPreviewDimensions() {
+        return state.aspect === '9:16'
+          ? { width: 540, height: 960 }
+          : { width: 960, height: 540 };
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, sec);
+        const mins = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(mins).padStart(2, '0')}:${rem}`;
+      }
+
+      function syncSpecLabels() {
+        const { width, height } = getExportDimensions();
+        const fmtUpper = state.format.toUpperCase();
+        const resTag = state.resolution === 2160 ? '2160p' : '1080p';
+
+        exportDimLabel.textContent = `${width} × ${height}`;
+        headerSpecBadge.textContent = `${width}×${height} • ${state.fps}fps • ${fmtUpper}`;
+        exportBtnLabel.textContent = `Export ${resTag} ${fmtUpper} (${state.fps}fps)`;
+
+        const prev = getPreviewDimensions();
+        if (previewCanvas.width !== prev.width || previewCanvas.height !== prev.height) {
+          previewCanvas.width = prev.width;
+          previewCanvas.height = prev.height;
+        }
+      }
+
+      function rebuildBeatMarkers(timeline) {
+        beatCountBadge.textContent = `${timeline.beats.length} beat${timeline.beats.length === 1 ? '' : 's'} detected`;
+        beatMarkersRow.innerHTML = '';
+        if (timeline.totalDuration <= 0) return;
+
+        timeline.beats.forEach((b) => {
+          const pct = (b.actStart / timeline.totalDuration) * 100;
+          const dot = document.createElement('span');
+          dot.className = 'absolute top-0.5 w-2 h-2 rounded-full -translate-x-1/2';
+          dot.style.left = `${pct}%`;
+          dot.style.background = b.type === 'highlight' ? '#fbbf24' : (b.type === 'redact' ? '#e5e7eb' : '#f43f5e');
+          beatMarkersRow.appendChild(dot);
+        });
+        if (timeline.stampTime >= 0) {
+          const pct = (timeline.stampTime / timeline.totalDuration) * 100;
+          const dot = document.createElement('span');
+          dot.className = 'absolute top-0.5 w-2 h-2 rounded-sm -translate-x-1/2 bg-rose-500';
+          dot.style.left = `${pct}%`;
+          beatMarkersRow.appendChild(dot);
+        }
+      }
+
+      function updateTimeUI(t, timeline, phaseLabel) {
+        const pct = timeline.totalDuration > 0 ? Math.round((t / timeline.totalDuration) * 1000) : 0;
+        timelineSlider.value = String(Math.min(1000, Math.max(0, pct)));
+        timeReadout.textContent = `${t.toFixed(1)}s / ${timeline.totalDuration.toFixed(1)}s`;
+        stageDurationBadge.textContent = `${formatMMSS(t)} / ${formatMMSS(timeline.totalDuration)}`;
+        if (phaseLabel) phaseBadge.textContent = phaseLabel;
+      }
+
+      function renderPreviewNow() {
+        const timeline = buildTimeline();
+        rebuildBeatMarkers(timeline);
+        if (state.currentTime > timeline.totalDuration) state.currentTime = timeline.totalDuration;
+        const phase = renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTime, timeline, false);
+        updateTimeUI(state.currentTime, timeline, phase);
+      }
+
+      function setPlayUI(playing) {
+        playIcon.classList.toggle('hidden', playing);
+        pauseIcon.classList.toggle('hidden', !playing);
+      }
+
+      function stopPlayback() {
+        state.isPlaying = false;
+        setPlayUI(false);
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        if (state.activeDroneNode) {
+          state.activeDroneNode.stop();
+          state.activeDroneNode = null;
+        }
+      }
+
+      function startPlayback(fromStart) {
+        if (state.isExporting) return;
+        const timeline = buildTimeline();
+        if (fromStart || state.currentTime >= timeline.totalDuration - 0.05) {
+          state.currentTime = 0;
+          state.lastTriggeredCueIdx = -1;
+        } else {
+          let idx = -1;
+          for (let i = 0; i < timeline.audioCues.length; i++) {
+            if (timeline.audioCues[i].time <= state.currentTime) idx = i;
+          }
+          state.lastTriggeredCueIdx = idx;
+        }
+
+        if (state.sfx.master) {
+          ensureAudioCtx();
+          if (state.sfx.drone) {
+            state.activeDroneNode = startTensionDrone(null);
+          }
+        }
+
+        state.isPlaying = true;
+        setPlayUI(true);
+        state.lastRafTs = performance.now();
+
+        const tick = (now) => {
+          if (!state.isPlaying) return;
+          const dt = Math.min(0.1, (now - state.lastRafTs) / 1000);
+          state.lastRafTs = now;
+          state.currentTime += dt;
+
+          const tl = buildTimeline();
+          if (state.sfx.master) {
+            for (let i = state.lastTriggeredCueIdx + 1; i < tl.audioCues.length; i++) {
+              const cue = tl.audioCues[i];
+              if (cue.time <= state.currentTime) {
+                playDocuCue(cue.kind, null);
+                state.lastTriggeredCueIdx = i;
+              } else {
+                break;
+              }
+            }
+          }
+
+          if (state.currentTime >= tl.totalDuration) {
+            state.currentTime = tl.totalDuration;
+            const phase = renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTime, tl, false);
+            updateTimeUI(state.currentTime, tl, phase);
+            stopPlayback();
+            return;
+          }
+
+          const phase = renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.currentTime, tl, false);
+          updateTimeUI(state.currentTime, tl, phase);
+          state.rafId = requestAnimationFrame(tick);
+        };
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
+      // 9. EXPORT ENGINE (MP4 / WEBM WITH FULL SFX + PURE-JS GIF)
+      // =========================================================================
+      function pickSupportedVideoMime() {
+        if (typeof MediaRecorder === 'undefined') return null;
+        const candidates = [
+          { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+          { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
+          { mime: 'video/webm;codecs=vp9,opus', ext: 'webm', label: 'WebM (VP9 + Opus)' },
+          { mime: 'video/webm;codecs=vp8,opus', ext: 'webm', label: 'WebM (VP8 + Opus)' },
+          { mime: 'video/webm', ext: 'webm', label: 'WebM' },
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          if (MediaRecorder.isTypeSupported(candidates[i].mime)) return candidates[i];
+        }
+        return null;
+      }
+
+      function finishExportDownload(blob, filename, subtitle) {
+        if (state.lastBlobUrl) URL.revokeObjectURL(state.lastBlobUrl);
+        const url = URL.createObjectURL(blob);
+        state.lastBlobUrl = url;
+
+        const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+        exportResultTitle.textContent = `${filename} (${sizeMB} MB)`;
+        exportResultSub.textContent = subtitle;
+        exportDownloadLink.href = url;
+        exportDownloadLink.download = filename;
+        exportResultWrap.classList.remove('hidden');
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      async function exportVideoMP4() {
+        const mimeInfo = pickSupportedVideoMime();
+        if (!mimeInfo) {
+          exportStatusText.textContent = 'MediaRecorder is not supported in this browser.';
+          return;
+        }
+
+        const { width, height } = getExportDimensions();
+        const timeline = buildTimeline();
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = width;
+        offCanvas.height = height;
+        const offCtx = offCanvas.getContext('2d');
+        renderFrame(offCtx, width, height, 0, timeline, true);
+
+        const videoStream = offCanvas.captureStream(state.fps);
+        const tracks = [...videoStream.getVideoTracks()];
+
+        let audioDest = null;
+        let exportDrone = null;
+        if (state.sfx.master) {
+          const ctx = ensureAudioCtx();
+          if (ctx) {
+            audioDest = ctx.createMediaStreamDestination();
+            const keepOsc = ctx.createOscillator();
+            const keepGain = ctx.createGain();
+            keepGain.gain.setValueAtTime(0.00001, ctx.currentTime);
+            keepOsc.connect(keepGain);
+            keepGain.connect(audioDest);
+            keepOsc.start();
+            audioDest._keepOsc = keepOsc;
+
+            if (state.sfx.drone) {
+              exportDrone = startTensionDrone(audioDest);
+            }
+            tracks.push(...audioDest.stream.getAudioTracks());
+          }
+        }
+
+        const combinedStream = new MediaStream(tracks);
+        const bitrate = state.resolution === 2160 ? 28000000 : 12000000;
+        const chunks = [];
+        let recorder;
+        try {
+          recorder = new MediaRecorder(combinedStream, { mimeType: mimeInfo.mime, videoBitsPerSecond: bitrate });
+        } catch (err) {
+          recorder = new MediaRecorder(combinedStream);
+        }
+
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        const stoppedPromise = new Promise((resolve) => { recorder.onstop = () => resolve(); });
+
+        recorder.start(250);
+        const startPerf = performance.now();
+        let nextCueIdx = 0;
+
+        await new Promise((resolve) => {
+          const step = (now) => {
+            if (state.exportCancelled) { resolve(); return; }
+            const elapsed = (now - startPerf) / 1000;
+            const t = Math.min(elapsed, timeline.totalDuration);
+
+            if (state.sfx.master && audioDest) {
+              while (nextCueIdx < timeline.audioCues.length && timeline.audioCues[nextCueIdx].time <= t) {
+                playDocuCue(timeline.audioCues[nextCueIdx].kind, audioDest);
+                nextCueIdx++;
+              }
+            }
+
+            const phase = renderFrame(offCtx, width, height, t, timeline, true);
+            previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+            updateTimeUI(t, timeline, phase);
+
+            const pct = Math.min(100, Math.round((t / timeline.totalDuration) * 100));
+            exportPercentText.textContent = `${pct}%`;
+            exportProgressBar.style.width = `${pct}%`;
+            exportStatusText.textContent = `Recording ${width}×${height} @ ${state.fps}fps...`;
+
+            if (elapsed >= timeline.totalDuration) { resolve(); return; }
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+
+        if (exportDrone) exportDrone.stop();
+        if (audioDest && audioDest._keepOsc) {
+          try { audioDest._keepOsc.stop(); } catch (e) {}
+        }
+        if (recorder.state !== 'inactive') recorder.stop();
+        await stoppedPromise;
+        if (state.exportCancelled) return;
+
+        const blob = new Blob(chunks, { type: mimeInfo.mime.split(';')[0] });
+        const filename = `evidence-${state.theme}-${state.resolution}p-${state.fps}fps.${mimeInfo.ext}`;
+        const sub = `${width}×${height} • ${state.fps}fps • ${mimeInfo.label}`;
+        finishExportDownload(blob, filename, sub);
+      }
+
+      async function exportGIF() {
+        const timeline = buildTimeline();
+        const baseShort = state.resolution === 2160 ? 540 : 360;
+        const baseLong = state.resolution === 2160 ? 960 : 640;
+        const gifW = state.aspect === '9:16' ? baseShort : baseLong;
+        const gifH = state.aspect === '9:16' ? baseLong : baseShort;
+
+        const effectiveFps = state.fps === 60 ? 25 : 18;
+        const delayCs = Math.max(2, Math.round(100 / effectiveFps));
+        const totalFrames = Math.max(12, Math.ceil(timeline.totalDuration * effectiveFps));
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = gifW;
+        offCanvas.height = gifH;
+        const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+        const framesRGBA = [];
+        for (let i = 0; i < totalFrames; i++) {
+          if (state.exportCancelled) return;
+          const t = (i / (totalFrames - 1)) * timeline.totalDuration;
+          const phase = renderFrame(offCtx, gifW, gifH, t, timeline, true);
+          framesRGBA.push(offCtx.getImageData(0, 0, gifW, gifH).data);
+
+          previewCtx.drawImage(offCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+          updateTimeUI(t, timeline, phase);
+
+          const pct = Math.round(((i + 1) / totalFrames) * 75);
+          exportPercentText.textContent = `${pct}%`;
+          exportProgressBar.style.width = `${pct}%`;
+          exportStatusText.textContent = `Capturing GIF frame ${i + 1} / ${totalFrames}...`;
+
+          if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0));
+        }
+        if (state.exportCancelled) return;
+
+        exportStatusText.textContent = 'Compressing GIF89a (LZW)...';
+        exportPercentText.textContent = '86%';
+        exportProgressBar.style.width = '86%';
+        await new Promise((r) => setTimeout(r, 20));
+
+        const blob = encodeGIF(framesRGBA, gifW, gifH, delayCs);
+        exportPercentText.textContent = '100%';
+        exportProgressBar.style.width = '100%';
+
+        const filename = `evidence-${state.theme}-${state.resolution}p.gif`;
+        finishExportDownload(blob, filename, `${gifW}×${gifH} • ${effectiveFps}fps looping GIF`);
+      }
+
+      async function handleExport() {
+        if (state.isExporting) return;
+        stopPlayback();
+        state.isExporting = true;
+        state.exportCancelled = false;
+
+        exportBtn.disabled = true;
+        exportResultWrap.classList.add('hidden');
+        exportProgressWrap.classList.remove('hidden');
+        exportProgressBar.style.width = '0%';
+        exportPercentText.textContent = '0%';
+
+        try {
+          if (state.format === 'gif') await exportGIF();
+          else await exportVideoMP4();
+        } catch (err) {
+          exportStatusText.textContent = `Export failed: ${err.message || 'Unknown error'}`;
+        } finally {
+          state.isExporting = false;
+          exportBtn.disabled = false;
+          if (state.exportCancelled) {
+            exportProgressWrap.classList.add('hidden');
+          } else {
+            setTimeout(() => {
+              if (!state.isExporting) exportProgressWrap.classList.add('hidden');
+            }, 900);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 10. EVENT LISTENERS
+      // =========================================================================
+      scriptInput.addEventListener('input', () => {
+        state.script = scriptInput.value;
+        stopPlayback();
+        renderPreviewNow();
+      });
+
+      docHeaderInput.addEventListener('input', () => {
+        state.docHeader = docHeaderInput.value;
+        renderPreviewNow();
+      });
+
+      stampSelect.addEventListener('change', () => {
+        state.stamp = stampSelect.value;
+        renderPreviewNow();
+      });
+
+      logoRevealInput.addEventListener('input', () => {
+        state.logoRevealText = logoRevealInput.value.trim();
+        renderPreviewNow();
+      });
+
+      // Sample script loaders
+      document.querySelectorAll('.sample-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = SAMPLES[btn.dataset.sample];
+          if (!s) return;
+          state.script = s.text;
+          state.docHeader = s.header;
+          state.stamp = s.stamp;
+          scriptInput.value = s.text;
+          docHeaderInput.value = s.header;
+          stampSelect.value = s.stamp;
+          stopPlayback();
+          startPlayback(true);
+        });
+      });
+
+      // Inline markup wrapper buttons
+      document.querySelectorAll('.markup-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.wrap;
+          const pair = kind === 'highlight' ? ['==', '=='] : (kind === 'redact' ? ['[[', ']]'] : ['((', '))']);
+          const start = scriptInput.selectionStart;
+          const end = scriptInput.selectionEnd;
+          const val = scriptInput.value;
+          const selected = val.slice(start, end) || 'key evidence';
+          const next = val.slice(0, start) + pair[0] + selected + pair[1] + val.slice(end);
+          scriptInput.value = next;
+          state.script = next;
+          scriptInput.focus();
+          scriptInput.setSelectionRange(start + 2, start + 2 + selected.length);
+          stopPlayback();
+          renderPreviewNow();
+        });
+      });
+
+      // Optional backdrop photo upload
+      bgPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.bgPhotoImg = img;
+            bgPhotoLabel.textContent = file.name;
+            clearBgPhotoBtn.classList.remove('hidden');
+            renderPreviewNow();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearBgPhotoBtn.addEventListener('click', () => {
+        state.bgPhotoImg = null;
+        bgPhotoInput.value = '';
+        bgPhotoLabel.textContent = 'Optional backdrop / texture photo...';
+        clearBgPhotoBtn.classList.add('hidden');
+        renderPreviewNow();
+      });
+
+      function bindSingleGroup(selector, attr, onSelect) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => { b.dataset.active = 'false'; });
+            btn.dataset.active = 'true';
+            onSelect(btn.dataset[attr]);
+          });
+        });
+      }
+
+      bindSingleGroup('.theme-btn', 'theme', (v) => { state.theme = v; renderPreviewNow(); });
+      bindSingleGroup('.color-dot', 'color', (v) => { state.highlightColor = v; renderPreviewNow(); });
+      bindSingleGroup('.pace-btn', 'pace', (v) => { state.pace = v; stopPlayback(); renderPreviewNow(); });
+      bindSingleGroup('.res-btn', 'res', (v) => { state.resolution = Number(v); syncSpecLabels(); });
+      bindSingleGroup('.ratio-btn', 'ratio', (v) => { state.aspect = v; syncSpecLabels(); renderPreviewNow(); });
+      bindSingleGroup('.fmt-btn', 'fmt', (v) => { state.format = v; syncSpecLabels(); });
+      bindSingleGroup('.fps-btn', 'fps', (v) => { state.fps = Number(v); syncSpecLabels(); });
+
+      zoomSlider.addEventListener('input', () => {
+        state.zoomDepth = Number(zoomSlider.value) / 100;
+        zoomValLabel.textContent = `${state.zoomDepth.toFixed(2)}×`;
+        renderPreviewNow();
+      });
+
+      function syncFxCountUI() {
+        const keys = Object.keys(state.fx);
+        const onCount = keys.filter((k) => state.fx[k]).length;
+        if (fxActiveCount) fxActiveCount.textContent = `(${onCount}/${keys.length})`;
+      }
+
+      document.querySelectorAll('.fx-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.fx;
+          state.fx[key] = !state.fx[key];
+          btn.dataset.active = String(state.fx[key]);
+          syncFxCountUI();
+          renderPreviewNow();
+        });
+      });
+
+      fxClearAllBtn.addEventListener('click', () => {
+        Object.keys(state.fx).forEach((k) => { state.fx[k] = false; });
+        document.querySelectorAll('.fx-btn').forEach((btn) => { btn.dataset.active = 'false'; });
+        syncFxCountUI();
+        renderPreviewNow();
+      });
+
+      fxPresetDocuBtn.addEventListener('click', () => {
+        const defaults = new Set(['stampOverlay', 'scanBeam', 'spotlight', 'filmGrain', 'handheld', 'vignette']);
+        Object.keys(state.fx).forEach((k) => { state.fx[k] = defaults.has(k); });
+        document.querySelectorAll('.fx-btn').forEach((btn) => {
+          btn.dataset.active = String(Boolean(state.fx[btn.dataset.fx]));
+        });
+        syncFxCountUI();
+        renderPreviewNow();
+      });
+
+      document.querySelectorAll('.sfx-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sfx;
+          state.sfx[key] = !state.sfx[key];
+          btn.dataset.active = String(state.sfx[key]);
+          if (state.sfx[key] && state.sfx.master) {
+            ensureAudioCtx();
+            if (key === 'drone') {
+              const d = startTensionDrone(null);
+              if (d) setTimeout(() => d.stop(), 650);
+            } else {
+              playDocuCue(key, null);
+            }
+          }
+        });
+      });
+
+      safeZoneBtn.addEventListener('click', () => {
+        state.showSafeZone = !state.showSafeZone;
+        safeZoneBtn.dataset.active = String(state.showSafeZone);
+        renderPreviewNow();
+      });
+
+      masterSoundBtn.addEventListener('click', () => {
+        state.sfx.master = !state.sfx.master;
+        soundOnIcon.classList.toggle('hidden', !state.sfx.master);
+        soundOffIcon.classList.toggle('hidden', state.sfx.master);
+        soundLabel.textContent = state.sfx.master ? 'SFX On' : 'SFX Off';
+        if (!state.sfx.master && state.activeDroneNode) {
+          state.activeDroneNode.stop();
+          state.activeDroneNode = null;
+        }
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (state.isPlaying) stopPlayback();
+        else startPlayback(false);
+      });
+
+      replayBtn.addEventListener('click', () => { startPlayback(true); });
+
+      timelineSlider.addEventListener('input', () => {
+        stopPlayback();
+        const tl = buildTimeline();
+        state.currentTime = (Number(timelineSlider.value) / 1000) * tl.totalDuration;
+        renderPreviewNow();
+      });
+
+      exportBtn.addEventListener('click', handleExport);
+      cancelExportBtn.addEventListener('click', () => { state.exportCancelled = true; });
+
+      // =========================================================================
+      // 11. INIT
+      // =========================================================================
+      scriptInput.value = state.script;
+      syncSpecLabels();
+      const initTl = buildTimeline();
+      // Start preview right on the first highlighted evidence beat so the look pops immediately
+      state.currentTime = initTl.beats.length > 0 ? initTl.beats[0].actEnd : 1.0;
+      renderPreviewNow();
+    })();
+  </script>
+</body>
+</html>

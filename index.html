@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directory Index</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --hover: #f3f4f6;
+      --accent: #0969da;
+      --folder: #54aeff;
+      --danger-bg: #ffebe9;
+      --danger-text: #cf222e;
+      --danger-border: rgba(255, 129, 130, 0.4);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --hover: #1f242c;
+        --accent: #58a6ff;
+        --folder: #58a6ff;
+        --danger-bg: rgba(248, 81, 73, 0.15);
+        --danger-text: #ff7b72;
+        --danger-border: rgba(248, 81, 73, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .repo-badge {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      max-width: 360px;
+      justify-content: flex-end;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.2);
+    }
+
+    .btn {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--hover);
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    .breadcrumbs a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumbs .sep {
+      color: var(--muted);
+    }
+
+    .breadcrumbs .current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .list-header {
+      display: grid;
+      grid-template-columns: 1fr 100px 140px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .list-header span:nth-child(2),
+    .list-header span:nth-child(3) {
+      text-align: right;
+    }
+
+    ul.file-list {
+      list-style: none;
+    }
+
+    .file-row {
+      display: grid;
+      grid-template-columns: 1fr 100px 140px;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+      gap: 8px;
+    }
+
+    .file-row:last-child {
+      border-bottom: none;
+    }
+
+    .file-row:hover {
+      background: var(--hover);
+    }
+
+    .file-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-folder {
+      color: var(--folder);
+    }
+
+    .icon-file {
+      color: var(--muted);
+    }
+
+    .item-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .file-size {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .file-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .file-actions a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .file-actions a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .status-box {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .error-box {
+      margin: 16px;
+      padding: 16px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      font-size: 0.9rem;
+    }
+
+    .error-box code {
+      background: rgba(127, 127, 127, 0.15);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .list-header,
+      .file-row {
+        grid-template-columns: 1fr 80px;
+      }
+      .list-header span:nth-child(3),
+      .file-actions {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>
+          <span>Index of</span>
+          <span id="repo-badge" class="repo-badge">Loading...</span>
+        </h1>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Filter files & folders..." aria-label="Filter files and folders" />
+        <button id="refresh-btn" class="btn" title="Reload current folder">Refresh</button>
+      </div>
+    </header>
+
+    <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"></nav>
+
+    <main class="card">
+      <div class="list-header">
+        <span>Name</span>
+        <span>Size</span>
+        <span>Actions</span>
+      </div>
+      <div id="content">
+        <div class="status-box">Loading directory contents...</div>
+      </div>
+    </main>
+
+    <footer>
+      <span id="summary"></span>
+      <a id="github-link" href="#" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none;">View on GitHub ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURATION
+     * Leave owner, repo, and branch blank to auto-detect from your *.github.io URL.
+     * Fill them in manually if you use a custom domain or want to test locally.
+     */
+    const CONFIG = {
+      owner: "",       // e.g., "octocat"
+      repo: "",        // e.g., "my-project" (or "octocat.github.io" for user site)
+      branch: "",      // e.g., "main" (leave blank for repository's default branch)
+      hideFiles: [     // Add filenames you want hidden from the listing
+        "index.html"
+      ]
+    };
+
+    const ICONS = {
+      folder: `<svg class="icon icon-folder" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"></path></svg>`,
+      file: `<svg class="icon icon-file" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>`,
+      up: `<svg class="icon icon-folder" viewBox="0 0 16 16" fill="currentColor"><path d="M7.78 2.22a.75.75 0 0 1 0 1.06L4.06 7h9.19a.75.75 0 0 1 0 1.5H4.06l3.72 3.72a.75.75 0 1 1-1.06 1.06l-5-5a.75.75 0 0 1 0-1.06l5-5a.75.75 0 0 1 1.06 0Z"></path></svg>`
+    };
+
+    const cache = new Map();
+    let currentItems = [];
+    let currentPath = "";
+
+    const contentEl = document.getElementById("content");
+    const breadcrumbsEl = document.getElementById("breadcrumbs");
+    const searchEl = document.getElementById("search");
+    const repoBadgeEl = document.getElementById("repo-badge");
+    const summaryEl = document.getElementById("summary");
+    const githubLinkEl = document.getElementById("github-link");
+    const refreshBtn = document.getElementById("refresh-btn");
+
+    function detectRepoInfo() {
+      let owner = CONFIG.owner.trim();
+      let repo = CONFIG.repo.trim();
+
+      const host = window.location.hostname;
+      if ((!owner || !repo) && host.endsWith(".github.io")) {
+        const detectedOwner = host.slice(0, -".github.io".length);
+        const pathParts = window.location.pathname.split("/").filter(Boolean);
+        const firstPart = pathParts[0] && pathParts[0] !== "index.html" ? pathParts[0] : "";
+
+        if (!owner) owner = detectedOwner;
+        if (!repo) repo = firstPart || host;
+      }
+
+      return { owner, repo, branch: CONFIG.branch.trim() };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function encodePath(path) {
+      return path.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+    }
+
+    function formatSize(bytes) {
+      if (bytes === 0) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      const val = bytes / Math.pow(1024, i);
+      return `${val.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function getPathFromHash() {
+      const raw = window.location.hash.replace(/^#\/?/, "");
+      try {
+        return decodeURIComponent(raw).replace(/^\/+|\/+$/g, "");
+      } catch {
+        return "";
+      }
+    }
+
+    function getLiveUrl(itemPath) {
+      const basePath = window.location.pathname
+        .replace(/\/index\.html$/, "")
+        .replace(/\/?$/, "/");
+      return `${window.location.origin}${basePath}${encodePath(itemPath)}`;
+    }
+
+    function renderBreadcrumbs(path) {
+      const parts = path ? path.split("/") : [];
+      let html = parts.length === 0
+        ? `<span class="current">/ (root)</span>`
+        : `<a href="#">/ (root)</a>`;
+
+      let built = "";
+      parts.forEach((part, index) => {
+        built += (built ? "/" : "") + part;
+        html += `<span class="sep">/</span>`;
+        if (index === parts.length - 1) {
+          html += `<span class="current">${escapeHtml(part)}</span>`;
+        } else {
+          html += `<a href="#${encodePath(built)}">${escapeHtml(part)}</a>`;
+        }
+      });
+
+      breadcrumbsEl.innerHTML = html;
+      document.title = path ? `Index of /${path}` : `Index of /`;
+    }
+
+    function renderItems(items, filterText = "") {
+      const query = filterText.trim().toLowerCase();
+      const filtered = items.filter(item => {
+        if (currentPath === "" && CONFIG.hideFiles.includes(item.name)) return false;
+        return !query || item.name.toLowerCase().includes(query);
+      });
+
+      // Sort: folders first, then files, both alphabetically
+      filtered.sort((a, b) => {
+        if (a.type !== b.type) return a.type === "dir" ? -1 : 1;
+        return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" });
+      });
+
+      const dirsCount = filtered.filter(i => i.type === "dir").length;
+      const filesCount = filtered.length - dirsCount;
+      summaryEl.textContent = `${dirsCount} folder${dirsCount === 1 ? "" : "s"}, ${filesCount} file${filesCount === 1 ? "" : "s"}`;
+
+      let rowsHtml = "";
+
+      // Parent directory link ("..")
+      if (currentPath) {
+        const parentPath = currentPath.split("/").slice(0, -1).join("/");
+        rowsHtml += `
+          <li class="file-row">
+            <div class="file-name-cell">
+              ${ICONS.up}
+              <a class="item-link" href="#${encodePath(parentPath)}">.. (Parent Directory)</a>
+            </div>
+            <div class="file-size">—</div>
+            <div class="file-actions"></div>
+          </li>
+        `;
+      }
+
+      if (filtered.length === 0) {
+        if (!rowsHtml) {
+          contentEl.innerHTML = `<div class="status-box">${query ? "No matching files or folders found." : "This folder is empty."}</div>`;
+          return;
+        }
+        rowsHtml += `<li class="status-box">${query ? "No matching files or folders found." : "This folder is empty."}</li>`;
+      } else {
+        for (const item of filtered) {
+          const isDir = item.type === "dir";
+          const safeName = escapeHtml(item.name);
+
+          if (isDir) {
+            rowsHtml += `
+              <li class="file-row">
+                <div class="file-name-cell">
+                  ${ICONS.folder}
+                  <a class="item-link" href="#${encodePath(item.path)}">${safeName}/</a>
+                </div>
+                <div class="file-size">—</div>
+                <div class="file-actions">
+                  <a href="${escapeHtml(item.html_url)}" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </li>
+            `;
+          } else {
+            const liveUrl = getLiveUrl(item.path);
+            const downloadUrl = item.download_url || liveUrl;
+            rowsHtml += `
+              <li class="file-row">
+                <div class="file-name-cell">
+                  ${ICONS.file}
+                  <a class="item-link" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener">${safeName}</a>
+                </div>
+                <div class="file-size">${formatSize(item.size)}</div>
+                <div class="file-actions">
+                  <a href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener">Raw</a>
+                  <a href="${escapeHtml(item.html_url)}" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </li>
+            `;
+          }
+        }
+      }
+
+      contentEl.innerHTML = `<ul class="file-list">${rowsHtml}</ul>`;
+    }
+
+    async function loadDirectory(path, forceRefresh = false) {
+      const { owner, repo, branch } = detectRepoInfo();
+      currentPath = path;
+      renderBreadcrumbs(path);
+
+      if (!owner || !repo) {
+        repoBadgeEl.textContent = "Not Configured";
+        contentEl.innerHTML = `
+          <div class="error-box">
+            <strong>Could not auto-detect your GitHub repository.</strong><br><br>
+            If you are viewing this locally or on a custom domain, open <code>index.html</code> and set
+            <code>CONFIG.owner</code> and <code>CONFIG.repo</code> inside the script tag.
+          </div>
+        `;
+        return;
+      }
+
+      repoBadgeEl.textContent = `${owner}/${repo}`;
+      githubLinkEl.href = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${path ? "/tree/" + (branch || "HEAD") + "/" + encodePath(path) : ""}`;
+
+      if (!forceRefresh && cache.has(path)) {
+        currentItems = cache.get(path);
+        renderItems(currentItems, searchEl.value);
+        return;
+      }
+
+      contentEl.innerHTML = `<div class="status-box">Loading directory contents...</div>`;
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodePath(path)}${branch ? `?ref=${encodeURIComponent(branch)}` : ""}`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          headers: { Accept: "application/vnd.github.v3+json" }
+        });
+
+        if (!res.ok) {
+          let message = `GitHub API returned status ${res.status}.`;
+          if (res.status === 403) {
+            message = "GitHub API rate limit exceeded (60 requests/hour per IP). Please try again later.";
+          } else if (res.status === 404) {
+            message = "Directory or repository not found. Make sure the repository is public and the branch/path exists.";
+          }
+          throw new Error(message);
+        }
+
+        const data = await res.json();
+        if (!Array.isArray(data)) {
+          throw new Error("The requested path points to a file, not a directory.");
+        }
+
+        cache.set(path, data);
+        currentItems = data;
+        renderItems(currentItems, searchEl.value);
+      } catch (err) {
+        summaryEl.textContent = "";
+        contentEl.innerHTML = `<div class="error-box"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    // Event listeners
+    window.addEventListener("hashchange", () => {
+      searchEl.value = "";
+      loadDirectory(getPathFromHash());
+    });
+
+    searchEl.addEventListener("input", () => {
+      renderItems(currentItems, searchEl.value);
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      loadDirectory(currentPath, true);
+    });
+
+    // Initial load
+    loadDirectory(getPathFromHash());
+  </script>
+</body>
+</html>
