@@ -1521,6 +1521,397 @@
     z-index: 18;
   }
 
+  /* 37. High-Voltage Electric Arc */
+  .vfx-electric-arc {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: rgba(14, 165, 233, 0.22);
+    border: 1.5px solid var(--vfx-color, #38bdf8);
+    color: #f0f9ff !important;
+    font-weight: 800;
+    text-shadow: 0 0 8px var(--vfx-color, #38bdf8), 0 0 18px #ffffff;
+    box-shadow: 0 0 14px var(--vfx-color, #38bdf8), inset 0 0 10px rgba(255,255,255,0.35);
+    animation: electricArcFlicker 0.26s steps(2, end) infinite;
+  }
+  @keyframes electricArcFlicker {
+    0%, 100% { box-shadow: 0 0 12px var(--vfx-color, #38bdf8), -2px 0 8px #ffffff; transform: translate(0, 0); }
+    33% { box-shadow: 0 0 24px var(--vfx-color, #38bdf8), 2px -1px 12px #e0f2fe; transform: translate(0.6px, -0.5px); }
+    66% { box-shadow: 0 0 8px var(--vfx-color, #38bdf8), -1px 1px 10px #ffffff; transform: translate(-0.6px, 0.4px); }
+  }
+
+  /* 38. Thermal Plasma Fire */
+  .vfx-fire-burn {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(251, 146, 60, 0.25), rgba(220, 38, 38, 0.42));
+    border-bottom: 2px solid #f97316;
+    color: #fff7ed !important;
+    font-weight: 800;
+    text-shadow: 0 -2px 6px #facc15, 0 -4px 14px #f97316, 0 -7px 22px #dc2626;
+    animation: fireBlaze 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes fireBlaze {
+    0% { box-shadow: 0 0 10px rgba(249,115,22,0.55), 0 -4px 16px rgba(239,68,68,0.45); filter: brightness(1); }
+    100% { box-shadow: 0 0 22px rgba(250,204,21,0.75), 0 -8px 24px rgba(234,88,12,0.75); filter: brightness(1.16); }
+  }
+
+  /* 39. Bio-Telemetry Heartbeat Pulse */
+  .vfx-heartbeat-pulse {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: rgba(244, 63, 94, 0.22);
+    border: 1.5px solid var(--vfx-color, #fb7185);
+    color: #fff1f2 !important;
+    font-weight: 800;
+    animation: heartbeatThump 1.25s ease-in-out infinite;
+  }
+  @keyframes heartbeatThump {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251,113,133,0.65); }
+    14% { transform: scale(1.12); box-shadow: 0 0 16px 4px rgba(251,113,133,0.55); }
+    28% { transform: scale(1.02); box-shadow: 0 0 4px 1px rgba(251,113,133,0.3); }
+    42% { transform: scale(1.14); box-shadow: 0 0 20px 6px rgba(251,113,133,0); }
+    65% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251,113,133,0); }
+  }
+
+  /* 40. Animated Neon Marquee */
+  .vfx-neon-marquee {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, rgba(34,211,238,0.14), rgba(168,85,247,0.22), rgba(34,211,238,0.14));
+    background-size: 200% 100%;
+    border: 1.5px dashed var(--vfx-color, #22d3ee);
+    color: #ffffff !important;
+    font-weight: 800;
+    box-shadow: 0 0 14px var(--vfx-glow, rgba(34,211,238,0.55));
+    animation: neonMarqueeRun 1.4s linear infinite;
+  }
+  @keyframes neonMarqueeRun {
+    0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+    100% { background-position: 200% 50%; filter: hue-rotate(35deg); }
+  }
+
+  /* 41. Active Sonar Radar Ping */
+  .vfx-sonar-ping {
+    position: relative;
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid var(--vfx-color, #34d399);
+    color: #ecfdf5 !important;
+    font-weight: 800;
+    animation: sonarPingWave 1.6s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  }
+  @keyframes sonarPingWave {
+    0% { box-shadow: 0 0 0 0 var(--vfx-color, #34d399), inset 0 0 8px var(--vfx-glow, rgba(52,211,153,0.45)); }
+    75% { box-shadow: 0 0 0 13px rgba(52,211,153,0), inset 0 0 14px var(--vfx-glow, rgba(52,211,153,0.6)); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+
+  /* 42. Anamorphic Cinema Lens Flare */
+  .vfx-cinema-flare {
+    position: relative;
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.28), rgba(255,255,255,0.28), rgba(56,189,248,0.28), transparent);
+    background-size: 220% 100%;
+    color: #ffffff !important;
+    font-weight: 800;
+    text-shadow: 0 0 10px var(--vfx-color, #38bdf8), -10px 0 14px var(--vfx-glow, rgba(56,189,248,0.7)), 10px 0 14px var(--vfx-glow, rgba(56,189,248,0.7));
+    animation: cinemaFlareSweep 2.1s ease-in-out infinite;
+  }
+  @keyframes cinemaFlareSweep {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* 43. Hologram Scanline Flicker */
+  .vfx-hologram-scan {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(0deg, rgba(34,211,238,0.26) 0px, rgba(34,211,238,0.26) 2px, rgba(6,182,212,0.06) 2px, rgba(6,182,212,0.06) 4px);
+    border: 1px solid var(--vfx-color, #22d3ee);
+    color: #cffafe !important;
+    font-weight: 800;
+    text-shadow: 0 0 10px var(--vfx-color, #22d3ee);
+    box-shadow: 0 0 14px var(--vfx-glow, rgba(34,211,238,0.5));
+    animation: holoScanFlicker 1.3s ease-in-out infinite;
+  }
+  @keyframes holoScanFlicker {
+    0%, 100% { opacity: 1; transform: skewX(0deg); }
+    48% { opacity: 0.92; transform: skewX(-2deg); }
+    52% { opacity: 0.72; transform: skewX(2deg); }
+    56% { opacity: 1; transform: skewX(0deg); }
+  }
+
+  /* 44. Cyber Breach Hazard */
+  .vfx-cyber-breach {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(-45deg, rgba(245,158,11,0.34), rgba(245,158,11,0.34) 6px, rgba(220,38,38,0.36) 6px, rgba(220,38,38,0.36) 12px);
+    border: 1.5px solid #f59e0b;
+    color: #fef3c7 !important;
+    font-weight: 900;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+    animation: breachHazardPulse 0.85s ease-in-out infinite alternate;
+  }
+  @keyframes breachHazardPulse {
+    0% { box-shadow: 0 0 6px rgba(245,158,11,0.55); transform: scale(1); }
+    100% { box-shadow: 0 0 18px rgba(239,68,68,0.85); transform: scale(1.04); }
+  }
+
+  /* 45. Liquid Chrome Mercury */
+  .vfx-liquid-chrome {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: linear-gradient(110deg, #1e293b 15%, #e2e8f0 45%, #38bdf8 55%, #0f172a 85%);
+    background-size: 240% 100%;
+    border: 1px solid rgba(226,232,240,0.55);
+    color: #ffffff !important;
+    font-weight: 800;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.9);
+    animation: chromeMercurySweep 2.2s linear infinite;
+  }
+  @keyframes chromeMercurySweep {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 240% 50%; }
+  }
+
+  /* 46. RGB Prism Light Beam */
+  .vfx-prism-beam {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(244,63,94,0.32), rgba(250,204,21,0.32), rgba(34,211,238,0.32), rgba(168,85,247,0.32));
+    background-size: 260% 100%;
+    border: 1px solid rgba(255,255,255,0.45);
+    color: #ffffff !important;
+    font-weight: 800;
+    box-shadow: -4px 0 12px rgba(244,63,94,0.45), 4px 0 12px rgba(34,211,238,0.45);
+    animation: prismBeamShift 2s linear infinite;
+  }
+  @keyframes prismBeamShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 260% 50%; }
+  }
+
+  /* 47. Orbital Energy Ring */
+  .vfx-orbit-ring {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.24);
+    border: 1.5px solid var(--vfx-color, #818cf8);
+    color: #eef2ff !important;
+    font-weight: 800;
+    animation: orbitHaloPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes orbitHaloPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(129,140,248,0.35), 0 0 14px var(--vfx-color, #818cf8); }
+    50% { box-shadow: 0 0 0 6px rgba(34,211,238,0.18), 0 0 22px #22d3ee; }
+  }
+
+  /* 48. Toxic Acid Neon Melt */
+  .vfx-acid-melt {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 5px 5px 10px 10px;
+    background: linear-gradient(180deg, rgba(132,204,22,0.22), rgba(34,197,94,0.42));
+    border-bottom: 2.5px solid #a3e635;
+    color: #ecfccb !important;
+    font-weight: 800;
+    text-shadow: 0 0 8px #84cc16;
+    animation: acidDripGlow 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes acidDripGlow {
+    0% { box-shadow: 0 3px 10px rgba(132,204,22,0.45); }
+    100% { box-shadow: 0 7px 20px rgba(163,230,53,0.8); }
+  }
+
+  /* 49. Aurora Borealis Wave */
+  .vfx-aurora-wave {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: linear-gradient(120deg, rgba(16,185,129,0.32), rgba(56,189,248,0.34), rgba(168,85,247,0.34), rgba(16,185,129,0.32));
+    background-size: 280% 100%;
+    border: 1px solid rgba(56,189,248,0.55);
+    color: #f0fdfa !important;
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(56,189,248,0.85);
+    animation: auroraRibbon 3s ease-in-out infinite;
+  }
+  @keyframes auroraRibbon {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* 50. Tactical Sniper Reticle */
+  .vfx-tactical-crosshair {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 3px;
+    background: rgba(250, 204, 21, 0.14);
+    border-left: 2.5px solid var(--vfx-color, #facc15);
+    border-right: 2.5px solid var(--vfx-color, #facc15);
+    box-shadow: inset 0 1px 0 rgba(250,204,21,0.45), inset 0 -1px 0 rgba(250,204,21,0.45), 0 0 12px var(--vfx-glow, rgba(250,204,21,0.45));
+    color: #fef9c3 !important;
+    font-weight: 800;
+    animation: reticleLock 1.2s ease-in-out infinite;
+  }
+  @keyframes reticleLock {
+    0%, 100% { letter-spacing: 0px; }
+    50% { letter-spacing: 0.5px; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #fff, 0 0 18px var(--vfx-color, #facc15); }
+  }
+
+  /* 51. Synthwave Vapor Grid */
+  .vfx-vapor-grid {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(236,72,153,0.34) 0%, rgba(124,58,237,0.34) 55%, rgba(6,182,212,0.34) 100%);
+    border: 1px solid #f472b6;
+    color: #fdf2f8 !important;
+    font-weight: 800;
+    text-shadow: 0 0 8px #ec4899, 0 0 14px #22d3ee;
+    box-shadow: 0 0 14px rgba(236,72,153,0.55);
+  }
+
+  /* 52. Gold Prestige Shimmer */
+  .vfx-gold-trophy {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 5px;
+    background: linear-gradient(110deg, rgba(161,98,7,0.42) 15%, rgba(253,224,71,0.55) 48%, rgba(234,179,8,0.38) 80%);
+    background-size: 220% 100%;
+    border: 1px solid #facc15;
+    color: #fefce8 !important;
+    font-weight: 900;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.75);
+    animation: goldFoilSweep 2.1s linear infinite;
+  }
+  @keyframes goldFoilSweep {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 220% 50%; }
+  }
+
+  /* 53. Cyber Radar Sweep */
+  .vfx-cyber-radar {
+    display: inline-block; padding: 1px 8px; border-radius: 5px;
+    background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(52,211,153,0.48), rgba(16,185,129,0.12));
+    background-size: 240% 100%;
+    border: 1px solid #34d399; color: #ecfdf5 !important; font-weight: 800;
+    box-shadow: 0 0 14px rgba(16,185,129,0.55);
+    animation: radarBeamSweep 1.6s linear infinite;
+  }
+  @keyframes radarBeamSweep { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
+
+  /* 54. Matrix Code Rain Glow */
+  .vfx-matrix-rain {
+    display: inline-block; padding: 1px 8px; border-radius: 4px;
+    background: repeating-linear-gradient(180deg, rgba(34,197,94,0.34) 0px, rgba(34,197,94,0.1) 4px, rgba(20,83,45,0.4) 8px);
+    border: 1px solid #4ade80; color: #dcfce7 !important; font-weight: 800;
+    text-shadow: 0 0 10px #22c55e, 0 0 20px #16a34a;
+    animation: matrixRainGlow 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes matrixRainGlow { 0% { box-shadow: 0 0 8px rgba(34,197,94,0.5); } 100% { box-shadow: 0 0 20px rgba(74,222,128,0.85); } }
+
+  /* 55. Quantum Flux Shimmer */
+  .vfx-quantum-flux {
+    display: inline-block; padding: 1px 8px; border-radius: 6px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.38), rgba(34,211,238,0.34), rgba(192,132,252,0.38));
+    background-size: 220% 220%;
+    border: 1px solid #c084fc; color: #f5f3ff !important; font-weight: 800;
+    box-shadow: 0 0 16px rgba(168,85,247,0.55);
+    animation: qFluxShift 2s ease-in-out infinite;
+  }
+  @keyframes qFluxShift { 0%, 100% { background-position: 0% 50%; transform: translateY(0); } 50% { background-position: 100% 50%; transform: translateY(-1.5px); } }
+
+  /* 56. Volcanic Magma Core */
+  .vfx-magma-core {
+    display: inline-block; padding: 1px 8px; border-radius: 5px;
+    background: linear-gradient(90deg, rgba(153,27,27,0.55), rgba(234,88,12,0.52), rgba(250,204,21,0.38));
+    border: 1.5px solid #f97316; color: #fff7ed !important; font-weight: 900;
+    text-shadow: 0 0 10px #ea580c;
+    animation: magmaPulse 1.15s ease-in-out infinite alternate;
+  }
+  @keyframes magmaPulse { 0% { box-shadow: 0 0 10px rgba(234,88,12,0.55); } 100% { box-shadow: 0 0 24px rgba(239,68,68,0.9); } }
+
+  /* 57. Glacial Ice Crystal */
+  .vfx-ice-crystal {
+    display: inline-block; padding: 1px 8px; border-radius: 5px;
+    background: linear-gradient(125deg, rgba(186,230,253,0.32), rgba(56,189,248,0.28), rgba(255,255,255,0.35));
+    border: 1.5px solid #7dd3fc; color: #f0f9ff !important; font-weight: 800;
+    text-shadow: 0 0 9px #38bdf8;
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.4), 0 0 14px rgba(56,189,248,0.5);
+  }
+
+  /* 58. Hyperdrive Warp Streak */
+  .vfx-warp-speed {
+    display: inline-block; padding: 1px 9px; border-radius: 4px;
+    background: linear-gradient(90deg, rgba(99,102,241,0.15), rgba(255,255,255,0.38), rgba(56,189,248,0.38), rgba(99,102,241,0.15));
+    background-size: 260% 100%;
+    border-top: 1px solid #e0f2fe; border-bottom: 1px solid #38bdf8;
+    color: #ffffff !important; font-weight: 900;
+    text-shadow: -8px 0 10px rgba(56,189,248,0.8), 8px 0 10px rgba(129,140,248,0.8);
+    animation: warpStreak 1.1s linear infinite;
+  }
+  @keyframes warpStreak { 0% { background-position: 0% 50%; } 100% { background-position: 260% 50%; } }
+
+  /* 59. Biohazard Neon Pulse */
+  .vfx-bio-hazard {
+    display: inline-block; padding: 1px 8px; border-radius: 5px;
+    background: rgba(163, 230, 53, 0.24);
+    border: 1.5px solid #bef264; color: #f7fee7 !important; font-weight: 900;
+    text-shadow: 0 0 10px #84cc16;
+    animation: bioPulse 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes bioPulse { 0% { box-shadow: 0 0 8px rgba(163,230,53,0.45); } 100% { box-shadow: 0 0 22px rgba(190,242,100,0.85); } }
+
+  /* 60. Emerald Vault Lock */
+  .vfx-emerald-vault {
+    display: inline-block; padding: 1px 9px; border-radius: 6px;
+    background: linear-gradient(120deg, rgba(6,95,70,0.55), rgba(16,185,129,0.42), rgba(6,95,70,0.55));
+    border: 1.5px solid #10b981; color: #d1fae5 !important; font-weight: 800;
+    box-shadow: 0 0 14px rgba(16,185,129,0.5);
+  }
+
+  /* 61. Crimson Emergency Siren */
+  .vfx-crimson-siren {
+    display: inline-block; padding: 1px 8px; border-radius: 5px;
+    color: #ffffff !important; font-weight: 900;
+    border: 1.5px solid #fb7185;
+    animation: sirenFlash 0.65s steps(2, end) infinite;
+  }
+  @keyframes sirenFlash {
+    0% { background: rgba(225,29,72,0.52); box-shadow: 0 0 18px rgba(244,63,94,0.85); border-color: #fb7185; }
+    100% { background: rgba(37,99,235,0.48); box-shadow: 0 0 18px rgba(59,130,246,0.85); border-color: #60a5fa; }
+  }
+
+  /* 62. Platinum Mirror Shine */
+  .vfx-platinum-chrome {
+    display: inline-block; padding: 1px 8px; border-radius: 6px;
+    background: linear-gradient(115deg, rgba(148,163,184,0.35) 15%, rgba(255,255,255,0.62) 50%, rgba(148,163,184,0.35) 85%);
+    background-size: 240% 100%;
+    border: 1px solid #f8fafc; color: #ffffff !important; font-weight: 900;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+    animation: platinumSweep 1.8s linear infinite;
+  }
+  @keyframes platinumSweep { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
+
+  .vfx-item.vfx-disabled { opacity: 0.45; }
+  .vfx-pack-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .vfx-pack-btn { font-size: 10px; padding: 3px 6px; border-radius: 5px; background: rgba(99,102,241,0.14); border: 1px solid rgba(99,102,241,0.35); color: #c7d2fe; cursor: pointer; font-weight: 600; }
+  .vfx-pack-btn:hover { background: rgba(99,102,241,0.28); color: #fff; }
+
   /* Animated Fake Mouse Pointer for Drag-Select */
   .fake-mouse {
     position: absolute;
@@ -2082,6 +2473,41 @@
         <option value="net_iphone_trace_dns">70. iPhone nslookup/traceroute/arp (Zero-G)</option>
         <option value="net_linuxphone_eth_link">71. PinePhone ip link/eth0/neigh (Barrel 3D)</option>
       </optgroup>
+      <optgroup label="Active VFX Rules &amp; Multi-Step (9)">
+        <option value="vfx_soc_intrusion">72. SOC Intrusion Response (6 Multi-Rule VFX)</option>
+        <option value="vfx_k8s_zero_downtime">73. K8s Canary Rollout (Aurora + Chrome + Gold)</option>
+        <option value="vfx_gpu_cluster_burn">74. H200 GPU Thermal Stress (Fire + Arc + Prism)</option>
+        <option value="vfx_redteam_secrets_audit">75. CI/CD Secret Leak &amp; Auto-Redact Audit</option>
+        <option value="vfx_split_ddos_mitigation">76. Live DDoS Mitigation (Split-Pane 6 VFX)</option>
+        <option value="vfx_win_defender_forensics">77. Win11 Threat Hunt &amp; Lock (Hologram + Breach)</option>
+        <option value="vfx_mobile_5g_netops">78. Samsung 5G Edge Telemetry (5 Regex VFX)</option>
+        <option value="vfx_iphone_api_bench">79. iPhone Pro API Load Bench (Aurora + Flare)</option>
+        <option value="vfx_quantum_synth_lab">80. Quantum Neural Compiler (Vapor + Orbit + Gold)</option>
+      </optgroup>
+      <optgroup label="Cam, Audio &amp; Multi-VFX Studio (10)">
+        <option value="cam_aud_ai_voice_clone">81. Neural Audio DSP Pipeline (Orbit + Lo-Fi)</option>
+        <option value="cam_aud_cyber_heist_split">82. Red-Team Live SIEM Split (Dutch + Synthwave)</option>
+        <option value="cam_aud_orbital_satcom">83. LEO SatCom Ground Link (Zero-G + Space Bed)</option>
+        <option value="cam_aud_gpu_supercluster">84. Blackwell NVL72 Cluster (Isometric + Fan)</option>
+        <option value="cam_aud_quantum_cryo">85. 10mK Cryo Qubit Lab (Barrel + Quantum Bed)</option>
+        <option value="cam_aud_retro_mainframe">86. 1984 Mainframe Audit (CRT + Typewriter)</option>
+        <option value="cam_aud_synth_shader_gpu">87. Vulkan Ray-Trace Build (Whip + Synthwave)</option>
+        <option value="cam_aud_samsung_5g_drone">88. Samsung Autonomous Drone (Pendulum + HUD)</option>
+        <option value="cam_aud_iphone_fintech">89. iPhone HFT Order Engine (Vertigo + Panda)</option>
+        <option value="cam_aud_pinephone_mesh">90. PinePhone LoRa Mesh VPN (Dolly + Rain)</option>
+      </optgroup>
+      <optgroup label="Master Multi-Step 5-7 Cmds (10)">
+        <option value="master_zero_trust_mesh">91. Zero-Trust Cloud Mesh (6 Cmds + Neural Bed)</option>
+        <option value="master_full_pentest_chain">92. Full Red-Team Kill Chain (7 Cmds Split)</option>
+        <option value="master_llm_rlhf_training">93. Frontier 70B LLM RLHF Pipeline (6 Cmds)</option>
+        <option value="master_global_bgp_failover">94. Global BGP Anycast Failover (6 Cmds)</option>
+        <option value="master_win_ad_forensics">95. Win11 AD Incident Hunt (6 Cmds + CRT)</option>
+        <option value="master_space_rover_ops">96. Mars Orbital Relay &amp; Rover (6 Cmds)</option>
+        <option value="master_finops_high_freq">97. Multi-Region FinTech Clearing (6 Cmds)</option>
+        <option value="master_samsung_field_netops">98. Samsung Ultra Field NetOps (5 Cmds)</option>
+        <option value="master_iphone_devops_rescue">99. iPhone Midnight Outage Rescue (5 Cmds)</option>
+        <option value="master_quantum_robotics_twin">100. Quantum-AI Robotics Twin (7 Cmds Split)</option>
+      </optgroup>
     </select>
   </div>
 
@@ -2091,7 +2517,13 @@
     <button class="btn btn-sm" id="btnExportJson" title="Export Project JSON">Export JSON</button>
     <input type="file" id="jsonFileInput" accept=".json" style="display:none">
     <button class="btn btn-sm" id="btnStageMode" title="Clean Fullscreen Stage for OBS">Stage</button>
-    <button class="btn btn-sm btn-rec" id="btnRecord" title="Record &amp; Export Video as MP4 (WebM fallback)">&#9679; Export MP4</button>
+    <select id="selExportQuality" title="Export Video Quality, Bitrate &amp; Codec (60fps + 256kbps Audio)" style="width:auto;padding:4px 6px;font-size:11px;border-color:rgba(244,63,94,0.45)">
+      <option value="1080p" selected>1080p HQ (25M)</option>
+      <option value="1440p">1440p Studio (45M)</option>
+      <option value="4k">4K Master (80M)</option>
+      <option value="4k-vp9">4K Ultra VP9 (100M)</option>
+    </select>
+    <button class="btn btn-sm btn-rec" id="btnRecord" title="Record &amp; Export High-Bitrate 60fps Video with Synchronized Audio">&#9679; Export MP4</button>
     <button class="btn btn-sm" id="btnQuickCompose" style="border-color:var(--cyan);color:var(--cyan)" title="Input Custom Prompt, Command &amp; Output">+ Input Cmd/Out</button>
     <button class="btn btn-sm btn-primary" id="btnTopPlay">&#9654; Play</button>
   </div>
@@ -2220,10 +2652,15 @@
             <div class="field">
               <label>Network</label>
               <select id="inpNet">
-                <option value="5G">5G</option>
-                <option value="Wi-Fi">Wi-Fi</option>
-                <option value="LTE">LTE</option>
-                <option value="VPN 5G">VPN 5G</option>
+                <option value="5G">5G (Signal Bars)</option>
+                <option value="5G + Wi-Fi">5G + Wi-Fi Icon</option>
+                <option value="Wi-Fi">Wi-Fi Icon</option>
+                <option value="Wi-Fi 6E">Wi-Fi 6E Icon</option>
+                <option value="Wi-Fi 7">Wi-Fi 7 Icon</option>
+                <option value="LTE">LTE (Signal Bars)</option>
+                <option value="VPN 5G">VPN + 5G</option>
+                <option value="VPN Wi-Fi">VPN + Wi-Fi</option>
+                <option value="Ethernet">Ethernet LAN</option>
               </select>
             </div>
             <div class="field">
@@ -2351,7 +2788,56 @@
               <option value="holo-levitate">🛸 Hologram 3D Levitation</option>
               <option value="shockwave-pop">💥 Shockwave Impact Pop-Out</option>
               <option value="stereo-anaglyph">🥽 Stereoscopic 3D Depth Split</option>
+              <option value="electric-arc">⚡ High-Voltage Electric Arc</option>
+              <option value="fire-burn">🔥 Thermal Plasma Fire</option>
+              <option value="heartbeat-pulse">💓 Bio-Telemetry Heartbeat</option>
+              <option value="neon-marquee">🚨 Animated Neon Marquee</option>
+              <option value="sonar-ping">📡 Active Sonar Radar Ping</option>
+              <option value="cinema-flare">🎬 Anamorphic Cinema Lens Flare</option>
+              <option value="hologram-scan">💠 Hologram Scanline Flicker</option>
+              <option value="cyber-breach">☣ Cyber Breach Hazard</option>
+              <option value="liquid-chrome">🪞 Liquid Chrome Mercury</option>
+              <option value="prism-beam">🌈 RGB Prism Light Beam</option>
+              <option value="orbit-ring">🪐 Orbital Energy Ring</option>
+              <option value="acid-melt">🧪 Toxic Acid Neon Melt</option>
+              <option value="aurora-wave">🌌 Aurora Borealis Wave</option>
+              <option value="tactical-crosshair">✚ Tactical Sniper Reticle</option>
+              <option value="vapor-grid">🕹 Synthwave Vapor Grid</option>
+              <option value="gold-trophy">🏆 Gold Prestige Shimmer</option>
+              <option value="cyber-radar">🧭 Cyber Radar Sweep</option>
+              <option value="matrix-rain">🟩 Matrix Code Rain Glow</option>
+              <option value="quantum-flux">⚛ Quantum Flux Shimmer</option>
+              <option value="magma-core">🌋 Volcanic Magma Core</option>
+              <option value="ice-crystal">💎 Glacial Ice Crystal</option>
+              <option value="warp-speed">🌌 Hyperdrive Warp Streak</option>
+              <option value="bio-hazard">☢ Biohazard Neon Pulse</option>
+              <option value="emerald-vault">🔐 Emerald Vault Lock</option>
+              <option value="crimson-siren">🚨 Crimson Emergency Siren</option>
+              <option value="platinum-chrome">⚡ Platinum Mirror Shine</option>
             </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Match Rule Mode</label>
+              <select id="vfxMode">
+                <option value="contains">Exact Text</option>
+                <option value="ci">Case-Insensitive</option>
+                <option value="word">Whole Word</option>
+                <option value="starts">Line Starts With</option>
+                <option value="ends">Line Ends With</option>
+                <option value="regex">Regex Pattern</option>
+                <option value="line">Full Line Match</option>
+                <option value="not">Line Excludes (Invert)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Target Scope</label>
+              <select id="vfxScope">
+                <option value="all">Cmd + Output</option>
+                <option value="out">Output Only</option>
+                <option value="cmd">Command Only</option>
+              </select>
+            </div>
           </div>
           <div class="field-row">
             <div class="field">
@@ -2366,20 +2852,39 @@
               </select>
             </div>
             <div class="field">
-              <label>Badge Label</label>
-              <input type="text" id="vfxLabel" placeholder="e.g. KEY">
+              <label>Badge / Fix Label</label>
+              <input type="text" id="vfxLabel" placeholder="e.g. KEY, ALERT">
             </div>
           </div>
           <button class="btn btn-primary btn-sm" id="btnAddVfx">+ Add Highlight VFX Rule</button>
           <div style="font-size:10px; color:var(--text-dim); line-height:1.4">
-            Tip: You can also drag-select any text directly inside the terminal preview to attach a VFX instantly.
+            Tip: Drag-select any text in the terminal preview, or stack Smart Rule Packs below.
           </div>
         </div>
 
         <div class="section-card">
           <div class="section-title">
-            <span>Active VFX Rules</span>
-            <button class="btn btn-sm" id="btnClearVfx" style="padding:2px 6px;font-size:10px">Clear All</button>
+            <span id="vfxRulesHeading">Active VFX Rules</span>
+            <div style="display:flex;gap:4px">
+              <button class="btn btn-sm" id="btnToggleAllVfx" style="padding:2px 6px;font-size:10px" title="Toggle all rules on or off">All On/Off</button>
+              <button class="btn btn-sm" id="btnClearVfx" style="padding:2px 6px;font-size:10px">Clear All</button>
+            </div>
+          </div>
+          <div class="vfx-pack-bar" id="vfxPackBar">
+            <button class="vfx-pack-btn" data-pack="ip">+ IP Radar</button>
+            <button class="vfx-pack-btn" data-pack="err">+ Error Arc</button>
+            <button class="vfx-pack-btn" data-pack="ok">+ OK Flare</button>
+            <button class="vfx-pack-btn" data-pack="secret">+ Redact Keys</button>
+            <button class="vfx-pack-btn" data-pack="ports">+ Ports</button>
+            <button class="vfx-pack-btn" data-pack="urls">+ URLs</button>
+            <button class="vfx-pack-btn" data-pack="latency">+ Latency</button>
+            <button class="vfx-pack-btn" data-pack="mac">+ MAC Addr</button>
+            <button class="vfx-pack-btn" data-pack="warn">+ Warnings</button>
+            <button class="vfx-pack-btn" data-pack="pct">+ % KPIs</button>
+            <button class="vfx-pack-btn" data-pack="hex">+ Hex/UUID</button>
+            <button class="vfx-pack-btn" data-pack="k8s">+ Cloud/K8s</button>
+            <button class="vfx-pack-btn" data-pack="crit">+ Critical</button>
+            <button class="vfx-pack-btn" data-pack="ai">+ GPU/AI</button>
           </div>
           <div id="vfxList" style="display:flex;flex-direction:column;gap:6px"></div>
         </div>
@@ -2405,6 +2910,16 @@
               <option value="laptop">Tactile Laptop</option>
               <option value="retro">Retro IBM Click</option>
               <option value="cyber">Cyber Synth Blip</option>
+              <option value="topre">🎹 Topre Electrostatic Thock</option>
+              <option value="holy-panda">🐼 Holy Panda Tactile Pop</option>
+              <option value="stealth-cream">🧈 Creamy Linear ASMR</option>
+              <option value="typewriter">⌨ Vintage Mechanical Typewriter</option>
+              <option value="sci-fi-hud">🛸 Sci-Fi Hologram HUD Tap</option>
+              <option value="buckling-spring">⚙ Model M Buckling Spring</option>
+              <option value="silent-alpaca">🦙 Silent Alpaca Studio Damp</option>
+              <option value="laser-pulse">🔫 Photon Laser Key Pulse</option>
+              <option value="glass-crystal">💎 Crystal Glass Tactile Ping</option>
+              <option value="sub-thump">🔊 808 Cinema Sub-Thock</option>
             </select>
           </div>
           <div class="field">
@@ -2414,6 +2929,16 @@
               <option value="server-hum">🖥 Server Room Hum</option>
               <option value="cyber-pad">🌌 Deep Sci-Fi Cyber Drone</option>
               <option value="rain-lofi">🌧 Soft Coding Rain</option>
+              <option value="synthwave-bass">🌆 Synthwave Neon Sub-Pulse</option>
+              <option value="space-station">🛸 Deep Space Orbital Telemetry</option>
+              <option value="datacenter-fan">⚡ AI GPU Cluster Cooling</option>
+              <option value="lofi-vinyl">🎧 Lo-Fi Warm Tape &amp; Vinyl</option>
+              <option value="quantum-chamber">⚛ Cryo Quantum Lab Resonance</option>
+              <option value="cyberpunk-rain">🌃 Cyberpunk Neon Rain + Sub</option>
+              <option value="neural-pulse">🧠 AI Neural Pulse Arpeggio</option>
+              <option value="sub-ocean">🌊 Deep Ocean Submarine Sonar</option>
+              <option value="coffee-shop">☕ Late-Night Hacker Cafe</option>
+              <option value="solar-wind">☀ Orbital Solar Wind Shimmer</option>
             </select>
           </div>
           <div class="field">
@@ -2697,6 +3222,32 @@
     <option value="holo-levitate">3D Levitate</option>
     <option value="shockwave-pop">Shockwave Pop</option>
     <option value="stereo-anaglyph">Stereo 3D</option>
+    <option value="electric-arc">Electric Arc</option>
+    <option value="fire-burn">Plasma Fire</option>
+    <option value="heartbeat-pulse">Heartbeat</option>
+    <option value="neon-marquee">Neon Marquee</option>
+    <option value="sonar-ping">Sonar Ping</option>
+    <option value="cinema-flare">Cinema Flare</option>
+    <option value="hologram-scan">Hologram Scan</option>
+    <option value="cyber-breach">Cyber Breach</option>
+    <option value="liquid-chrome">Liquid Chrome</option>
+    <option value="prism-beam">Prism Beam</option>
+    <option value="orbit-ring">Orbit Ring</option>
+    <option value="acid-melt">Acid Melt</option>
+    <option value="aurora-wave">Aurora Wave</option>
+    <option value="tactical-crosshair">Sniper Reticle</option>
+    <option value="vapor-grid">Vapor Grid</option>
+    <option value="gold-trophy">Gold Shimmer</option>
+    <option value="cyber-radar">Cyber Radar</option>
+    <option value="matrix-rain">Matrix Rain</option>
+    <option value="quantum-flux">Quantum Flux</option>
+    <option value="magma-core">Magma Core</option>
+    <option value="ice-crystal">Ice Crystal</option>
+    <option value="warp-speed">Warp Streak</option>
+    <option value="bio-hazard">Biohazard</option>
+    <option value="emerald-vault">Emerald Vault</option>
+    <option value="crimson-siren">Crimson Siren</option>
+    <option value="platinum-chrome">Platinum Shine</option>
     <option value="redact">Redact</option>
   </select>
   <button class="btn btn-sm btn-primary" id="btnApplySelVfx">Apply VFX</button>
@@ -2779,7 +3330,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <span style="font-size:11px;color:var(--text-dim)">Pick any example to load its OS, device &amp; VFX—then click Edit Defaults to customize.</span>
         <div class="pill-group" id="exFilterGroup" style="flex-wrap:wrap">
-          <button class="pill-btn active" data-exf="all">All (71)</button>
+          <button class="pill-btn active" data-exf="all">All (100)</button>
           <button class="pill-btn" data-exf="starter">Starter (10)</button>
           <button class="pill-btn" data-exf="medium">Medium (10)</button>
           <button class="pill-btn" data-exf="advanced">Advanced (10)</button>
@@ -2787,6 +3338,9 @@
           <button class="pill-btn" data-exf="research">Research &amp; AI (15)</button>
           <button class="pill-btn" data-exf="immersive">Immersive 3D (6)</button>
           <button class="pill-btn" data-exf="networking">Networking (10)</button>
+          <button class="pill-btn" data-exf="vfxpro">Active VFX (9)</button>
+          <button class="pill-btn" data-exf="cinematic">Cam &amp; Audio (10)</button>
+          <button class="pill-btn" data-exf="master">Master 5-7 Cmds (10)</button>
         </div>
       </div>
       <div class="examples-grid" id="examplesGrid"></div>
@@ -3936,6 +4490,635 @@
         { id: 'b3', type: 'cmd', text: 'ip neigh show && ping -c 2 10.0.0.1', delay: 420, pane: 'main' },
         { id: 'b4', type: 'out', text: '10.0.0.1 dev eth0 lladdr a2:4f:90:11:8c:01 REACHABLE\n[OK] 64 bytes from 10.0.0.1: time=0.84 ms', delay: 550, pane: 'main' }
       ]
+    },
+    vfx_soc_intrusion: {
+      os: 'kali', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'dolly-push', introFx: 'cyber-glitch', outroFx: 'fade-scale',
+      user: 'soc', host: 'sentinel-01', dir: '/var/log/siem', title: 'SOC Live Intrusion Containment', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: 'IP' },
+        { id: 'v2', match: '(CRITICAL|BREACH|EXFIL)', type: 'cyber-breach', mode: 'regex', scope: 'out', enabled: true, color: '#f59e0b', label: 'ALERT' },
+        { id: 'v3', match: '\\b(?:22|443|4444|8443)\\b', type: 'tactical-crosshair', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: 'PORT' },
+        { id: 'v4', match: 'sk-live-[a-zA-Z0-9]+', type: 'redact', mode: 'regex', scope: 'out', enabled: true, color: '#c084fc', label: 'SECRET' },
+        { id: 'v5', match: 'BLOCKED', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v6', match: 'CONTAINED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: 'SAFE' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'siem-watch --tail --severity=high', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: '[CRITICAL] Inbound BREACH probe from 185.220.101.42 -> port 22 & 4444\n[EXFIL] Suspicious token leaked: sk-live-98fA42kP01xZ', delay: 520, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'nft add rule inet filter input ip saddr 185.220.101.42 drop', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Rule #419 active: 185.220.101.42 -> BLOCKED on ports 22, 443, 4444', delay: 480, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'vault token revoke -prefix sk-live && siem-status', delay: 380, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Revoked 1 credential lease. Cluster Perimeter: CONTAINED (0 active threats)', delay: 620, pane: 'main' }
+      ]
+    },
+    vfx_k8s_zero_downtime: {
+      os: 'macos', device: 'macbook', aspect: '16:9', bg: 'bg-mesh-ocean', motionMode: 'orbit-3d', introFx: 'zoom-blur', outroFx: 'fade-scale',
+      user: 'devops', host: 'macbook-pro', dir: '~/k8s-prod', title: 'Kubernetes Canary Rollout v4.2.0', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'https?://[^\\s]+', type: 'aurora-wave', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: 'URL' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: 'LAT' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?%', type: 'gold-trophy', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: 'KPI' },
+        { id: 'v4', match: 'v4.2.0', type: 'neon-marquee', mode: 'contains', scope: 'all', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v5', match: 'HEALTHY', type: 'heartbeat-pulse', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v6', match: 'PROMOTED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'kubectl argo rollouts set image api-gateway api=registry/api:v4.2.0', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'rollout "api-gateway" updated -> canary endpoint https://canary.prod.cloud/v4', delay: 460, pane: 'main' },
+        { id: 'b3', type: 'progress', label: 'Shifting Canary Traffic', duration: 1500, pane: 'main' },
+        { id: 'b4', type: 'cmd', text: 'kubectl argo rollouts status api-gateway --watch=false', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'out', text: 'Pod Mesh: 12/12 HEALTHY | p99 latency: 11.4 ms | Error rate: 0.00%\nTraffic Weight: 100% on v4.2.0 -> Release PROMOTED', delay: 620, pane: 'main' }
+      ]
+    },
+    vfx_gpu_cluster_burn: {
+      os: 'arch', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-sunset', motionMode: 'isometric-hero', introFx: 'portal-open', outroFx: 'glitch-out',
+      user: 'mlops', host: 'h200-node08', dir: '~/bench', title: '8x H200 Tensor Cluster Stress', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d+°C\\b', type: 'fire-burn', mode: 'regex', scope: 'out', enabled: true, color: '#fb923c', label: 'TEMP' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:W|kW)\\b', type: 'electric-arc', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: 'PWR' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?%', type: 'gold-trophy', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v4', match: '\\b\\d+(?:\\.\\d+)?\\s*PFLOPS\\b', type: 'prism-beam', mode: 'regex', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v5', match: 'NVLink-5', type: 'hologram-scan', mode: 'contains', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v6', match: 'THROTTLE', type: 'cyber-breach', mode: 'word', scope: 'out', enabled: true, color: '#fb7185', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'nvidia-smi topo -m && ./nccl_allreduce --gpus 8 --fp8', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Fabric: NVLink-5 Mesh 900 GB/s bidirectional | 8x H200 SXM online', delay: 480, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'dcgmi dmon -e 150,155,203 -c 2', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'GPU-0..3: Temp 78°C | Draw 685 W | Util 99.4% | Zero THROTTLE\nGPU-4..7: Temp 82°C | Draw 698 W | Util 99.8% | Total Rack: 5.53 kW', delay: 520, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'python3 summarize_fp8.py', delay: 340, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Sustained Compute: 31.8 PFLOPS FP8 | Scaling Efficiency: 97.6%', delay: 620, pane: 'main' }
+      ]
+    },
+    vfx_redteam_secrets_audit: {
+      os: 'ubuntu', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-obsidian', motionMode: 'dutch-cyber', introFx: 'flip-3d', outroFx: 'fade-scale',
+      user: 'secops', host: 'ci-runner', dir: '~/repo', title: 'CI/CD Secret Leak & Auto-Redact', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '(sk-[a-zA-Z0-9_-]+|Bearer\\s+\\S+|password=\\S+)', type: 'redact', mode: 'regex', scope: 'out', enabled: true, color: '#c084fc', label: 'SECRET' },
+        { id: 'v2', match: 'LEAKED', type: 'cyber-breach', mode: 'word', scope: 'out', enabled: true, color: '#fb7185', label: 'RISK' },
+        { id: 'v3', match: 'line \\d+', type: 'tactical-crosshair', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v4', match: 'HIGH-RISK', type: 'acid-melt', mode: 'contains', scope: 'out', enabled: true, color: '#a3e635', label: '' },
+        { id: 'v5', match: 'unencrypted', type: 'strike-fix', mode: 'ci', scope: 'out', enabled: true, color: '#4ade80', label: 'VAULTED' },
+        { id: 'v6', match: 'PASSED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: 'OK' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'gitleaks detect --source . --redact=false -v', delay: 400, pane: 'main' },
+        { id: 'b2', type: 'out', text: '[LEAKED] .env.prod line 14 -> sk-prod-8821xKq99LmP (HIGH-RISK)\n[LEAKED] auth.ts line 89 -> Bearer eyJhbGciOiJIUzI1NiJ9 | password=admin9921', delay: 560, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'sec-autofix --migrate-vault --scrub-history', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Rewrote 2 commits: replaced unencrypted secrets with KMS references', delay: 500, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'gitleaks detect --source . --no-git', delay: 340, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Scan complete: 0 leaks found -> Security Gate PASSED', delay: 620, pane: 'main' }
+      ]
+    },
+    vfx_split_ddos_mitigation: {
+      os: 'kali', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'pendulum', introFx: 'drop-bounce', outroFx: 'glitch-out',
+      user: 'edge', host: 'waf-core', dir: '~', title: 'Dual-Pane Live DDoS Shield', root: true, split: true,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: 'IP' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*Gbps\\b', type: 'fire-burn', mode: 'regex', scope: 'out', enabled: true, color: '#f97316', label: 'FLOOD' },
+        { id: 'v3', match: '(SYN-FLOOD|DROP|MITIGATED)', type: 'electric-arc', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v5', match: 'Anycast', type: 'aurora-wave', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v6', match: '99.99%', type: 'heartbeat-pulse', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: 'SLA' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'xdp-monitor --iface eth0 --live', delay: 360, pane: 'main' },
+        { id: 'b2', type: 'out', text: '[ALERT] SYN-FLOOD 412.6 Gbps from botnet 198.51.100.77 & 203.0.113.19', delay: 480, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'bpftool prog attach xdp_ddos_drop.o eth0', delay: 360, pane: 'second' },
+        { id: 'b4', type: 'out', text: 'eBPF XDP filter loaded: DROP rate 48.2 Mpps | Anycast scrub active', delay: 500, pane: 'second' },
+        { id: 'b5', type: 'cmd', text: 'edge-health --global', delay: 340, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Attack MITIGATED | Legitimate RTT: 6.2 ms | Uptime SLA: 99.99%', delay: 620, pane: 'main' }
+      ]
+    },
+    vfx_win_defender_forensics: {
+      os: 'win11_ps', device: 'win11', aspect: '16:9', bg: 'bg-mesh-ocean', motionMode: 'vertigo-zoom', introFx: 'crt-poweron', outroFx: 'crt-poweroff',
+      user: 'Admin', host: 'CORP-WS09', dir: 'C:\\SecOps', title: 'Windows 11 Threat Hunt & Lock', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: 'PID \\d+', type: 'hologram-scan', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v2', match: 'MALICIOUS', type: 'cyber-breach', mode: 'word', scope: 'out', enabled: true, color: '#f59e0b', label: 'THREAT' },
+        { id: 'v3', match: '\\b(?:4444|8080|443)\\b', type: 'tactical-crosshair', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: 'PORT' },
+        { id: 'v4', match: 'QUARANTINED', type: 'acid-melt', mode: 'word', scope: 'out', enabled: true, color: '#a3e635', label: '' },
+        { id: 'v5', match: 'Defender-ATP', type: 'vapor-grid', mode: 'contains', scope: 'out', enabled: true, color: '#f472b6', label: '' },
+        { id: 'v6', match: 'CLEAN', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'Get-NetTCPConnection -State Established | Select RemotePort,OwningProcess', delay: 400, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'RemotePort: 4444 -> PID 6412 (svchost_tmp.exe) [MALICIOUS C2 Beacon]', delay: 520, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'Stop-Process -Id 6412 -Force; Start-MpScan -ScanType QuickScan', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Defender-ATP: PID 6412 terminated & payload QUARANTINED | Port 4444 closed', delay: 500, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'Get-MpComputerStatus | Select AMServiceEnabled,RealTimeProtectionEnabled', delay: 360, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'AMServiceEnabled: True | RealTimeProtection: True | Endpoint Status: CLEAN', delay: 600, pane: 'main' }
+      ]
+    },
+    vfx_mobile_5g_netops: {
+      os: 'termux', device: 'samsung', aspect: '9:16', bg: 'bg-mesh-matrix', motionMode: 'orbit-3d', introFx: 'portal-open', outroFx: 'fade-scale',
+      user: 'u0_a312', host: 's25ultra', dir: '~', title: 'Galaxy Ultra 5G Edge Telemetry', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: 'IP' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:Mbps|ms)\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v3', match: '\\b(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}\\b', type: 'hologram-scan', mode: 'regex', scope: 'out', enabled: true, color: '#c084fc', label: 'MAC' },
+        { id: 'v4', match: '5G-SA', type: 'orbit-ring', mode: 'contains', scope: 'out', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v5', match: '100%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'ip -br addr show rmnet0 && ip link show wlan0', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'rmnet0 UP 10.144.88.21/32 (5G-SA)\nlink/ether d4:61:9d:2b:7f:0a state UP', delay: 500, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'speedtest-cli --simple && ping -c 2 1.1.1.1', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Down: 1420.5 Mbps | Up: 218.4 Mbps\n1.1.1.1 RTT: 8.9 ms | Signal Quality: 100%', delay: 620, pane: 'main' }
+      ]
+    },
+    vfx_iphone_api_bench: {
+      os: 'ios_blink', device: 'iphone', aspect: '9:16', bg: 'bg-mesh-cyber', motionMode: 'zero-gravity', introFx: 'zoom-blur', outroFx: 'fade-scale',
+      user: 'ios', host: 'iphone16pro', dir: '~/api', title: 'iPhone Pro — Edge API Load Bench', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'https?://[^\\s]+', type: 'aurora-wave', mode: 'regex', scope: 'all', enabled: true, color: '#38bdf8', label: 'URL' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: '\\b\\d+(?:,\\d+)?\\s*req/s\\b', type: 'prism-beam', mode: 'regex', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v4', match: '200 OK', type: 'cinema-flare', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v5', match: '99.98%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'oha -n 5000 -c 64 https://edge.api.dev/graphql', delay: 400, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Status: 200 OK (4999/5000) | Throughput: 14,820 req/s\np50: 3.1 ms | p99: 9.4 ms | Success: 99.98%', delay: 560, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'curl -sI https://edge.api.dev/graphql | grep cf-cache', delay: 360, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'cf-cache-status: HIT | Edge PoP: BOM-01 (200 OK)', delay: 600, pane: 'main' }
+      ]
+    },
+    vfx_quantum_synth_lab: {
+      os: 'ubuntu', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-sunset', motionMode: 'barrel-showcase', introFx: 'portal-open', outroFx: 'glitch-out',
+      user: 'qdev', host: 'qpu-alpha', dir: '~/qiskit', title: 'Quantum Neural Circuit Compiler', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '(QPU-128|128-qubit)', type: 'vapor-grid', mode: 'regex', scope: 'out', enabled: true, color: '#f472b6', label: 'QPU' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?%', type: 'prism-beam', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'ENTANGLED', type: 'orbit-ring', mode: 'word', scope: 'out', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v4', match: 'SUPERPOSITION', type: 'neon-marquee', mode: 'word', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v5', match: 'depth=42', type: 'hologram-scan', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v6', match: 'CONVERGED', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: 'WIN' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'qcompile --target QPU-128 --opt=3 variational_net.qasm', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Compiled 128-qubit circuit (depth=42) | Bell pairs: ENTANGLED', delay: 480, pane: 'main' },
+        { id: 'b3', type: 'spin', text: 'Sampling quantum state vector in SUPERPOSITION...', doneText: 'Shot calibration complete (8192 shots, 12.4 mK)', duration: 1300, pane: 'main' },
+        { id: 'b4', type: 'cmd', text: 'qrun --shots 8192 --mitigate-readout', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'out', text: 'Gate Fidelity: 99.64% | State Overlap: 98.90% | Eigenvalue: CONVERGED', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_ai_voice_clone: {
+      os: 'macos', device: 'macbook', aspect: '16:9', bg: 'bg-mesh-ocean', motionMode: 'orbit-3d', introFx: 'zoom-blur', outroFx: 'fade-scale',
+      soundProfile: 'stealth-cream', ambience: 'lofi-vinyl',
+      user: 'audio', host: 'studio-m4', dir: '~/dsp-lab', title: 'Neural Audio DSP Pipeline', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '48kHz/24-bit', type: 'aurora-wave', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'RTF=0.04x', type: 'prism-beam', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v4', match: '4.92/5.0', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: 'MOS' },
+        { id: 'v5', match: 'MASTERED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'dsp-init --device coreaudio --rate 48000 --bits 24', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Audio Engine Ready: 48kHz/24-bit | Buffer Latency: 2.1 ms', delay: 460, pane: 'main' },
+        { id: 'b3', type: 'progress', label: 'Synthesizing Neural Vocoder', duration: 1350, pane: 'main' },
+        { id: 'b4', type: 'cmd', text: 'vocoder-bench --model hi-fi-gan-v3 --eval-mos', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'out', text: 'Speed: RTF=0.04x | Frame Time: 4.8 ms | MOS Score: 4.92/5.0 -> MASTERED', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_cyber_heist_split: {
+      os: 'kali', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'dutch-cyber', introFx: 'cyber-glitch', outroFx: 'glitch-out',
+      soundProfile: 'holy-panda', ambience: 'synthwave-bass',
+      user: 'red', host: 'phantom-ops', dir: '~/ops', title: 'Red-Team Live Exploit & SIEM Watch', root: true, split: true,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: 'IP' },
+        { id: 'v2', match: '(CVE-2026-4109|RCE|CRITICAL)', type: 'cyber-breach', mode: 'regex', scope: 'out', enabled: true, color: '#f59e0b', label: '' },
+        { id: 'v3', match: '\\b(?:443|8443|9001)\\b', type: 'tactical-crosshair', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v4', match: 'ISOLATED', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: 'PATCHED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v6', match: 'jwt_99aF21xQ', type: 'redact', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'nuclei -u 10.99.4.18:8443 -id CVE-2026-4109', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: '[CRITICAL] CVE-2026-4109 RCE verified on 10.99.4.18 port 8443 | token=jwt_99aF21xQ', delay: 500, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'falco-respond --isolate 10.99.4.18 --hotpatch', delay: 380, pane: 'second' },
+        { id: 'b4', type: 'out', text: 'Pod 10.99.4.18 ISOLATED on port 8443 & 9001 | eBPF WAF rule active', delay: 500, pane: 'second' },
+        { id: 'b5', type: 'cmd', text: 'nuclei -u 10.99.4.18:8443 -id CVE-2026-4109 -silent', delay: 340, pane: 'main' },
+        { id: 'b6', type: 'out', text: '0 vulnerabilities detected -> Target 10.99.4.18 PATCHED', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_orbital_satcom: {
+      os: 'ubuntu', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'zero-gravity', introFx: 'portal-rise', outroFx: 'fade-scale',
+      soundProfile: 'sci-fi-hud', ambience: 'space-station',
+      user: 'satops', host: 'gs-polar04', dir: '~/leo-link', title: 'LEO Satellite Ground Telemetry', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'SAT-LEO-77', type: 'orbit-ring', mode: 'contains', scope: 'all', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:Gbps|ms|km)\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'LOCKED', type: 'sonar-ping', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v4', match: 'Ka-Band', type: 'hologram-scan', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: '99.94%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v6', match: 'NOMINAL', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'sat-track --id SAT-LEO-77 --band ka --acquire', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Azimuth 142.8° | Altitude: 540 km | Ka-Band Optical Phased Array LOCKED', delay: 480, pane: 'main' },
+        { id: 'b3', type: 'spin', text: 'Syncing laser inter-satellite downlink...', doneText: 'Optical Downlink Synced (FEC 99.94%)', duration: 1250, pane: 'main' },
+        { id: 'b4', type: 'cmd', text: 'sat-telemetry --stats', delay: 340, pane: 'main' },
+        { id: 'b5', type: 'out', text: 'Throughput: 12.4 Gbps | Ground RTT: 21.8 ms | Orbital Bus: NOMINAL', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_gpu_supercluster: {
+      os: 'arch', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-sunset', motionMode: 'isometric-hero', introFx: 'flip-3d', outroFx: 'crt-poweroff',
+      soundProfile: 'topre', ambience: 'datacenter-fan',
+      user: 'hpc', host: 'nvl72-rack01', dir: '~/cluster', title: 'Blackwell NVL72 Liquid-Cooled Rack', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'NVL72', type: 'vapor-grid', mode: 'contains', scope: 'all', enabled: true, color: '#f472b6', label: '' },
+        { id: 'v2', match: '\\b\\d+°C\\b', type: 'fire-burn', mode: 'regex', scope: 'out', enabled: true, color: '#fb923c', label: '' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:kW|TB/s|EFLOPS)\\b', type: 'electric-arc', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: '72/72', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'LIQUID-COOL', type: 'aurora-wave', mode: 'contains', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v6', match: 'ONLINE', type: 'heartbeat-pulse', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'rackctl boot --profile NVL72 --cooling direct-liquid', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Manifold Pressure OK | LIQUID-COOL loop steady at 44°C | 72/72 GPUs ONLINE', delay: 500, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'ibstat && ./fp4_gemm_cluster --nodes 72', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'NVLink Domain: 130.0 TB/s | Rack Power: 118.4 kW | Peak: 1.44 EFLOPS FP4', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_quantum_cryo: {
+      os: 'ubuntu', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-ocean', motionMode: 'barrel-showcase', introFx: 'portal-rise', outroFx: 'fade-scale',
+      soundProfile: 'sci-fi-hud', ambience: 'quantum-chamber',
+      user: 'cryo', host: 'fridge-02', dir: '~/qpu', title: '10mK Cryo Dilution Fridge & QPU', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '10.2 mK', type: 'cryo-frost', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: 'CRYO' },
+        { id: 'v2', match: '256-Qubit', type: 'hologram-scan', mode: 'contains', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'COHERENT', type: 'orbit-ring', mode: 'word', scope: 'out', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v4', match: '\\b\\d+(?:\\.\\d+)?%', type: 'prism-beam', mode: 'regex', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v5', match: 'SURFACE-CODE', type: 'neon-marquee', mode: 'contains', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v6', match: 'VERIFIED', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'cryo-status --stage mixing-chamber', delay: 360, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Mixing Chamber: 10.2 mK | Vacuum: 1.2e-7 mbar | 256-Qubit Array COHERENT', delay: 500, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'qec-run --code SURFACE-CODE --distance 7', delay: 360, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Logical Error Rate: 0.008% | Syndrome Fidelity: 99.82% -> Fault-Tolerant VERIFIED', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_retro_mainframe: {
+      os: 'win11_cmd', device: 'win11', aspect: '16:9', bg: 'bg-mesh-matrix', motionMode: 'handheld-doc', introFx: 'crt-power', outroFx: 'crt-poweroff',
+      soundProfile: 'typewriter', ambience: 'server-hum',
+      user: 'SYSOP', host: 'MAINFRAME-84', dir: 'C:\\SYS', title: '1984 Cold-Boot Kernel Audit', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: '640K', type: 'neon-marquee', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v2', match: 'CHECKSUM', type: 'hologram-scan', mode: 'word', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'TAMPER', type: 'cyber-breach', mode: 'word', scope: 'out', enabled: true, color: '#f59e0b', label: '' },
+        { id: 'v4', match: '0x7C00', type: 'tactical-crosshair', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'AUTHENTICATED', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'BIOSCHK /MEM /SECTOR:0x7C00', delay: 400, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Base RAM: 640K OK | Boot Sector 0x7C00 CHECKSUM: 0x9F4A (Zero TAMPER)', delay: 520, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'MOUNT TAPE0: /VERIFY && LOGIN SYSOP', delay: 380, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Magnetic Tape Volume 04 Mounted -> Operator SYSOP AUTHENTICATED', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_synth_shader_gpu: {
+      os: 'arch', device: 'macbook', aspect: '16:9', bg: 'bg-mesh-sunset', motionMode: 'whip-pan', introFx: 'drop-bounce', outroFx: 'glitch-out',
+      soundProfile: 'stealth-cream', ambience: 'synthwave-bass',
+      user: 'gfx', host: 'vulkan-dev', dir: '~/engine', title: 'Vulkan Path-Tracing Shader Build', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'SPIR-V', type: 'vapor-grid', mode: 'contains', scope: 'out', enabled: true, color: '#f472b6', label: '' },
+        { id: 'v2', match: '\\b\\d+\\s*FPS\\b', type: 'gold-trophy', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v4', match: '14.2 GRays/s', type: 'prism-beam', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v5', match: '4K-HDR', type: 'cinema-flare', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'glslangValidator -V pathtrace.rgen -o pathtrace.spv', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Compiled SPIR-V raygen + closest-hit shaders in 142.0 ms (0 warnings)', delay: 480, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: './vk_render --res 4K-HDR --bounces 8 --dlss4', delay: 360, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Frame Time: 4.1 ms | Throughput: 14.2 GRays/s | Locked 240 FPS in 4K-HDR', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_samsung_5g_drone: {
+      os: 'termux', device: 'samsung', aspect: '9:16', bg: 'bg-mesh-cyber', motionMode: 'pendulum', introFx: 'portal-rise', outroFx: 'fade-scale',
+      soundProfile: 'sci-fi-hud', ambience: 'space-station',
+      user: 'uav', host: 's25ultra', dir: '~/mavlink', title: 'Galaxy Ultra — Autonomous Drone Link', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'UAV-09', type: 'orbit-ring', mode: 'contains', scope: 'all', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v2', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:m|ms|%)\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: 'ARMED', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'RTL-READY', type: 'cinema-flare', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'mavlink-connect --uav UAV-09 --udp 10.55.0.9:14550', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Link 10.55.0.9 active (6.4 ms) | GPS 18 sats | Battery: 94%', delay: 500, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'mav-mission --upload grid_scan.plan --arm', delay: 360, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'UAV-09 ARMED | Alt: 120 m | Fail-Safe: RTL-READY', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_iphone_fintech: {
+      os: 'ios_blink', device: 'iphone', aspect: '9:16', bg: 'bg-mesh-obsidian', motionMode: 'vertigo-zoom', introFx: 'zoom-blur', outroFx: 'fade-scale',
+      soundProfile: 'holy-panda', ambience: 'lofi-vinyl',
+      user: 'quant', host: 'iphone16pro', dir: '~/fix', title: 'iPhone Pro — Sub-ms HFT Engine', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:µs|ms)\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v2', match: 'FILLED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v3', match: '\\+\\d+(?:\\.\\d+)?%', type: 'gold-trophy', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: 'PNL' },
+        { id: 'v4', match: 'FPGA-NIC', type: 'hologram-scan', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v5', match: 'ZERO-SLIP', type: 'neon-marquee', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'fix-ping --venue CME-NY4 --nic FPGA-NIC', delay: 380, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'FPGA-NIC Wire-to-Wire: 14.2 µs | Jitter: 0.3 µs', delay: 480, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'order-ctl --strategy arb-v9 --audit', delay: 360, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Executions: 12,480 FILLED (ZERO-SLIP) | Session Alpha: +4.82%', delay: 620, pane: 'main' }
+      ]
+    },
+    cam_aud_pinephone_mesh: {
+      os: 'linux_phone', device: 'linuxphone', aspect: '9:16', bg: 'bg-mesh-matrix', motionMode: 'dolly-push', introFx: 'cyber-glitch', outroFx: 'glitch-out',
+      soundProfile: 'topre', ambience: 'rain-lofi',
+      user: 'mesh', host: 'pinephone', dir: '~', title: 'PinePhone — Off-Grid LoRa & WireGuard', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: 'wg0', type: 'aurora-wave', mode: 'word', scope: 'all', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v2', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: '915MHz', type: 'orbit-ring', mode: 'contains', scope: 'out', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v4', match: 'ENCRYPTED', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v5', match: '14.6 km', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'wg-quick up wg0 && lora-mesh --freq 915MHz --peers', delay: 400, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'wg0 tunnel 10.77.0.1 ENCRYPTED | 915MHz LoRa hops: 4 nodes (14.6 km)', delay: 520, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'ping -c 2 10.77.0.4', delay: 340, pane: 'main' },
+        { id: 'b4', type: 'out', text: '64 bytes from 10.77.0.4: ENCRYPTED mesh relay active (0% loss)', delay: 620, pane: 'main' }
+      ]
+    },
+    master_zero_trust_mesh: {
+      os: 'macos', device: 'macbook', aspect: '16:9', bg: 'bg-mesh-ocean', motionMode: 'orbit-3d', introFx: 'zoom-blur', outroFx: 'fade-scale',
+      soundProfile: 'silent-alpaca', ambience: 'neural-pulse',
+      user: 'sre', host: 'mesh-ctrl', dir: '~/zero-trust', title: 'Zero-Trust Service Mesh Rollout (6 Steps)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '(istio|envoy|spiffe|mTLS)', type: 'emerald-vault', mode: 'regex', scope: 'all', enabled: true, color: '#10b981', label: 'ZT' },
+        { id: 'v2', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#34d399', label: '' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#e2e8f0', label: '' },
+        { id: 'v4', match: 'STRICT', type: 'ice-crystal', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: '100%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v6', match: 'VERIFIED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'istioctl install --set profile=ambient -y', delay: 320, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Installed istio control plane + ztunnel daemonset on 10.40.0.12', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'kubectl apply -f peer-auth-strict.yaml', delay: 320, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'peerauthentication/default configured -> mTLS mode: STRICT', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'spire-server entry show -spiffeID spiffe://prod/api', delay: 320, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'X.509 SVID issued for spiffe://prod/api (TTL 1h, auto-rotate)', delay: 360, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'istioctl proxy-status | head -n 3', delay: 300, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'envoy-api-01 SYNCED | envoy-pay-02 SYNCED | Mesh Coverage: 100%', delay: 360, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'fortio load -qps 2000 -t 5s https://10.40.0.12/health', delay: 320, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'p50: 1.4 ms | p99: 3.8 ms | Zero plaintext hops', delay: 360, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'zt-audit --strict --sign', delay: 300, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'Zero-Trust Mesh Compliance: 100% VERIFIED', delay: 540, pane: 'main' }
+      ]
+    },
+    master_full_pentest_chain: {
+      os: 'kali', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'dutch-cyber', introFx: 'cyber-glitch', outroFx: 'glitch-out',
+      soundProfile: 'buckling-spring', ambience: 'cyberpunk-rain',
+      user: 'red', host: 'kali-ops', dir: '~/engage', title: 'Full Red-Team Kill Chain & Defense (7 Steps)', root: true, split: true,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v2', match: '(CVE-2026-9012|BREACH|EXPLOIT)', type: 'crimson-siren', mode: 'regex', scope: 'out', enabled: true, color: '#fb7185', label: 'CRIT' },
+        { id: 'v3', match: '\\b(?:22|443|5432|8080)\\b', type: 'tactical-crosshair', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v4', match: 'tok_live_9948xK2', type: 'redact', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v5', match: 'REVOKED', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v6', match: 'HARDENED', type: 'emerald-vault', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'nmap -sS -T4 -p 22,443,5432,8080 10.88.2.40', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: '10.88.2.40 OPEN: 22/ssh, 443/https, 8080/api-dev', delay: 340, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'nuclei -u https://10.88.2.40:8080 -t cves/', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: '[EXPLOIT] CVE-2026-9012 SSRF -> leaked tok_live_9948xK2', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'siem-alert --watch --host 10.88.2.40', delay: 280, pane: 'second' },
+        { id: 'b6', type: 'out', text: '[BREACH] SSRF attempt detected from 10.88.2.15 on port 8080', delay: 360, pane: 'second' },
+        { id: 'b7', type: 'cmd', text: 'ufw deny 8080/tcp && vault lease revoke tok_live_9948xK2', delay: 300, pane: 'second' },
+        { id: 'b8', type: 'out', text: 'Port 8080 closed | Token tok_live_9948xK2 REVOKED', delay: 360, pane: 'second' },
+        { id: 'b9', type: 'cmd', text: 'apt-get install --only-upgrade api-gateway -y', delay: 300, pane: 'second' },
+        { id: 'b10', type: 'out', text: 'Upgraded api-gateway 2.4.1 -> 2.4.2-sec (CVE-2026-9012 fixed)', delay: 360, pane: 'second' },
+        { id: 'b11', type: 'cmd', text: 'curl -sk https://10.88.2.40:8080/meta', delay: 280, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'curl: (7) Failed to connect to 10.88.2.40 port 8080', delay: 340, pane: 'main' },
+        { id: 'b13', type: 'cmd', text: 'lynis audit system --quick', delay: 280, pane: 'second' },
+        { id: 'b14', type: 'out', text: 'Hardening Index: 96/100 -> Host 10.88.2.40 HARDENED', delay: 540, pane: 'second' }
+      ]
+    },
+    master_llm_rlhf_training: {
+      os: 'arch', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-sunset', motionMode: 'isometric-hero', introFx: 'portal-rise', outroFx: 'fade-scale',
+      soundProfile: 'sub-thump', ambience: 'datacenter-fan',
+      user: 'ai', host: 'b200-pod01', dir: '~/frontier-70b', title: 'Frontier 70B LLM RLHF & Eval (6 Steps)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '(B200|FP8|RLHF|70B)', type: 'quantum-flux', mode: 'regex', scope: 'all', enabled: true, color: '#c084fc', label: 'AI' },
+        { id: 'v2', match: '\\b\\d+°C\\b', type: 'magma-core', mode: 'regex', scope: 'out', enabled: true, color: '#f97316', label: '' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?%', type: 'gold-trophy', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v4', match: '42.6 PFLOPS', type: 'warp-speed', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: '0x9A4F2C', type: 'ice-crystal', mode: 'contains', scope: 'out', enabled: true, color: '#7dd3fc', label: '' },
+        { id: 'v6', match: 'PUBLISHED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'nvidia-smi --query-gpu=name,temperature.gpu --format=csv,noheader | head -n 2', delay: 320, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'NVIDIA B200 SXM, 64°C | NVIDIA B200 SXM, 66°C (16x Online)', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'torchrun --nproc_per_node=16 train_rlhf.py --model 70B --dtype FP8', delay: 320, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Step 4000 | Reward +3.42 | KL 0.018 | Throughput: 42.6 PFLOPS', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'python3 quantize_fp8.py --ckpt step_4000 --out model_fp8.safetensors', delay: 320, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Quantized 70B FP8 weights | SHA-Digest: 0x9A4F2C (0.04% perplexity delta)', delay: 380, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'lm-eval --model vllm --tasks mmlu_pro,gpqa,humaneval', delay: 300, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'MMLU-Pro: 84.6% | GPQA: 68.2% | HumanEval: 93.4%', delay: 380, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'redteam-eval --suite safety_v4 --strict', delay: 300, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'Refusal Precision: 99.1% | Jailbreak Resistance: 98.7%', delay: 360, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'hf-hub push frontier-70b-rlhf-fp8 --sign', delay: 300, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'Model Card & Weights PUBLISHED to Private Registry (100% Verified)', delay: 540, pane: 'main' }
+      ]
+    },
+    master_global_bgp_failover: {
+      os: 'ubuntu', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'dolly-push', introFx: 'flip-3d', outroFx: 'fade-scale',
+      soundProfile: 'laser-pulse', ambience: 'sub-ocean',
+      user: 'neteng', host: 'core-rtr01', dir: '~', title: 'Global BGP Anycast Failover Drill (6 Steps)', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v2', match: 'AS64512', type: 'quantum-flux', mode: 'contains', scope: 'all', enabled: true, color: '#c084fc', label: 'BGP' },
+        { id: 'v3', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#e2e8f0', label: '' },
+        { id: 'v4', match: 'WITHDRAWN', type: 'crimson-siren', mode: 'word', scope: 'out', enabled: true, color: '#fb7185', label: '' },
+        { id: 'v5', match: 'CONVERGED', type: 'warp-speed', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v6', match: '0.00%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: 'LOSS' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'vtysh -c "show bgp ipv4 unicast summary"', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Neighbor 198.51.100.1 (AS64512) Established | Prefixes: 942,110', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'bgp-drain --pop fra-01 --graceful', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Prefix 203.0.113.0/24 WITHDRAWN from fra-01 -> draining 42 Gbps', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'mtr -r -c 3 203.0.113.10', delay: 300, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Rerouted via ams-02 (198.51.100.9) | Avg RTT: 11.2 ms | Loss: 0.00%', delay: 380, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'ip route get 203.0.113.10', delay: 280, pane: 'main' },
+        { id: 'b8', type: 'out', text: '203.0.113.10 via 198.51.100.9 dev eth0 src 10.0.0.1', delay: 340, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'bgp-restore --pop fra-01 --as AS64512', delay: 300, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'Global Anycast RIB CONVERGED in 380 ms across 34 PoPs', delay: 380, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'sla-verify --window 5m', delay: 280, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'Drill Complete: Packet Loss 0.00% | Median Latency 9.4 ms', delay: 540, pane: 'main' }
+      ]
+    },
+    master_win_ad_forensics: {
+      os: 'win11_ps', device: 'win11', aspect: '16:9', bg: 'bg-mesh-obsidian', motionMode: 'vertigo-zoom', introFx: 'crt-power', outroFx: 'crt-poweroff',
+      soundProfile: 'buckling-spring', ambience: 'server-hum',
+      user: 'SecAdmin', host: 'DC01-CORP', dir: 'C:\\IR', title: 'Win11 AD Kerberoast Incident Hunt (6 Steps)', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: 'EventID 4769', type: 'crimson-siren', mode: 'contains', scope: 'out', enabled: true, color: '#fb7185', label: '' },
+        { id: 'v2', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'RC4-HMAC', type: 'bio-hazard', mode: 'contains', scope: 'out', enabled: true, color: '#bef264', label: '' },
+        { id: 'v4', match: 'AES256', type: 'emerald-vault', mode: 'word', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v5', match: 'DISABLED', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v6', match: 'SECURED', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'Get-WinEvent -FilterHashtable @{LogName="Security";ID=4769} -Max 5', delay: 320, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'EventID 4769: 142 TGS tickets (RC4-HMAC) requested by 10.12.4.88', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'Disable-ADAccount -Identity svc_legacy_sql', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Account svc_legacy_sql DISABLED | Active Kerberos tickets invalidated', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'Reset-ADServiceAccountPassword -Identity krbtgt -Twice', delay: 320, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'KRBTGT double-rotation complete (AES256-CTS-HMAC-SHA1 enforced)', delay: 360, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'New-NetFirewallRule -DisplayName "Block-IR" -RemoteAddress 10.12.4.88 -Action Block', delay: 320, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'Host 10.12.4.88 quarantined on Domain & Private profiles', delay: 360, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'Set-ADDomain -SupportedEncryptionTypes AES256', delay: 300, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'Legacy RC4-HMAC disabled domain-wide -> AES256 required', delay: 360, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'Test-ADForestHealth -Detailed', delay: 280, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'All 4 Domain Controllers Healthy | Forest Status: SECURED', delay: 540, pane: 'main' }
+      ]
+    },
+    master_space_rover_ops: {
+      os: 'ubuntu', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'zero-gravity', introFx: 'portal-rise', outroFx: 'fade-scale',
+      soundProfile: 'glass-crystal', ambience: 'solar-wind',
+      user: 'jpl', host: 'dsn-goldstone', dir: '~/mars-ops', title: 'Mars Orbital Relay & Rover Ops (6 Steps)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'MRO-RELAY', type: 'warp-speed', mode: 'contains', scope: 'all', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v2', match: '\\b-?\\d+°C\\b', type: 'ice-crystal', mode: 'regex', scope: 'out', enabled: true, color: '#7dd3fc', label: '' },
+        { id: 'v3', match: '0x4F8A19', type: 'platinum-chrome', mode: 'contains', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v4', match: 'LOCKED', type: 'cyber-radar', mode: 'word', scope: 'out', enabled: true, color: '#34d399', label: '' },
+        { id: 'v5', match: '99.97%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v6', match: 'NOMINAL', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'dsn-dish --antenna DSS-14 --track MRO-RELAY', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: '70m Dish DSS-14 X-Band Carrier LOCKED | One-Way Light Time: 11m 42s', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'rover-telem --sol 1842 --sensors', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Jezero Crater Temp: -62°C | MMRTG Output: 108 W | Battery: 91%', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'nav-plan --waypoints 6 --avoid-hazards', delay: 300, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Stereo-Nav computed 48.2m autonomous traverse | Risk Score: 0.02%', delay: 360, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'uplink-bundle --seq sol1842_drive.bin --sign', delay: 300, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'Bundle CRC 0x4F8A19 transmitted via MRO-RELAY (2.4 Mbps)', delay: 360, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'downlink-verify --frames 4096', delay: 280, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'LDPC Frame Recovery: 99.97% | Mastcam-Z Panorama Saved', delay: 360, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'mission-summary --sol 1842', delay: 280, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'Sol 1842 Objectives Complete | Rover Health: NOMINAL', delay: 540, pane: 'main' }
+      ]
+    },
+    master_finops_high_freq: {
+      os: 'macos', device: 'macbook', aspect: '16:9', bg: 'bg-mesh-matrix', motionMode: 'whip-pan', introFx: 'drop-bounce', outroFx: 'fade-scale',
+      soundProfile: 'sub-thump', ambience: 'coffee-shop',
+      user: 'clearing', host: 'ny-core01', dir: '~/ledger', title: 'Multi-Region FinTech Clearing (6 Steps)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:µs|ms|TPS)\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v2', match: '\\$[0-9.,]+[BM]', type: 'gold-trophy', mode: 'regex', scope: 'out', enabled: true, color: '#facc15', label: 'VOL' },
+        { id: 'v3', match: 'RAFT-QUORUM', type: 'emerald-vault', mode: 'contains', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v4', match: '0x7B2E91', type: 'ice-crystal', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: 'BALANCED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v6', match: 'SETTLED', type: 'matrix-rain', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'ledger-cluster status --regions us-east,eu-west,ap-south', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'RAFT-QUORUM Active (9/9 nodes) | Sync Lag: 1.8 ms', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'risk-engine check --batch EOD-2026-1226', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Batch Volume: $4.82B | Fraud Flags: 0 | Margin Coverage: 104.2%', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'clearing-run --mode atomic --threads 64', delay: 300, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Throughput: 185000 TPS | p99 Commit: 420 µs', delay: 360, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'merkle-seal --epoch 88412', delay: 280, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'Root Hash 0x7B2E91 anchored to immutable audit log', delay: 360, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'reconcile --double-entry --strict', delay: 280, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'Debits == Credits ($4.82B) | Zero Drift -> BALANCED', delay: 360, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'iso20022-dispatch --confirm', delay: 280, pane: 'main' },
+        { id: 'b12', type: 'out', text: 'Global Clearing Window Closed: 100% SETTLED', delay: 540, pane: 'main' }
+      ]
+    },
+    master_samsung_field_netops: {
+      os: 'termux', device: 'samsung', aspect: '9:16', bg: 'bg-mesh-cyber', motionMode: 'pendulum', introFx: 'portal-rise', outroFx: 'fade-scale',
+      soundProfile: 'laser-pulse', ambience: 'cyberpunk-rain',
+      user: 'field', host: 's25ultra', dir: '~/netops', title: 'Samsung Field NetOps Audit (5 Steps)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:ms|Gbps)\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v3', match: 'Wi-Fi-7', type: 'warp-speed', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: 'WPA3', type: 'emerald-vault', mode: 'word', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v5', match: 'OPTIMAL', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'ip -br addr show wlan0', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'wlan0 UP 192.168.10.44/24 (Wi-Fi-7 320MHz)', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'iw dev wlan0 link | grep signal', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'signal: -41 dBm | Security: WPA3-SAE | Link: 4.8 Gbps', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'ping -c 2 192.168.10.1', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Gateway 192.168.10.1 RTT: 0.72 ms (0% loss)', delay: 360, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'nslookup cloud.internal 192.168.10.1', delay: 280, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'Address: 10.20.30.5 (Query time: 1.9 ms)', delay: 360, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'net-report --grade', delay: 280, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'Field Wi-Fi-7 + WPA3 Audit: OPTIMAL', delay: 540, pane: 'main' }
+      ]
+    },
+    master_iphone_devops_rescue: {
+      os: 'ios_blink', device: 'iphone', aspect: '9:16', bg: 'bg-mesh-sunset', motionMode: 'barrel-showcase', introFx: 'zoom-blur', outroFx: 'fade-scale',
+      soundProfile: 'glass-crystal', ambience: 'coffee-shop',
+      user: 'oncall', host: 'iphone16pro', dir: '~/prod', title: 'iPhone Midnight Prod Rescue (5 Steps)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'OOMKilled', type: 'crimson-siren', mode: 'contains', scope: 'out', enabled: true, color: '#fb7185', label: '' },
+        { id: 'v2', match: 'v3.9.4', type: 'ice-crystal', mode: 'contains', scope: 'all', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v3', match: '200 OK', type: 'cinema-flare', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v4', match: '100%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'RESOLVED', type: 'emerald-vault', mode: 'word', scope: 'out', enabled: true, color: '#10b981', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'kubectl get pods -n checkout', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'checkout-api-7f9b OOMKilled (Restarts: 4)', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'kubectl rollout undo deploy/checkout-api -n checkout', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Rolled back to stable image v3.9.4', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'kubectl scale deploy/checkout-api --replicas=6 -n checkout', delay: 300, pane: 'main' },
+        { id: 'b6', type: 'out', text: '6/6 pods Ready (v3.9.4) | Health: 100%', delay: 360, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'curl -sI https://checkout.app/health | head -n 1', delay: 280, pane: 'main' },
+        { id: 'b8', type: 'out', text: 'HTTP/2 200 OK (p99 latency 14 ms)', delay: 360, pane: 'main' },
+        { id: 'b9', type: 'cmd', text: 'pd-incident resolve INC-9042', delay: 280, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'Incident INC-9042 RESOLVED in 1m 48s', delay: 540, pane: 'main' }
+      ]
+    },
+    master_quantum_robotics_twin: {
+      os: 'kali', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-cyber', motionMode: 'orbit-3d', introFx: 'portal-rise', outroFx: 'glitch-out',
+      soundProfile: 'sub-thump', ambience: 'quantum-chamber',
+      user: 'qbot', host: 'twin-core', dir: '~/robotics', title: 'Quantum-AI Robotics Digital Twin (7 Steps)', root: false, split: true,
+      vfx: [
+        { id: 'v1', match: '(QAOA|QPU|VLA)', type: 'quantum-flux', mode: 'regex', scope: 'all', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:Hz|ms|mm)\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v3', match: 'LiDAR-4D', type: 'cyber-radar', mode: 'contains', scope: 'out', enabled: true, color: '#34d399', label: '' },
+        { id: 'v4', match: 'SYNCED', type: 'warp-speed', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: 'COLLISION-FREE', type: 'emerald-vault', mode: 'contains', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v6', match: '99.95%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v7', match: 'AUTONOMOUS', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'ros2 launch twin_sim bringup.py --lidar 4d', delay: 280, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'LiDAR-4D Point Cloud active @ 120 Hz | Precision: 0.4 mm', delay: 340, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'qaoa-solve --paths 1024 --backend QPU', delay: 280, pane: 'second' },
+        { id: 'b4', type: 'out', text: 'QAOA Trajectory Solved in 3.2 ms | COLLISION-FREE', delay: 340, pane: 'second' },
+        { id: 'b5', type: 'cmd', text: 'vla-policy load --weights humanoid_v4.fp8', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'VLA Control Loop locked @ 500 Hz | Latency: 1.9 ms', delay: 340, pane: 'main' },
+        { id: 'b7', type: 'cmd', text: 'twin-bridge sync --sim-to-real', delay: 280, pane: 'second' },
+        { id: 'b8', type: 'out', text: 'Digital Twin <-> Physical Actuator State SYNCED', delay: 340, pane: 'second' },
+        { id: 'b9', type: 'cmd', text: 'torque-check --joints all --limit-safe', delay: 280, pane: 'main' },
+        { id: 'b10', type: 'out', text: 'All 32 Actuators within thermal & torque envelope (0 faults)', delay: 340, pane: 'main' },
+        { id: 'b11', type: 'cmd', text: 'safety-cage verify --iso10218', delay: 280, pane: 'second' },
+        { id: 'b12', type: 'out', text: 'Safety Barrier Confidence: 99.95% | COLLISION-FREE', delay: 340, pane: 'second' },
+        { id: 'b13', type: 'cmd', text: 'fleet-engage --mode autonomous', delay: 280, pane: 'main' },
+        { id: 'b14', type: 'out', text: 'Quantum-AI Humanoid Unit #01 -> Full AUTONOMOUS Operation', delay: 540, pane: 'main' }
+      ]
     }
   };
 
@@ -3972,6 +5155,7 @@
     audio: true,
     vfxSfx: true,
     ambience: 'off',
+    exportQuality: '1080p',
     introFx: 'zoom-blur',
     outroFx: 'none',
     vfxPunch: true,
@@ -3998,8 +5182,34 @@
   let isPaused = false;
   let pauseResolver = null;
   let audioCtx = null;
+  let masterAudioGain = null;
+  let audioRecordDest = null;
   let selectedCanvasText = '';
   let isRecording = false;
+
+  function ensureAudioGraph() {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+        masterAudioGain = audioCtx.createGain();
+        masterAudioGain.gain.value = 1.15;
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -12;
+        comp.knee.value = 18;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.12;
+        masterAudioGain.connect(comp);
+        comp.connect(audioCtx.destination);
+        if (typeof audioCtx.createMediaStreamDestination === 'function') {
+          audioRecordDest = audioCtx.createMediaStreamDestination();
+          comp.connect(audioRecordDest);
+        }
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (_) {}
+    return masterAudioGain;
+  }
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -4019,12 +5229,12 @@
   function playKeySound(type = 'key') {
     if (!state.audio || state.volume <= 0) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const bus = ensureAudioGraph();
+      if (!audioCtx || !bus) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      const vol = state.volume * 0.16;
+      const vol = state.volume * 0.18;
 
       if (type === 'enter') {
         osc.type = 'triangle';
@@ -4032,7 +5242,7 @@
         osc.frequency.exponentialRampToValueAtTime(55, now + 0.065);
         gain.gain.setValueAtTime(vol * 1.4, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.connect(gain); gain.connect(bus);
         osc.start(now); osc.stop(now + 0.075);
         return;
       }
@@ -4053,6 +5263,46 @@
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(660 + Math.random() * 240, now);
         osc.frequency.exponentialRampToValueAtTime(320, now + 0.026);
+      } else if (state.soundProfile === 'topre') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(165 + Math.random() * 45, now);
+        osc.frequency.exponentialRampToValueAtTime(58, now + 0.036);
+      } else if (state.soundProfile === 'holy-panda') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(340 + Math.random() * 85, now);
+        osc.frequency.exponentialRampToValueAtTime(98, now + 0.028);
+      } else if (state.soundProfile === 'stealth-cream') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(210 + Math.random() * 48, now);
+        osc.frequency.exponentialRampToValueAtTime(88, now + 0.034);
+      } else if (state.soundProfile === 'typewriter') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1180 + Math.random() * 260, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.024);
+      } else if (state.soundProfile === 'sci-fi-hud') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(960 + Math.random() * 220, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.032);
+      } else if (state.soundProfile === 'buckling-spring') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1450 + Math.random() * 220, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.022);
+      } else if (state.soundProfile === 'silent-alpaca') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140 + Math.random() * 35, now);
+        osc.frequency.exponentialRampToValueAtTime(62, now + 0.028);
+      } else if (state.soundProfile === 'laser-pulse') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(1600 + Math.random() * 300, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.03);
+      } else if (state.soundProfile === 'glass-crystal') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1320 + Math.random() * 280, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.035);
+      } else if (state.soundProfile === 'sub-thump') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(125 + Math.random() * 28, now);
+        osc.frequency.exponentialRampToValueAtTime(44, now + 0.042);
       } else {
         osc.type = 'square';
         osc.frequency.setValueAtTime(780 + Math.random() * 180, now);
@@ -4060,7 +5310,7 @@
       }
       gain.gain.setValueAtTime(vol, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.connect(gain); gain.connect(bus);
       osc.start(now); osc.stop(now + 0.04);
     } catch (_) {}
   }
@@ -4068,17 +5318,21 @@
   function playVfxSfx(vfxType) {
     if (!state.vfxSfx || state.volume <= 0) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const bus = ensureAudioGraph();
+      if (!audioCtx || !bus) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      const vol = state.volume * 0.14;
-      if (['shake-alert','shockwave-pop','glitch','badge'].includes(vfxType)) {
+      const vol = state.volume * 0.16;
+      if (['shake-alert','shockwave-pop','glitch','badge','electric-arc','fire-burn','cyber-breach','acid-melt'].includes(vfxType)) {
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.setValueAtTime(vfxType === 'electric-arc' || vfxType === 'cyber-breach' ? 320 : 180, now);
         osc.frequency.exponentialRampToValueAtTime(52, now + 0.22);
-      } else if (['popout-3d','vr-portal','quantum-wave','quantum-entangle','neural-synapse','supernova-peak'].includes(vfxType)) {
+      } else if (['sonar-ping','heartbeat-pulse','tactical-crosshair','hologram-scan'].includes(vfxType)) {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(vfxType === 'heartbeat-pulse' ? 115 : 1120, now);
+        osc.frequency.exponentialRampToValueAtTime(vfxType === 'heartbeat-pulse' ? 58 : 880, now + 0.22);
+      } else if (['popout-3d','vr-portal','quantum-wave','quantum-entangle','neural-synapse','supernova-peak','cinema-flare','neon-marquee','aurora-wave','prism-beam','orbit-ring','liquid-chrome','vapor-grid','gold-trophy'].includes(vfxType)) {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(420, now);
         osc.frequency.exponentialRampToValueAtTime(980, now + 0.18);
@@ -4089,7 +5343,7 @@
       }
       gain.gain.setValueAtTime(vol, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.connect(gain); gain.connect(bus);
       osc.start(now); osc.stop(now + 0.25);
     } catch (_) {}
   }
@@ -4104,21 +5358,95 @@
     stopAmbience();
     if (state.ambience === 'off' || state.volume <= 0) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const bus = ensureAudioGraph();
+      if (!audioCtx || !bus) return;
       const gain = audioCtx.createGain();
-      gain.gain.value = state.volume * 0.045;
-      gain.connect(audioCtx.destination);
-      if (state.ambience === 'rain-lofi') {
+      gain.gain.value = state.volume * 0.05;
+      gain.connect(bus);
+      if (state.ambience === 'rain-lofi' || state.ambience === 'datacenter-fan') {
         const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
         const data = buf.getChannelData(0);
         for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
         const src = audioCtx.createBufferSource();
         src.buffer = buf; src.loop = true;
         const filt = audioCtx.createBiquadFilter();
-        filt.type = 'lowpass'; filt.frequency.value = 650;
+        filt.type = state.ambience === 'datacenter-fan' ? 'bandpass' : 'lowpass';
+        filt.frequency.value = state.ambience === 'datacenter-fan' ? 420 : 650;
         src.connect(filt); filt.connect(gain); src.start();
-        ambNodes = [src, filt, gain];
+        if (state.ambience === 'datacenter-fan') {
+          const hum = audioCtx.createOscillator();
+          hum.type = 'triangle'; hum.frequency.value = 120;
+          const hGain = audioCtx.createGain(); hGain.gain.value = 0.25;
+          hum.connect(hGain); hGain.connect(gain); hum.start();
+          ambNodes = [src, filt, hum, hGain, gain];
+        } else {
+          ambNodes = [src, filt, gain];
+        }
+      } else if (state.ambience === 'synthwave-bass') {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), lfo = audioCtx.createOscillator();
+        const filt = audioCtx.createBiquadFilter(), lfoGain = audioCtx.createGain();
+        o1.type = 'sawtooth'; o1.frequency.value = 55;
+        o2.type = 'triangle'; o2.frequency.value = 82.4;
+        filt.type = 'lowpass'; filt.frequency.value = 260;
+        lfo.frequency.value = 0.45; lfoGain.gain.value = 110;
+        lfo.connect(lfoGain); lfoGain.connect(filt.frequency);
+        o1.connect(filt); o2.connect(filt); filt.connect(gain);
+        o1.start(); o2.start(); lfo.start();
+        ambNodes = [o1, o2, lfo, lfoGain, filt, gain];
+      } else if (state.ambience === 'space-station' || state.ambience === 'quantum-chamber') {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), o3 = audioCtx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine'; o3.type = 'triangle';
+        if (state.ambience === 'space-station') {
+          o1.frequency.value = 73.4; o2.frequency.value = 146.8; o3.frequency.value = 220;
+        } else {
+          o1.frequency.value = 98; o2.frequency.value = 196; o3.frequency.value = 294.5;
+        }
+        const g3 = audioCtx.createGain(); g3.gain.value = 0.22;
+        o1.connect(gain); o2.connect(gain); o3.connect(g3); g3.connect(gain);
+        o1.start(); o2.start(); o3.start();
+        ambNodes = [o1, o2, o3, g3, gain];
+      } else if (state.ambience === 'lofi-vinyl' || state.ambience === 'coffee-shop') {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), o3 = audioCtx.createOscillator();
+        o1.type = 'sine'; o1.frequency.value = state.ambience === 'coffee-shop' ? 146.8 : 130.8;
+        o2.type = 'sine'; o2.frequency.value = state.ambience === 'coffee-shop' ? 185.0 : 164.8;
+        o3.type = 'sine'; o3.frequency.value = state.ambience === 'coffee-shop' ? 220.0 : 196.0;
+        const filt = audioCtx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 480;
+        o1.connect(filt); o2.connect(filt); o3.connect(filt); filt.connect(gain);
+        o1.start(); o2.start(); o3.start();
+        ambNodes = [o1, o2, o3, filt, gain];
+      } else if (state.ambience === 'cyberpunk-rain') {
+        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.45;
+        const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const filt = audioCtx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 540;
+        const sub = audioCtx.createOscillator(); sub.type = 'sawtooth'; sub.frequency.value = 55;
+        const subF = audioCtx.createBiquadFilter(); subF.type = 'lowpass'; subF.frequency.value = 140;
+        const subG = audioCtx.createGain(); subG.gain.value = 0.55;
+        src.connect(filt); filt.connect(gain);
+        sub.connect(subF); subF.connect(subG); subG.connect(gain);
+        src.start(); sub.start();
+        ambNodes = [src, filt, sub, subF, subG, gain];
+      } else if (state.ambience === 'neural-pulse' || state.ambience === 'solar-wind') {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), lfo = audioCtx.createOscillator();
+        const lfoG = audioCtx.createGain();
+        o1.type = 'sine'; o2.type = 'triangle';
+        o1.frequency.value = state.ambience === 'neural-pulse' ? 110 : 164.8;
+        o2.frequency.value = state.ambience === 'neural-pulse' ? 165 : 246.9;
+        lfo.frequency.value = state.ambience === 'neural-pulse' ? 0.8 : 0.25;
+        lfoG.gain.value = state.volume * 0.02;
+        lfo.connect(lfoG); lfoG.connect(gain.gain);
+        o1.connect(gain); o2.connect(gain);
+        o1.start(); o2.start(); lfo.start();
+        ambNodes = [o1, o2, lfo, lfoG, gain];
+      } else if (state.ambience === 'sub-ocean') {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator();
+        const filt = audioCtx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 180;
+        o1.type = 'sine'; o1.frequency.value = 49;
+        o2.type = 'triangle'; o2.frequency.value = 98;
+        o1.connect(filt); o2.connect(filt); filt.connect(gain);
+        o1.start(); o2.start();
+        ambNodes = [o1, o2, filt, gain];
       } else {
         const osc1 = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
@@ -4223,11 +5551,27 @@
     const showMobileKeys = prof.mobileKeys || ['samsung','pixel','iphone','linuxphone'].includes(state.device);
     $('mobileExtraKeys').classList.toggle('visible', showMobileKeys);
 
-    // Status bars
+    // Status bars with crisp SVG Wi-Fi, 5G Signal, VPN & Battery icons
+    const svgWifi = '<svg width="13" height="11" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-1px"><path d="M2 7.5C7.6 2.5 16.4 2.5 22 7.5"/><path d="M5.8 11.5C9.3 8.2 14.7 8.2 18.2 11.5"/><path d="M9.6 15.2C11 13.9 13 13.9 14.4 15.2"/><circle cx="12" cy="18.2" r="1.4" fill="currentColor" stroke="none"/></svg>';
+    const svgSignal = '<svg width="13" height="11" viewBox="0 0 20 16" fill="currentColor" style="vertical-align:-1px"><rect x="1" y="11" width="3" height="4" rx="0.8"/><rect x="6" y="8" width="3" height="7" rx="0.8"/><rect x="11" y="5" width="3" height="10" rx="0.8"/><rect x="16" y="1.5" width="3" height="13.5" rx="0.8"/></svg>';
+    const svgVpn = '<svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-1px"><path d="M10 2L4 4.5V9.5C4 13.6 6.6 17 10 18.2C13.4 17 16 13.6 16 9.5V4.5L10 2Z"/></svg>';
+    const svgEth = '<svg width="12" height="11" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><rect x="2" y="2" width="16" height="12" rx="2"/><path d="M6 14v3M14 14v3M7 6v3M10 6v3M13 6v3"/></svg>';
+    const netVal = state.net || '5G';
+    let netHtml = '';
+    if (netVal.includes('VPN')) netHtml += svgVpn + ' ';
+    if (netVal.includes('5G') || netVal.includes('LTE')) netHtml += svgSignal + ' ' + esc(netVal.replace('VPN ','').replace(' + Wi-Fi','')) + ' ';
+    if (netVal.includes('Wi-Fi')) {
+      const wifiTag = netVal.includes('7') ? '7' : (netVal.includes('6E') ? '6E' : '');
+      netHtml += svgWifi + (wifiTag ? `<span style="font-size:9px;font-weight:800;margin-left:1px">${wifiTag}</span>` : '');
+    } else if (netVal === 'Ethernet') {
+      netHtml += svgEth + ' ETH';
+    }
+    if (!netHtml) netHtml = esc(netVal);
+
     $('mobClock').textContent = state.clock;
-    $('mobRight').textContent = `${state.net}  ${state.battery}%`;
-    $('macClock').textContent = `${state.net}  ${state.battery}%  ${state.clock}`;
-    $('winClock').textContent = `${state.net}  ${state.clock}`;
+    $('mobRight').innerHTML = `<span style="display:inline-flex;align-items:center;gap:4px">${netHtml}<span style="margin-left:3px">${state.battery}%</span></span>`;
+    $('macClock').innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px">${netHtml}<span>${state.battery}%</span><span>${esc(state.clock)}</span></span>`;
+    $('winClock').innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px">${netHtml}<span>${esc(state.clock)}</span></span>`;
 
     // Split pane
     $('panesWrap').classList.toggle('is-split', state.split);
@@ -4295,16 +5639,79 @@
     return html;
   }
 
-  function applyVfxToLine(lineEl, rawText) {
+  function buildVfxRegex(rule) {
+    const mode = rule.mode || 'contains';
+    if (!rule.match) return null;
+    try {
+      if (mode === 'regex') return new RegExp(rule.match, 'gi');
+      const safe = rule.match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (mode === 'word') return new RegExp('\\b' + safe + '\\b', 'gi');
+      if (mode === 'starts') return new RegExp('^\\s*' + safe, 'gi');
+      if (mode === 'ends') return new RegExp(safe + '\\s*$', 'gi');
+      return new RegExp(safe, mode === 'ci' ? 'gi' : 'g');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function ruleMatchesText(rule, rawText, lineKind = 'out') {
+    if (!rule || rule.enabled === false || !rule.match) return false;
+    const scope = rule.scope || 'all';
+    if (scope !== 'all' && scope !== lineKind) return false;
+    const mode = rule.mode || 'contains';
+    if (mode === 'contains') return rawText.includes(rule.match);
+    if (mode === 'ci' || mode === 'line') return rawText.toLowerCase().includes(rule.match.toLowerCase());
+    if (mode === 'starts') return rawText.trimStart().toLowerCase().startsWith(rule.match.toLowerCase());
+    if (mode === 'ends') return rawText.trimEnd().toLowerCase().endsWith(rule.match.toLowerCase());
+    if (mode === 'not') return rawText.trim().length > 0 && !rawText.toLowerCase().includes(rule.match.toLowerCase());
+    if (mode === 'word' || mode === 'regex') {
+      const rx = buildVfxRegex(rule);
+      return rx ? rx.test(rawText) : false;
+    }
+    return rawText.includes(rule.match);
+  }
+
+  function wrapLineTextNodes(lineEl, regex, makeHtml) {
+    const walker = document.createTreeWalker(lineEl, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue) continue;
+      if (n.parentElement && n.parentElement.closest('.vfx-badge-pill, .vfx-fix-pill')) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(node => {
+      regex.lastIndex = 0;
+      const val = node.nodeValue;
+      if (!regex.test(val)) return;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      let m;
+      while ((m = regex.exec(val)) !== null) {
+        if (!m[0]) { regex.lastIndex++; continue; }
+        if (m.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+        const holder = document.createElement('span');
+        holder.innerHTML = makeHtml(esc(m[0]));
+        while (holder.firstChild) frag.appendChild(holder.firstChild);
+        lastIdx = m.index + m[0].length;
+      }
+      if (lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function applyVfxToLine(lineEl, rawText, lineKind = 'out') {
     if (!state.vfx.length) return false;
     let triggered = false;
+    let firstRule = null;
     let hasDrag = false;
     let dragSpan = null;
 
     state.vfx.forEach(rule => {
-      if (!rule.match) return;
-      if (!rawText.includes(rule.match)) return;
+      if (!ruleMatchesText(rule, rawText, lineKind)) return;
       triggered = true;
+      if (!firstRule) firstRule = rule;
 
       if (rule.type === 'spotlight') {
         const body = lineEl.closest('.term-body');
@@ -4317,24 +5724,42 @@
         return;
       }
 
-      const escapedMatch = esc(rule.match);
-      const regex = new RegExp(escapedMatch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
       const glow = rule.color + '88';
+      const mode = rule.mode || 'contains';
+
+      if (mode === 'line' || mode === 'not') {
+        const cls = 'vfx-' + rule.type;
+        const inner = lineEl.innerHTML;
+        if (rule.type === 'badge') {
+          const lbl = esc(rule.label || 'ALERT');
+          lineEl.innerHTML = `<span class="vfx-span vfx-box" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${inner}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>`;
+        } else if (rule.type === 'strike-fix') {
+          const lbl = esc(rule.label || 'PATCHED');
+          lineEl.innerHTML = `<span class="vfx-span vfx-strike-fix">${inner}</span><span class="vfx-fix-pill">→ ${lbl}</span>`;
+        } else {
+          lineEl.innerHTML = `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${inner}</span>`;
+          if (rule.type === 'drag-select') hasDrag = true;
+        }
+        return;
+      }
+
+      const regex = buildVfxRegex(rule);
+      if (!regex) return;
 
       if (rule.type === 'badge') {
         const lbl = esc(rule.label || 'ALERT');
-        lineEl.innerHTML = lineEl.innerHTML.replace(regex, m =>
-          `<span class="vfx-span vfx-box" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>`
+        wrapLineTextNodes(lineEl, regex, m =>
+          `<span class="vfx-span vfx-box" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>`
         );
       } else if (rule.type === 'strike-fix') {
         const lbl = esc(rule.label || 'PATCHED');
-        lineEl.innerHTML = lineEl.innerHTML.replace(regex, m =>
+        wrapLineTextNodes(lineEl, regex, m =>
           `<span class="vfx-span vfx-strike-fix">${m}</span><span class="vfx-fix-pill">→ ${lbl}</span>`
         );
       } else {
         const cls = 'vfx-' + rule.type;
-        lineEl.innerHTML = lineEl.innerHTML.replace(regex, m =>
-          `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span>`
+        wrapLineTextNodes(lineEl, regex, m =>
+          `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span>`
         );
         if (rule.type === 'drag-select') hasDrag = true;
       }
@@ -4346,7 +5771,6 @@
     }
 
     if (triggered) {
-      const firstRule = state.vfx.find(r => r.match && rawText.includes(r.match));
       if (firstRule) playVfxSfx(firstRule.type);
       if (state.vfxPunch) {
         const stg = $('videoStage');
@@ -4529,7 +5953,7 @@
         playKeySound('enter');
         triggerRecoil();
         line.innerHTML = promptHtml + syntaxColorLine(typed, true);
-        applyVfxToLine(line, typed);
+        applyVfxToLine(line, typed, 'cmd');
       } else if (blk.type === 'out') {
         const lines = (blk.text || '').split('\n');
         const speedMap = { instant: 0, fast: 45, line: 130, slow: 320 };
@@ -4628,7 +6052,7 @@
     line.className = 'term-line';
     line.innerHTML = getPromptHtml('main') + syntaxColorLine(cmd, true);
     body.appendChild(line);
-    applyVfxToLine(line, cmd);
+    applyVfxToLine(line, cmd, 'cmd');
     playKeySound('enter');
 
     let out = '';
@@ -4770,6 +6194,9 @@
   /* ==================== VFX LIST UI ==================== */
   function renderVfxList() {
     const wrap = $('vfxList');
+    const heading = $('vfxRulesHeading');
+    const activeCount = state.vfx.filter(r => r.enabled !== false).length;
+    if (heading) heading.textContent = `Active VFX Rules (${activeCount}/${state.vfx.length})`;
     wrap.innerHTML = '';
     if (!state.vfx.length) {
       wrap.innerHTML = `<div style="font-size:11px;color:var(--text-dim);text-align:center;padding:8px">No highlight rules yet.</div>`;
@@ -4788,33 +6215,70 @@
       ['cryo-frost','❄ Cryo Frost'], ['vector-lock','🎯 Vector Lock'], ['supernova-peak','✨ Peak Flare'],
       ['dna-helix','🧬 DNA Helix'],
       ['popout-3d','🚀 3D Pop-Out'], ['vr-portal','🌀 Spatial Portal'], ['eye-focus-iris','👁 Eye Iris Lock'],
-      ['holo-levitate','🛸 3D Levitate'], ['shockwave-pop','💥 Shockwave Pop'], ['stereo-anaglyph','🥽 Stereo 3D']
+      ['holo-levitate','🛸 3D Levitate'], ['shockwave-pop','💥 Shockwave Pop'], ['stereo-anaglyph','🥽 Stereo 3D'],
+      ['electric-arc','⚡ Electric Arc'], ['fire-burn','🔥 Plasma Fire'], ['heartbeat-pulse','💓 Heartbeat'],
+      ['neon-marquee','🚨 Neon Marquee'], ['sonar-ping','📡 Sonar Ping'], ['cinema-flare','🎬 Cinema Flare'],
+      ['hologram-scan','💠 Hologram Scan'], ['cyber-breach','☣ Cyber Breach'], ['liquid-chrome','🪞 Liquid Chrome'],
+      ['prism-beam','🌈 Prism Beam'], ['orbit-ring','🪐 Orbit Ring'], ['acid-melt','🧪 Acid Melt'],
+      ['aurora-wave','🌌 Aurora Wave'], ['tactical-crosshair','✚ Sniper Reticle'], ['vapor-grid','🕹 Vapor Grid'],
+      ['gold-trophy','🏆 Gold Shimmer'],
+      ['cyber-radar','🧭 Cyber Radar'], ['matrix-rain','🟩 Matrix Rain'], ['quantum-flux','⚛ Quantum Flux'],
+      ['magma-core','🌋 Magma Core'], ['ice-crystal','💎 Ice Crystal'], ['warp-speed','🌌 Warp Streak'],
+      ['bio-hazard','☢ Biohazard'], ['emerald-vault','🔐 Emerald Vault'], ['crimson-siren','🚨 Crimson Siren'],
+      ['platinum-chrome','⚡ Platinum Shine']
     ];
+    const modeOpts = [
+      ['contains','Exact'], ['ci','Case-Ins'], ['word','Word'],
+      ['starts','Starts'], ['ends','Ends'], ['regex','Regex'], ['line','Line'], ['not','Excl']
+    ];
+    const scopeOpts = [['all','All'], ['out','Out'], ['cmd','Cmd']];
     state.vfx.forEach((r, idx) => {
+      const enabled = r.enabled !== false;
+      const mode = r.mode || 'contains';
+      const scope = r.scope || 'all';
       const div = document.createElement('div');
-      div.className = 'vfx-item';
+      div.className = 'vfx-item' + (enabled ? '' : ' vfx-disabled');
       div.style.flexDirection = 'column';
       div.style.alignItems = 'stretch';
       div.style.gap = '6px';
       const opts = vfxTypes.map(([val, lbl]) => `<option value="${val}" ${r.type===val?'selected':''}>${lbl}</option>`).join('');
+      const mOpts = modeOpts.map(([val, lbl]) => `<option value="${val}" ${mode===val?'selected':''}>${lbl}</option>`).join('');
+      const sOpts = scopeOpts.map(([val, lbl]) => `<option value="${val}" ${scope===val?'selected':''}>${lbl}</option>`).join('');
       div.innerHTML = `
-        <div style="display:flex;align-items:center;gap:5px">
-          <input type="color" data-vf="color" value="${r.color}" style="width:24px;height:24px;padding:1px;border:none;background:transparent;cursor:pointer;flex-shrink:0" title="Effect Color">
-          <input type="text" data-vf="match" value="${esc(r.match)}" placeholder="Match text..." style="padding:4px 6px;font-size:11px;font-family:var(--font-mono)">
+        <div style="display:flex;align-items:center;gap:4px">
+          <input type="checkbox" data-vf-bool="enabled" ${enabled?'checked':''} title="Enable / Disable Rule" style="width:14px;height:14px;cursor:pointer;flex-shrink:0">
+          <input type="color" data-vf="color" value="${r.color}" style="width:22px;height:22px;padding:1px;border:none;background:transparent;cursor:pointer;flex-shrink:0" title="Effect Color">
+          <input type="text" data-vf="match" value="${esc(r.match)}" placeholder="Match text or regex..." style="padding:4px 6px;font-size:11px;font-family:var(--font-mono)">
+          <button class="mini-btn dup" title="Duplicate Rule">&#10697;</button>
           <button class="mini-btn del" title="Remove Rule">&times;</button>
         </div>
-        <div style="display:flex;gap:5px">
-          <select data-vf="type" style="padding:3px 5px;font-size:10px">${opts}</select>
-          <input type="text" data-vf="label" value="${esc(r.label || '')}" placeholder="Badge label" style="padding:3px 6px;font-size:10px;max-width:92px">
+        <div style="display:flex;gap:4px">
+          <select data-vf="type" style="padding:3px 4px;font-size:10px;flex:1.25">${opts}</select>
+          <select data-vf="mode" style="padding:3px 3px;font-size:10px;max-width:66px" title="Match Mode">${mOpts}</select>
+          <select data-vf="scope" style="padding:3px 3px;font-size:10px;max-width:48px" title="Scope (All / Output / Command)">${sOpts}</select>
+          <input type="text" data-vf="label" value="${esc(r.label || '')}" placeholder="Tag" style="padding:3px 4px;font-size:10px;max-width:52px">
         </div>
       `;
+      div.querySelectorAll('[data-vf-bool]').forEach(el => {
+        el.addEventListener('change', () => {
+          r[el.dataset.vfBool] = el.checked;
+          renderVfxList();
+          runPlayback();
+        });
+      });
       div.querySelectorAll('[data-vf]').forEach(el => {
         el.addEventListener('change', () => {
           r[el.dataset.vf] = el.value;
           runPlayback();
         });
       });
-      div.querySelector('button').addEventListener('click', () => {
+      div.querySelector('.dup').addEventListener('click', () => {
+        state.vfx.splice(idx + 1, 0, { ...r, id: uid() });
+        renderVfxList();
+        runPlayback();
+        showToast('Duplicated VFX rule.');
+      });
+      div.querySelector('.del').addEventListener('click', () => {
         state.vfx.splice(idx, 1);
         renderVfxList();
         runPlayback();
@@ -4832,6 +6296,8 @@
       user: t.user, host: t.host, dir: t.dir, title: t.title,
       root: t.root, split: t.split, customPrompt: '', motionMode: t.motionMode || 'static',
       introFx: t.introFx || 'zoom-blur', outroFx: t.outroFx || 'none',
+      soundProfile: t.soundProfile || state.soundProfile,
+      ambience: t.ambience || 'off',
       blocks: t.blocks.map(b => ({ ...b, id: uid() })),
       vfx: t.vfx.map(v => ({ ...v, id: uid() }))
     });
@@ -4906,7 +6372,7 @@
     });
   }
 
-  /* ==================== WEBM CANVAS RECORDER ==================== */
+  /* ==================== STUDIO MASTER 60FPS + AUDIO RECORDER ==================== */
   async function recordVideoWebM() {
     if (isRecording) return;
     if (typeof MediaRecorder === 'undefined') {
@@ -4919,120 +6385,524 @@
     btn.classList.add('recording');
     btn.innerHTML = '&#9632; Recording...';
 
-    const sizes = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [900, 900], '4:5': [864, 1080] };
-    const [W, H] = sizes[state.aspect] || [1280, 720];
+    const qualityMap = {
+      '1080p':  { label: '1080p HQ',      bps: 25000000, preferVp9: false, sizes: { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350] } },
+      '1440p':  { label: '1440p Studio',  bps: 45000000, preferVp9: false, sizes: { '16:9': [2560, 1440], '9:16': [1440, 2560], '1:1': [1440, 1440], '4:5': [1440, 1800] } },
+      '4k':     { label: '4K Master',     bps: 80000000, preferVp9: false, sizes: { '16:9': [3840, 2160], '9:16': [2160, 3840], '1:1': [2160, 2160], '4:5': [2160, 2700] } },
+      '4k-vp9': { label: '4K Ultra VP9',  bps: 100000000, preferVp9: true, sizes: { '16:9': [3840, 2160], '9:16': [2160, 3840], '1:1': [2160, 2160], '4:5': [2160, 2700] } }
+    };
+    const qCfg = qualityMap[state.exportQuality] || qualityMap['1080p'];
+    const [W, H] = qCfg.sizes[state.aspect] || [1920, 1080];
+    // Uniform scale anchored to shortest dimension so 9:16, 1:1, 4:5, and 16:9 stay equally razor-sharp
+    const scale = Math.min(W, H) / 1080;
+
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: false });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     const drawRoundRect = (c, x, y, w, h, r) => {
       c.beginPath();
       if (typeof c.roundRect === 'function') { c.roundRect(x, y, w, h, r); }
       else { c.rect(x, y, w, h); }
     };
-    let recorder, mime = '', ext = 'webm';
+
+    // Ensure 48kHz compressed Web Audio graph + silent keep-alive carrier so audio track never drops
+    ensureAudioGraph();
+    let keepAliveOsc = null, keepAliveGain = null;
     try {
-      const stream = canvas.captureStream(30);
-      const candidates = [
-        { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4' },
+      if (audioCtx && audioRecordDest) {
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        keepAliveOsc = audioCtx.createOscillator();
+        keepAliveGain = audioCtx.createGain();
+        keepAliveOsc.frequency.value = 20;
+        keepAliveGain.gain.value = 0.00001;
+        keepAliveOsc.connect(keepAliveGain);
+        keepAliveGain.connect(audioRecordDest);
+        keepAliveOsc.start();
+      }
+    } catch (_) {}
+
+    let recorder, mime = '', ext = 'webm', hasAudioTrack = false;
+    try {
+      const videoStream = canvas.captureStream(60);
+      const tracks = [...videoStream.getVideoTracks()];
+      if (audioRecordDest && audioRecordDest.stream) {
+        const aTracks = audioRecordDest.stream.getAudioTracks();
+        if (aTracks.length) {
+          tracks.push(...aTracks);
+          hasAudioTrack = true;
+        }
+      }
+      const combinedStream = new MediaStream(tracks);
+      const mp4First = [
+        { mime: 'video/mp4;codecs=avc1.640033,mp4a.40.2', ext: 'mp4' },
+        { mime: 'video/mp4;codecs=avc1.640028,mp4a.40.2', ext: 'mp4' },
+        { mime: 'video/mp4;codecs=avc1.4D4028,mp4a.40.2', ext: 'mp4' },
         { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
         { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+        { mime: 'video/webm;codecs=av01,opus', ext: 'webm' },
         { mime: 'video/webm;codecs=vp9', ext: 'webm' },
         { mime: 'video/webm', ext: 'webm' }
       ];
+      const vp9First = [
+        { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+        { mime: 'video/webm;codecs=av01,opus', ext: 'webm' },
+        { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+        ...mp4First
+      ];
+      const candidates = qCfg.preferVp9 ? vp9First : mp4First;
       const picked = candidates.find(c => MediaRecorder.isTypeSupported(c.mime)) || { mime: '', ext: 'webm' };
       mime = picked.mime;
       ext = picked.ext;
-      const recOpts = { videoBitsPerSecond: 5000000 };
+      const recOpts = { videoBitsPerSecond: qCfg.bps };
+      if (hasAudioTrack) recOpts.audioBitsPerSecond = 256000;
       if (mime) recOpts.mimeType = mime;
-      recorder = new MediaRecorder(stream, recOpts);
+      recorder = new MediaRecorder(combinedStream, recOpts);
     } catch (err) {
+      try { keepAliveOsc?.stop(); keepAliveOsc?.disconnect(); keepAliveGain?.disconnect(); } catch (_) {}
       isRecording = false;
       btn.classList.remove('recording');
       btn.innerHTML = '&#9679; Export MP4';
-      showToast('Direct recording unsupported on this mobile browser — use Stage Mode + screen recorder.');
+      showToast('Direct recording unsupported on this browser — use Stage Mode + screen recorder.');
       return;
     }
-    showToast(`Recording playback as ${ext.toUpperCase()}...`);
+
+    showToast(`Recording ${qCfg.label} 60fps ${ext.toUpperCase()}${hasAudioTrack ? ' + 256kbps Audio' : ''}...`);
     const chunks = [];
     recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
 
     const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
-    recorder.start();
+    recorder.start(1000);
 
     let animId = 0;
+    const startTs = performance.now();
     const prof = OS_PROFILES[state.os] || OS_PROFILES.kali;
-    const bgColors = {
-      'bg-mesh-cyber': ['#1e1b4b', '#0e7490'],
-      'bg-mesh-matrix': ['#064e3b', '#042f2e'],
-      'bg-mesh-sunset': ['#581c87', '#9f1239'],
-      'bg-mesh-ocean': ['#1e3a8a', '#0369a1'],
-      'bg-mesh-obsidian': ['#18181b', '#09090b'],
-      'bg-chroma-green': ['#00b140', '#00b140'],
-      'bg-chroma-blue': ['#0047bb', '#0047bb'],
-      'bg-transparent': ['#111827', '#111827']
+    const prof2 = OS_PROFILES[state.splitOs] || OS_PROFILES.ubuntu;
+    const isWin = state.os.startsWith('win');
+    const isPhone = ['samsung','pixel','iphone','linuxphone'].includes(state.device);
+    const bgPalettes = {
+      'bg-mesh-cyber':    ['#070b1a', '#1e1b4b', '#0e7490', 'rgba(99,102,241,0.38)', 'rgba(34,211,238,0.28)'],
+      'bg-mesh-matrix':   ['#02150f', '#064e3b', '#042f2e', 'rgba(16,185,129,0.32)', 'rgba(74,222,128,0.22)'],
+      'bg-mesh-sunset':   ['#1a0728', '#581c87', '#9f1239', 'rgba(244,63,94,0.34)',  'rgba(251,146,60,0.24)'],
+      'bg-mesh-ocean':    ['#051126', '#1e3a8a', '#0369a1', 'rgba(56,189,248,0.34)', 'rgba(99,102,241,0.26)'],
+      'bg-mesh-obsidian': ['#070709', '#18181b', '#09090b', 'rgba(148,163,184,0.14)','rgba(99,102,241,0.12)'],
+      'bg-chroma-green':  ['#00b140', '#00b140', '#00b140', 'rgba(0,0,0,0)',         'rgba(0,0,0,0)'],
+      'bg-chroma-blue':   ['#0047bb', '#0047bb', '#0047bb', 'rgba(0,0,0,0)',         'rgba(0,0,0,0)'],
+      'bg-transparent':   ['#090f1d', '#111827', '#090f1d', 'rgba(56,189,248,0.12)', 'rgba(0,0,0,0)']
     };
 
+    function extractTokens(lineEl, defaultColor) {
+      const tokens = [];
+      function walk(node, inheritColor, inheritBold, vfxInfo) {
+        if (node.nodeType === 3) {
+          const t = node.nodeValue || '';
+          if (t) tokens.push({ text: t, color: inheritColor, bold: inheritBold, vfx: vfxInfo });
+          return;
+        }
+        if (node.nodeType !== 1) return;
+        if (node.classList.contains('term-cursor')) {
+          tokens.push({ text: ' ', color: '#22d3ee', bold: true, cursor: true });
+          return;
+        }
+        const cs = window.getComputedStyle(node);
+        const col = cs.color || inheritColor;
+        const bold = (parseInt(cs.fontWeight, 10) || 400) >= 600 || inheritBold;
+        let nextVfx = vfxInfo;
+        if (node.classList.contains('vfx-span')) {
+          const vCol = node.dataset.vfxColor || cs.getPropertyValue('--vfx-color').trim() || '#22d3ee';
+          const vfxCls = Array.from(node.classList).find(c => c.startsWith('vfx-') && c !== 'vfx-span') || 'vfx-box';
+          nextVfx = { color: vCol, cls: vfxCls, redact: vfxCls === 'vfx-redact', pill: false };
+        } else if (node.classList.contains('vfx-badge-pill') || node.classList.contains('vfx-fix-pill')) {
+          const vCol = cs.getPropertyValue('--vfx-color').trim() || '#4ade80';
+          nextVfx = { color: vCol, cls: 'pill', redact: false, pill: true };
+        }
+        node.childNodes.forEach(ch => walk(ch, col, bold, nextVfx));
+      }
+      walk(lineEl, defaultColor, false, null);
+      return tokens;
+    }
+
+    function drawVfxBacking(bx, by, bw, bh, vfx, elapsed, pulse) {
+      ctx.save();
+      const rad = Math.round((vfx.pill ? 10 : 5) * scale);
+      if (vfx.redact) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.38)';
+        drawRoundRect(ctx, bx, by, bw, bh, rad);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.fillRect(bx + 4 * scale, by + bh * 0.45, Math.max(4, bw - 8 * scale), Math.max(2, 2.5 * scale));
+        ctx.restore();
+        return;
+      }
+
+      if (vfx.cls === 'vfx-underline') {
+        ctx.shadowColor = vfx.color;
+        ctx.shadowBlur = 10 * scale;
+        ctx.fillStyle = vfx.color;
+        ctx.fillRect(bx, by + bh - Math.round(3 * scale), bw, Math.max(2, Math.round(3 * scale)));
+        ctx.restore();
+        return;
+      }
+
+      if (vfx.cls === 'vfx-rainbow-cyber' || vfx.cls === 'vfx-prism-beam' || vfx.cls === 'vfx-aurora-wave') {
+        const shift = (elapsed * 90 * scale) % Math.max(1, bw);
+        const g = ctx.createLinearGradient(bx - shift, by, bx + bw + shift, by);
+        g.addColorStop(0, 'rgba(244,63,94,0.42)');
+        g.addColorStop(0.33, 'rgba(34,211,238,0.45)');
+        g.addColorStop(0.66, 'rgba(168,85,247,0.45)');
+        g.addColorStop(1, 'rgba(16,185,129,0.42)');
+        ctx.fillStyle = g;
+      } else if (vfx.cls === 'vfx-fire-burn' || vfx.cls === 'vfx-thermal-heat') {
+        const g = ctx.createLinearGradient(bx, by, bx, by + bh);
+        g.addColorStop(0, 'rgba(250,204,21,0.34)');
+        g.addColorStop(1, 'rgba(220,38,38,0.55)');
+        ctx.fillStyle = g;
+      } else if (vfx.cls === 'vfx-gold-trophy') {
+        const g = ctx.createLinearGradient(bx, by, bx + bw, by);
+        g.addColorStop(0, 'rgba(161,98,7,0.5)');
+        g.addColorStop(0.5, 'rgba(253,224,71,0.62)');
+        g.addColorStop(1, 'rgba(202,138,4,0.5)');
+        ctx.fillStyle = g;
+      } else {
+        ctx.fillStyle = vfx.pill ? vfx.color : (vfx.color + '38');
+      }
+
+      ctx.shadowColor = vfx.color;
+      ctx.shadowBlur = (12 + pulse * 10) * scale;
+      drawRoundRect(ctx, bx, by, bw, bh, rad);
+      ctx.fill();
+
+      ctx.lineWidth = Math.max(1.5, 1.8 * scale);
+      ctx.strokeStyle = vfx.color;
+      if (vfx.cls === 'vfx-neon-marquee' || vfx.cls === 'vfx-orbit-ring') {
+        ctx.setLineDash([6 * scale, 4 * scale]);
+        ctx.lineDashOffset = -elapsed * 32 * scale;
+      }
+      ctx.stroke();
+
+      // Sonar / shockwave expanding ripple ring
+      if (vfx.cls === 'vfx-sonar-ping' || vfx.cls === 'vfx-shockwave-pop' || vfx.cls === 'vfx-heartbeat-pulse') {
+        const rProg = (elapsed * 0.9) % 1;
+        const exp = rProg * 14 * scale;
+        ctx.setLineDash([]);
+        ctx.globalAlpha = (1 - rProg) * 0.7;
+        ctx.lineWidth = Math.max(1.2, 1.6 * scale);
+        drawRoundRect(ctx, bx - exp, by - exp * 0.6, bw + exp * 2, bh + exp * 1.2, rad + exp * 0.4);
+        ctx.stroke();
+      }
+
+      // Cinema anamorphic horizontal lens flare streak
+      if (vfx.cls === 'vfx-cinema-flare' || vfx.cls === 'vfx-laser-scan') {
+        const sweepX = bx + ((elapsed * 140 * scale) % (bw + 40 * scale)) - 20 * scale;
+        const fg = ctx.createLinearGradient(sweepX - 24 * scale, by, sweepX + 24 * scale, by);
+        fg.addColorStop(0, 'rgba(255,255,255,0)');
+        fg.addColorStop(0.5, 'rgba(255,255,255,0.65)');
+        fg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = fg;
+        ctx.fillRect(bx, by, bw, bh);
+      }
+      ctx.restore();
+    }
+
+    function renderPane(bodyEl, paneX, paneY, paneW, paneH, paneProf, fSize, lHeight, elapsed, pulse) {
+      const lines = Array.from(bodyEl.querySelectorAll('.term-line'));
+      const padLeft = Math.round(26 * scale);
+      const maxX = paneX + paneW - padLeft;
+
+      // Pre-wrap lines so long outputs never clip awkwardly
+      const visualRows = [];
+      lines.forEach(el => {
+        const isDimmed = bodyEl.classList.contains('has-spotlight') && !el.classList.contains('vfx-spotlight-target');
+        const isSpot = el.classList.contains('vfx-spotlight-target');
+        const tokens = extractTokens(el, paneProf.fg);
+        let rowTokens = [];
+        let curW = 0;
+        const availW = maxX - (paneX + padLeft);
+
+        tokens.forEach(tok => {
+          ctx.font = `${tok.bold ? '700' : '500'} ${fSize}px "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace`;
+          const tokW = tok.cursor ? Math.round(fSize * 0.62) : ctx.measureText(tok.text).width;
+          if (curW + tokW > availW && rowTokens.length > 0 && !tok.cursor) {
+            visualRows.push({ tokens: rowTokens, isDimmed, isSpot });
+            rowTokens = [tok];
+            curW = tokW;
+          } else {
+            rowTokens.push(tok);
+            curW += tokW;
+          }
+        });
+        visualRows.push({ tokens: rowTokens, isDimmed, isSpot });
+      });
+
+      const maxVisible = Math.max(1, Math.floor((paneH - Math.round(28 * scale)) / lHeight));
+      const visible = visualRows.slice(-maxVisible);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(paneX, paneY, paneW, paneH);
+      ctx.clip();
+
+      visible.forEach((row, idx) => {
+        const y = Math.round(paneY + 34 * scale + idx * lHeight);
+        ctx.globalAlpha = row.isDimmed ? 0.26 : 1;
+
+        if (row.isSpot) {
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
+          drawRoundRect(ctx, Math.round(paneX + 12 * scale), Math.round(y - fSize * 0.94), Math.round(paneW - 24 * scale), Math.round(lHeight * 0.94), Math.round(6 * scale));
+          ctx.fill();
+        }
+
+        let curX = paneX + padLeft;
+        row.tokens.forEach(tok => {
+          if (curX >= maxX) return;
+          ctx.font = `${tok.bold ? '700' : '500'} ${fSize}px "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, monospace`;
+          const textW = tok.cursor ? Math.round(fSize * 0.62) : ctx.measureText(tok.text).width;
+
+          if (tok.cursor) {
+            if (Math.floor((performance.now() - startTs) / 460) % 2 === 0) {
+              ctx.fillStyle = '#22d3ee';
+              ctx.fillRect(Math.round(curX), Math.round(y - fSize * 0.86), Math.round(textW), Math.round(fSize * 1.06));
+            }
+            curX += textW;
+            return;
+          }
+
+          if (tok.vfx) {
+            const padV = Math.round(6 * scale);
+            const bx = Math.round(curX - padV * 0.5);
+            const by = Math.round(y - fSize * 0.94);
+            const bw = Math.round(textW + padV);
+            const bh = Math.round(fSize * 1.28);
+            drawVfxBacking(bx, by, bw, bh, tok.vfx, elapsed, pulse);
+            if (tok.vfx.redact) {
+              curX += textW + Math.round(3 * scale);
+              return;
+            }
+            ctx.fillStyle = tok.vfx.pill ? '#050812' : '#ffffff';
+          } else {
+            ctx.fillStyle = tok.color || paneProf.fg;
+          }
+
+          ctx.fillText(tok.text, Math.round(curX), y);
+          curX += textW;
+        });
+      });
+      ctx.restore();
+    }
+
     function drawFrame() {
-      const [c1, c2] = bgColors[state.bg] || ['#0f172a', '#1e1b4b'];
+      const elapsed = (performance.now() - startTs) / 1000;
+      const pulse = 0.5 + 0.5 * Math.sin(elapsed * 5.2);
+      const pal = bgPalettes[state.bg] || bgPalettes['bg-mesh-cyber'];
+
+      // 1. Studio Multi-Layer Mesh Gradient Background
       const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+      grad.addColorStop(0, pal[0]);
+      grad.addColorStop(0.52, pal[1]);
+      grad.addColorStop(1, pal[2]);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Terminal box
-      const padX = Math.round(W * 0.08), padY = Math.round(H * 0.09);
-      const tw = W - padX * 2, th = H - padY * 2;
-      ctx.fillStyle = prof.bg;
-      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-      ctx.lineWidth = 2;
-      drawRoundRect(ctx, padX, padY, tw, th, 16);
-      ctx.fill(); ctx.stroke();
+      if (pal[3] !== 'rgba(0,0,0,0)') {
+        const orb1X = W * (0.2 + 0.04 * Math.sin(elapsed * 0.5));
+        const orb1Y = H * (0.22 + 0.04 * Math.cos(elapsed * 0.4));
+        const rg1 = ctx.createRadialGradient(orb1X, orb1Y, 0, orb1X, orb1Y, Math.max(W, H) * 0.55);
+        rg1.addColorStop(0, pal[3]); rg1.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg1; ctx.fillRect(0, 0, W, H);
 
-      // Chrome bar
+        const orb2X = W * (0.82 - 0.04 * Math.cos(elapsed * 0.45));
+        const orb2Y = H * (0.78 - 0.04 * Math.sin(elapsed * 0.35));
+        const rg2 = ctx.createRadialGradient(orb2X, orb2Y, 0, orb2X, orb2Y, Math.max(W, H) * 0.52);
+        rg2.addColorStop(0, pal[4]); rg2.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+      }
+
+      // 2. Crisp Studio Cyber Grid
+      if (state.showGrid && !state.bg.startsWith('bg-chroma')) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+        ctx.lineWidth = Math.max(1, Math.round(scale));
+        const step = Math.round(52 * scale);
+        ctx.beginPath();
+        for (let gx = 0; gx < W; gx += step) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); }
+        for (let gy = 0; gy < H; gy += step) { ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); }
+        ctx.stroke();
+      }
+
+      // 3. Subtle Cinematic Floating / Dolly Camera Motion (keeps text razor-sharp)
+      ctx.save();
+      if (state.motionMode !== 'static' || state.floating) {
+        const floatY = Math.sin(elapsed * 1.4 * state.camSpeed) * 7 * scale;
+        const zoomF = 1 + 0.014 * Math.sin(elapsed * 0.9 * state.camSpeed);
+        ctx.translate(W / 2, H / 2 + floatY);
+        ctx.scale(zoomF, zoomF);
+        ctx.translate(-W / 2, -H / 2);
+      }
+
+      // 4. Terminal Window / Mobile Frame Geometry
+      const padX = isPhone ? Math.round(W * (W > H ? 0.24 : 0.08)) : Math.round(W * 0.055);
+      const padY = Math.round(H * 0.065);
+      const tw = W - padX * 2, th = H - padY * 2;
+      const radius = Math.round((isPhone ? 34 : 18) * scale);
+      const chromeH = Math.round((isPhone ? 60 : 54) * scale);
+
+      // Deep realistic studio drop shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+      ctx.shadowBlur = Math.round(64 * scale);
+      ctx.shadowOffsetY = Math.round(24 * scale);
+      ctx.fillStyle = prof.bg;
+      drawRoundRect(ctx, padX, padY, tw, th, radius);
+      ctx.fill();
+      ctx.restore();
+
+      // Crisp outer bezel border
+      ctx.strokeStyle = isPhone ? 'rgba(203,213,225,0.34)' : 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = Math.max(1.5, Math.round((isPhone ? 5 : 2) * scale));
+      drawRoundRect(ctx, padX, padY, tw, th, radius);
+      ctx.stroke();
+
+      // 5. OS-Accurate Window Chrome Bar
       ctx.fillStyle = prof.chromeBg;
-      drawRoundRect(ctx, padX, padY, tw, 44, [16, 16, 0, 0]);
+      drawRoundRect(ctx, padX, padY, tw, chromeH, [radius, radius, 0, 0]);
       ctx.fill();
 
-      // Traffic lights / title
-      ['#ff5f56','#ffbd2e','#27c93f'].forEach((col, i) => {
-        ctx.fillStyle = col;
-        ctx.beginPath(); ctx.arc(padX + 24 + i * 22, padY + 22, 7, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '600 16px Inter, sans-serif';
-      ctx.fillText(state.title || prof.name, padX + 98, padY + 27);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = Math.max(1, scale);
+      ctx.beginPath();
+      ctx.moveTo(padX, padY + chromeH);
+      ctx.lineTo(padX + tw, padY + chromeH);
+      ctx.stroke();
 
-      // Render lines from DOM
-      const lines = Array.from($('termBodyMain').querySelectorAll('.term-line'));
-      const fSize = Math.round(state.fontSize * 1.45);
-      const lHeight = Math.round(fSize * 1.55);
-      ctx.font = `${fSize}px monospace`;
-      const maxVisible = Math.floor((th - 80) / lHeight);
-      const visible = lines.slice(-maxVisible);
+      if (isPhone) {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `700 ${Math.round(18 * scale)}px Inter, system-ui, sans-serif`;
+        ctx.fillText(state.clock || '09:41', padX + Math.round(28 * scale), padY + Math.round(chromeH * 0.62));
+        // Dynamic Island / Camera pill
+        ctx.fillStyle = '#05070c';
+        drawRoundRect(ctx, padX + Math.round(tw / 2 - 44 * scale), padY + Math.round(16 * scale), Math.round(88 * scale), Math.round(24 * scale), Math.round(12 * scale));
+        ctx.fill();
+        const netStr = state.net || '5G';
+        const batStr = `${state.battery || 87}%`;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.font = `600 ${Math.round(16 * scale)}px Inter, system-ui, sans-serif`;
+        let rightCursor = padX + tw - Math.round(26 * scale);
+        const batW = ctx.measureText(batStr).width;
+        rightCursor -= batW;
+        ctx.fillText(batStr, Math.round(rightCursor), Math.round(padY + chromeH * 0.62));
+        rightCursor -= Math.round(14 * scale);
 
-      visible.forEach((el, idx) => {
-        const y = padY + 76 + idx * lHeight;
-        const txt = el.textContent || '';
-        // Highlight bar if matched
-        const matchedRule = state.vfx.find(r => r.match && txt.includes(r.match));
-        if (matchedRule) {
-          ctx.fillStyle = matchedRule.color + '33';
-          ctx.fillRect(padX + 18, y - fSize + 2, tw - 36, lHeight - 2);
+        if (netStr.includes('Wi-Fi')) {
+          const wx = Math.round(rightCursor - 10 * scale);
+          const wy = Math.round(padY + chromeH * 0.62);
+          ctx.lineWidth = Math.max(1.6, 2 * scale);
+          [11, 7.2, 3.8].forEach(rad => {
+            ctx.beginPath();
+            ctx.arc(wx, wy, rad * scale, Math.PI * 1.22, Math.PI * 1.78);
+            ctx.stroke();
+          });
+          ctx.beginPath();
+          ctx.arc(wx, wy, 1.8 * scale, 0, Math.PI * 2);
+          ctx.fill();
+          rightCursor -= Math.round(28 * scale);
         }
-        ctx.fillStyle = matchedRule ? matchedRule.color : prof.fg;
-        ctx.fillText(txt.slice(0, Math.floor((tw - 48) / (fSize * 0.6))), padX + 24, y);
-      });
+        if (netStr.includes('5G') || netStr.includes('LTE')) {
+          const lbl = netStr.includes('5G') ? '5G' : 'LTE';
+          const lw = ctx.measureText(lbl).width;
+          rightCursor -= lw;
+          ctx.fillText(lbl, Math.round(rightCursor), Math.round(padY + chromeH * 0.62));
+          rightCursor -= Math.round(22 * scale);
+          for (let b = 0; b < 4; b++) {
+            const bh = Math.round((5 + b * 3) * scale);
+            ctx.fillRect(Math.round(rightCursor + b * 4.5 * scale), Math.round(padY + chromeH * 0.62 - bh), Math.round(3 * scale), bh);
+          }
+        }
+      } else if (isWin) {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `600 ${Math.round(19 * scale)}px Inter, system-ui, sans-serif`;
+        ctx.fillText(state.title || prof.name, padX + Math.round(24 * scale), padY + Math.round(chromeH * 0.63));
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = `500 ${Math.round(18 * scale)}px Inter, system-ui, sans-serif`;
+        ctx.fillText('—    □    ✕', padX + tw - Math.round(118 * scale), padY + Math.round(chromeH * 0.62));
+      } else {
+        ['#ff5f56','#ffbd2e','#27c93f'].forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(Math.round(padX + (28 + i * 26) * scale), Math.round(padY + chromeH / 2), Math.round(8 * scale), 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `600 ${Math.round(19 * scale)}px Inter, system-ui, sans-serif`;
+        ctx.fillText(state.title || prof.name, Math.round(padX + 114 * scale), Math.round(padY + chromeH * 0.63));
+      }
+
+      // 6. Crisp Terminal Text Panes (Single or Split-Pane)
+      const fSize = Math.round(Math.max(16, state.fontSize * 1.9) * scale);
+      const lHeight = Math.round(fSize * 1.56);
+      const bodyY = padY + chromeH + Math.round(8 * scale);
+      const bodyH = th - chromeH - Math.round(18 * scale);
+
+      if (state.split) {
+        const halfW = Math.floor(tw / 2);
+        renderPane($('termBodyMain'), padX, bodyY, halfW - 1, bodyH, prof, fSize, lHeight, elapsed, pulse);
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillRect(padX + halfW - 1, bodyY, Math.max(2, Math.round(2 * scale)), bodyH);
+        renderPane($('termBodySecond'), padX + halfW + 2, bodyY, tw - halfW - 2, bodyH, prof2, fSize, lHeight, elapsed, pulse);
+      } else {
+        renderPane($('termBodyMain'), padX, bodyY, tw, bodyH, prof, fSize, lHeight, elapsed, pulse);
+      }
+
+      // 7. Subtle Glass Glare Overlay
+      if (state.glare) {
+        ctx.save();
+        drawRoundRect(ctx, padX, padY, tw, th, radius);
+        ctx.clip();
+        const glareGrad = ctx.createLinearGradient(padX, padY, padX + tw * 0.65, padY + th * 0.55);
+        glareGrad.addColorStop(0, 'rgba(255,255,255,0.075)');
+        glareGrad.addColorStop(0.45, 'rgba(255,255,255,0.015)');
+        glareGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glareGrad;
+        ctx.fillRect(padX, padY, tw, th);
+        ctx.restore();
+      }
+
+      // 8. Optional CRT Scanlines
+      if (state.scanlines) {
+        ctx.save();
+        drawRoundRect(ctx, padX, padY + chromeH, tw, th - chromeH, [0, 0, radius, radius]);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        const slStep = Math.max(3, Math.round(4 * scale));
+        for (let sy = padY + chromeH; sy < padY + th; sy += slStep) {
+          ctx.fillRect(padX, sy, tw, Math.max(1, Math.round(scale)));
+        }
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      // 9. Cinematic Vignette
+      if (state.vignette && !state.bg.startsWith('bg-chroma')) {
+        const vig = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.36, W / 2, H / 2, Math.max(W, H) * 0.74);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.44)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+      }
 
       if (isRecording) animId = requestAnimationFrame(drawFrame);
     }
 
     drawFrame();
     await runPlayback();
-    await new Promise(r => setTimeout(r, 600));
+    await new Promise(r => setTimeout(r, 750));
 
     isRecording = false;
     cancelAnimationFrame(animId);
+    try { keepAliveOsc?.stop(); keepAliveOsc?.disconnect(); keepAliveGain?.disconnect(); } catch (_) {}
     recorder.stop();
     await donePromise;
 
@@ -5040,13 +6910,13 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `termstudio-${state.os}-${state.aspect.replace(':','x')}.${ext}`;
+    a.download = `termstudio-${state.os}-${state.exportQuality}-${state.aspect.replace(':','x')}.${ext}`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 
     btn.classList.remove('recording');
     btn.innerHTML = '&#9679; Export MP4';
-    showToast(ext === 'mp4' ? 'Video exported as MP4!' : 'Exported as WebM (your browser does not support native MP4 MediaRecorder).');
+    showToast(`Exported ${qCfg.label} 60fps ${ext.toUpperCase()}${hasAudioTrack ? ' with 256kbps audio!' : '!'}`);
   }
 
   /* ==================== EVENT WIRING ==================== */
@@ -5186,14 +7056,28 @@
       syncControlsFromState(); applyVisuals();
     });
 
+    // Export Quality Selector
+    $('selExportQuality').addEventListener('change', e => {
+      state.exportQuality = e.target.value;
+      showToast(`Export quality set to ${state.exportQuality.toUpperCase()} @ 60fps`);
+    });
+
     // VFX Rules
     $('btnAddVfx').addEventListener('click', () => {
       const match = $('vfxMatch').value.trim();
-      if (!match) { showToast('Enter target text to highlight.'); return; }
+      if (!match) { showToast('Enter target text or regex to highlight.'); return; }
+      const mode = $('vfxMode').value || 'contains';
+      if (mode === 'regex') {
+        try { new RegExp(match, 'gi'); } catch (_) { showToast('Invalid regex pattern.'); return; }
+      }
+      const scope = $('vfxScope').value || 'all';
       state.vfx.push({
         id: uid(),
         match,
         type: $('vfxType').value,
+        mode,
+        scope,
+        enabled: true,
         color: $('vfxColor').value,
         label: $('vfxLabel').value.trim()
       });
@@ -5201,12 +7085,48 @@
       $('vfxLabel').value = '';
       renderVfxList();
       runPlayback();
-      showToast(`Added ${$('vfxType').value} VFX for "${match}"`);
+      showToast(`Added ${$('vfxType').value} (${mode}/${scope}) VFX for "${match}"`);
+    });
+    $('btnToggleAllVfx').addEventListener('click', () => {
+      if (!state.vfx.length) return;
+      const anyOff = state.vfx.some(r => r.enabled === false);
+      state.vfx.forEach(r => { r.enabled = anyOff; });
+      renderVfxList();
+      runPlayback();
+      showToast(anyOff ? 'Enabled all VFX rules.' : 'Paused all VFX rules.');
     });
     $('btnClearVfx').addEventListener('click', () => {
       state.vfx = [];
       renderVfxList();
       runPlayback();
+    });
+
+    // 10 Smart Active VFX Rule Packs
+    const SMART_VFX_PACKS = {
+      ip:      { match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'sonar-ping', mode: 'regex', scope: 'all', color: '#22d3ee', label: 'IP' },
+      err:     { match: '(error|fail|denied|timeout|critical|refused|unreachable)', type: 'electric-arc', mode: 'regex', scope: 'out', color: '#fb7185', label: 'ERR' },
+      ok:      { match: '(ok|success|active|connected|open|passed|200|established)', type: 'cinema-flare', mode: 'regex', scope: 'out', color: '#4ade80', label: 'OK' },
+      secret:  { match: '(sk-[a-zA-Z0-9_-]+|Bearer\\s+\\S+|password[=:]\\s*\\S+|token[=:]\\s*\\S+)', type: 'redact', mode: 'regex', scope: 'all', color: '#c084fc', label: 'SECRET' },
+      ports:   { match: '\\b(?:port\\s*)?(?:22|53|80|443|3000|3306|5432|6379|8080|8443)\\b', type: 'tactical-crosshair', mode: 'regex', scope: 'out', color: '#facc15', label: 'PORT' },
+      urls:    { match: 'https?://[^\\s\'"]+', type: 'aurora-wave', mode: 'regex', scope: 'all', color: '#38bdf8', label: 'URL' },
+      latency: { match: '\\b\\d+(?:\\.\\d+)?\\s*(?:ms|us|µs|Gbps|Mbps|MB/s)\\b', type: 'liquid-chrome', mode: 'regex', scope: 'out', color: '#22d3ee', label: 'PERF' },
+      mac:     { match: '\\b(?:[0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}\\b', type: 'hologram-scan', mode: 'regex', scope: 'out', color: '#c084fc', label: 'MAC' },
+      warn:    { match: '(warn|warning|deprecated|retry|slow|high|alert)', type: 'cyber-breach', mode: 'regex', scope: 'out', color: '#f59e0b', label: 'WARN' },
+      pct:     { match: '\\b\\d+(?:\\.\\d+)?%', type: 'gold-trophy', mode: 'regex', scope: 'out', color: '#facc15', label: 'KPI' },
+      hex:     { match: '(\\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\b|\\b0x[0-9a-fA-F]{4,}\\b)', type: 'ice-crystal', mode: 'regex', scope: 'out', color: '#38bdf8', label: 'HEX' },
+      k8s:     { match: '(docker|k8s|pod|container|helm|kubelet|etcd|envoy|istio)', type: 'emerald-vault', mode: 'regex', scope: 'all', color: '#4ade80', label: 'K8S' },
+      crit:    { match: '(panic|fatal|oom|segfault|breach|exploit|cve-\\d{4}-\\d+)', type: 'crimson-siren', mode: 'regex', scope: 'out', color: '#fb7185', label: 'CRIT' },
+      ai:      { match: '(h200|b200|nvl72|cuda|tensor|tflops|pflops|fp8|fp4|llm|rlhf)', type: 'quantum-flux', mode: 'regex', scope: 'all', color: '#c084fc', label: 'AI' }
+    };
+    $('vfxPackBar').querySelectorAll('.vfx-pack-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = SMART_VFX_PACKS[btn.dataset.pack];
+        if (!preset) return;
+        state.vfx.push({ id: uid(), enabled: true, ...preset });
+        renderVfxList();
+        runPlayback();
+        showToast(`Added Smart Rule Pack: ${btn.textContent.trim()}`);
+      });
     });
 
     // Interactive Text Selection inside Terminal
@@ -5303,7 +7223,17 @@
       ['data-stream','📊 Data Stream'], ['lidar-sweep','🤖 LiDAR Sweep'], ['thermal-heat','🔥 Thermal Heat'],
       ['cryo-frost','❄ Cryo Frost'], ['vector-lock','🎯 Vector Lock'], ['supernova-peak','✨ Peak Flare'], ['dna-helix','🧬 DNA Helix'],
       ['popout-3d','🚀 3D Pop-Out'], ['vr-portal','🌀 Spatial Portal'], ['eye-focus-iris','👁 Eye Iris Lock'],
-      ['holo-levitate','🛸 3D Levitate'], ['shockwave-pop','💥 Shockwave Pop'], ['stereo-anaglyph','🥽 Stereo 3D']
+      ['holo-levitate','🛸 3D Levitate'], ['shockwave-pop','💥 Shockwave Pop'], ['stereo-anaglyph','🥽 Stereo 3D'],
+      ['electric-arc','⚡ Electric Arc'], ['fire-burn','🔥 Plasma Fire'], ['heartbeat-pulse','💓 Heartbeat'],
+      ['neon-marquee','🚨 Neon Marquee'], ['sonar-ping','📡 Sonar Ping'], ['cinema-flare','🎬 Cinema Flare'],
+      ['hologram-scan','💠 Hologram Scan'], ['cyber-breach','☣ Cyber Breach'], ['liquid-chrome','🪞 Liquid Chrome'],
+      ['prism-beam','🌈 Prism Beam'], ['orbit-ring','🪐 Orbit Ring'], ['acid-melt','🧪 Acid Melt'],
+      ['aurora-wave','🌌 Aurora Wave'], ['tactical-crosshair','✚ Sniper Reticle'], ['vapor-grid','🕹 Vapor Grid'],
+      ['gold-trophy','🏆 Gold Shimmer'],
+      ['cyber-radar','🧭 Cyber Radar'], ['matrix-rain','🟩 Matrix Rain'], ['quantum-flux','⚛ Quantum Flux'],
+      ['magma-core','🌋 Magma Core'], ['ice-crystal','💎 Ice Crystal'], ['warp-speed','🌌 Warp Streak'],
+      ['bio-hazard','☢ Biohazard'], ['emerald-vault','🔐 Emerald Vault'], ['crimson-siren','🚨 Crimson Siren'],
+      ['platinum-chrome','⚡ Platinum Shine']
     ];
 
     const renderMultiPairs = () => {
@@ -5620,7 +7550,36 @@
       { key: 'net_win_netsh_show', num: 68, tier: 'networking', title: 'Windows netsh (net show) Wi-Fi 7', sub: 'PowerShell 7 • Win11 • 16:9 • Vertigo Zoom' },
       { key: 'net_mobile_termux_ip', num: 69, tier: 'networking', title: 'Samsung Ultra — Termux ifconfig/ip/ping', sub: 'Termux • Galaxy Ultra • 9:16 • Portal + Orbit' },
       { key: 'net_iphone_trace_dns', num: 70, tier: 'networking', title: 'iPhone Pro — nslookup, traceroute & arp', sub: 'iOS Blink • iPhone Pro • 9:16 • Zero-Gravity' },
-      { key: 'net_linuxphone_eth_link', num: 71, tier: 'networking', title: 'PinePhone — ip link, eth0 & ip neigh', sub: 'Phosh Root • Linux Phone • 9:16 • Barrel 3D' }
+      { key: 'net_linuxphone_eth_link', num: 71, tier: 'networking', title: 'PinePhone — ip link, eth0 & ip neigh', sub: 'Phosh Root • Linux Phone • 9:16 • Barrel 3D' },
+      { key: 'vfx_soc_intrusion', num: 72, tier: 'vfxpro', title: 'SOC Live Intrusion Response (6 Rules)', sub: 'Kali Root • 16:9 • Sonar + Breach + Arc + Redact' },
+      { key: 'vfx_k8s_zero_downtime', num: 73, tier: 'vfxpro', title: 'K8s Zero-Downtime Canary Rollout', sub: 'macOS Zsh • MacBook • 16:9 • Aurora + Chrome + Gold' },
+      { key: 'vfx_gpu_cluster_burn', num: 74, tier: 'vfxpro', title: '8x H200 GPU Cluster Thermal Stress', sub: 'Arch • Monitor • 16:9 • Fire + Arc + Prism + Holo' },
+      { key: 'vfx_redteam_secrets_audit', num: 75, tier: 'vfxpro', title: 'CI/CD Secret Leak & Auto-Redact Audit', sub: 'Ubuntu • Monitor • 16:9 • Redact + Acid + Strike-Fix' },
+      { key: 'vfx_split_ddos_mitigation', num: 76, tier: 'vfxpro', title: 'Live DDoS Edge Shield (Split-Pane)', sub: 'Kali + Ubuntu Split • 16:9 • 6 Active Regex Rules' },
+      { key: 'vfx_win_defender_forensics', num: 77, tier: 'vfxpro', title: 'Win11 Threat Hunt & Registry Lock', sub: 'PowerShell 7 • Win11 • 16:9 • Holo + Breach + Vapor' },
+      { key: 'vfx_mobile_5g_netops', num: 78, tier: 'vfxpro', title: 'Samsung Ultra — 5G Edge Telemetry', sub: 'Termux • Galaxy Ultra • 9:16 • 5 Active Regex VFX' },
+      { key: 'vfx_iphone_api_bench', num: 79, tier: 'vfxpro', title: 'iPhone Pro — Edge API Load Bench', sub: 'iOS Blink • iPhone Pro • 9:16 • Aurora + Prism + Gold' },
+      { key: 'vfx_quantum_synth_lab', num: 80, tier: 'vfxpro', title: 'Quantum Neural Circuit Compiler', sub: 'Ubuntu • Frameless • 16:9 • Vapor + Orbit + Marquee' },
+      { key: 'cam_aud_ai_voice_clone', num: 81, tier: 'cinematic', title: 'Neural Audio DSP Pipeline', sub: 'macOS • MacBook • 16:9 • Orbit 3D + Lo-Fi Vinyl' },
+      { key: 'cam_aud_cyber_heist_split', num: 82, tier: 'cinematic', title: 'Red-Team Exploit & SIEM (Split)', sub: 'Kali + Ubuntu • 16:9 • Dutch + Synthwave Bass' },
+      { key: 'cam_aud_orbital_satcom', num: 83, tier: 'cinematic', title: 'LEO Satellite Ground Telemetry', sub: 'Ubuntu • Monitor • 16:9 • Zero-G + Space Bed' },
+      { key: 'cam_aud_gpu_supercluster', num: 84, tier: 'cinematic', title: 'Blackwell NVL72 Cluster Burn', sub: 'Arch • Monitor • 16:9 • Isometric + GPU Cooling' },
+      { key: 'cam_aud_quantum_cryo', num: 85, tier: 'cinematic', title: '10mK Cryo Dilution Qubit Lab', sub: 'Ubuntu • Frameless • 16:9 • Barrel + Quantum Bed' },
+      { key: 'cam_aud_retro_mainframe', num: 86, tier: 'cinematic', title: '1984 Mainframe Kernel Audit', sub: 'Win CMD • Win11 • 16:9 • CRT + Typewriter Audio' },
+      { key: 'cam_aud_synth_shader_gpu', num: 87, tier: 'cinematic', title: 'Vulkan Path-Trace Shader Build', sub: 'Arch • MacBook • 16:9 • Whip Pan + Synthwave' },
+      { key: 'cam_aud_samsung_5g_drone', num: 88, tier: 'cinematic', title: 'Samsung Ultra — Autonomous Drone', sub: 'Termux • Galaxy Ultra • 9:16 • Pendulum + Sci-Fi HUD' },
+      { key: 'cam_aud_iphone_fintech', num: 89, tier: 'cinematic', title: 'iPhone Pro — Sub-ms HFT Engine', sub: 'iOS Blink • iPhone Pro • 9:16 • Vertigo + Holy Panda' },
+      { key: 'cam_aud_pinephone_mesh', num: 90, tier: 'cinematic', title: 'PinePhone — LoRa & WireGuard VPN', sub: 'Linux Phone • 9:16 • Dolly + Topre + Rain Bed' },
+      { key: 'master_zero_trust_mesh', num: 91, tier: 'master', title: 'Zero-Trust Cloud Mesh Rollout (6 Cmds)', sub: 'macOS • MacBook • 16:9 • Orbit + Neural Bed' },
+      { key: 'master_full_pentest_chain', num: 92, tier: 'master', title: 'Full Red-Team Kill Chain (7 Cmds Split)', sub: 'Kali + Ubuntu • 16:9 • Dutch + Cyberpunk Rain' },
+      { key: 'master_llm_rlhf_training', num: 93, tier: 'master', title: 'Frontier 70B LLM RLHF Pipeline (6 Cmds)', sub: 'Arch • Monitor • 16:9 • Isometric + Sub-Thump' },
+      { key: 'master_global_bgp_failover', num: 94, tier: 'master', title: 'Global BGP Anycast Failover (6 Cmds)', sub: 'Ubuntu • Monitor • 16:9 • Dolly + Sub-Ocean' },
+      { key: 'master_win_ad_forensics', num: 95, tier: 'master', title: 'Win11 AD Kerberoast Hunt (6 Cmds)', sub: 'PowerShell 7 • Win11 • 16:9 • CRT + Model M' },
+      { key: 'master_space_rover_ops', num: 96, tier: 'master', title: 'Mars Orbital Relay & Rover (6 Cmds)', sub: 'Ubuntu • Frameless • 16:9 • Zero-G + Solar Wind' },
+      { key: 'master_finops_high_freq', num: 97, tier: 'master', title: 'Multi-Region FinTech Clearing (6 Cmds)', sub: 'macOS • MacBook • 16:9 • Whip Pan + Cafe Bed' },
+      { key: 'master_samsung_field_netops', num: 98, tier: 'master', title: 'Samsung Ultra — Field NetOps (5 Cmds)', sub: 'Termux • Galaxy Ultra • 9:16 • Pendulum + Laser' },
+      { key: 'master_iphone_devops_rescue', num: 99, tier: 'master', title: 'iPhone Pro — Prod Outage Rescue (5 Cmds)', sub: 'iOS Blink • iPhone Pro • 9:16 • Barrel + Glass' },
+      { key: 'master_quantum_robotics_twin', num: 100, tier: 'master', title: 'Quantum-AI Robotics Twin (7 Cmds Split)', sub: 'Kali + Arch • 16:9 • 7 VFX + Quantum Chamber' }
     ];
 
     let exFilter = 'all';
