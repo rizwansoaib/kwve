@@ -395,6 +395,14 @@
   .video-stage.bg-mesh-sunset { background: radial-gradient(circle at 20% 20%, #7e22ce 0%, transparent 50%), radial-gradient(circle at 82% 78%, #be123c 0%, transparent 52%), #110918; }
   .video-stage.bg-mesh-ocean { background: radial-gradient(circle at 25% 25%, #1d4ed8 0%, transparent 50%), radial-gradient(circle at 78% 75%, #0284c7 0%, transparent 50%), #070e1c; }
   .video-stage.bg-mesh-obsidian { background: radial-gradient(circle at 50% 0%, #27272a 0%, #09090b 75%); }
+  .video-stage.bg-mesh-aurora { background: radial-gradient(circle at 18% 22%, #10b981 0%, transparent 48%), radial-gradient(circle at 82% 28%, #0ea5e9 0%, transparent 48%), radial-gradient(circle at 50% 85%, #8b5cf6 0%, transparent 52%), #050b14; }
+  .video-stage.bg-mesh-synthwave { background: radial-gradient(circle at 20% 80%, #ec4899 0%, transparent 52%), radial-gradient(circle at 80% 20%, #06b6d4 0%, transparent 48%), linear-gradient(180deg, #1e1038 0%, #090616 100%); }
+  .video-stage.bg-mesh-volcano { background: radial-gradient(circle at 22% 78%, #ea580c 0%, transparent 52%), radial-gradient(circle at 80% 22%, #991b1b 0%, transparent 50%), #0d0606; }
+  .video-stage.bg-mesh-midnight { background: radial-gradient(circle at 30% 15%, #334155 0%, transparent 50%), radial-gradient(circle at 75% 85%, #1e3a8a 0%, transparent 52%), #060913; }
+  .video-stage.bg-mesh-emerald { background: radial-gradient(circle at 25% 25%, #059669 0%, transparent 48%), radial-gradient(circle at 80% 80%, #064e3b 0%, transparent 55%), #020c09; }
+  .video-stage.bg-mesh-nebula { background: radial-gradient(circle at 20% 25%, #a855f7 0%, transparent 48%), radial-gradient(circle at 82% 75%, #f43f5e 0%, transparent 48%), #0a0514; }
+  .video-stage.bg-mesh-titanium { background: radial-gradient(circle at 25% 15%, #64748b 0%, transparent 52%), radial-gradient(circle at 80% 85%, #334155 0%, transparent 50%), #0f172a; }
+  .video-stage.bg-mesh-gold { background: radial-gradient(circle at 22% 22%, #ca8a04 0%, transparent 48%), radial-gradient(circle at 78% 78%, #92400e 0%, transparent 50%), #0c0a06; }
   .video-stage.bg-chroma-green { background: #00b140; }
   .video-stage.bg-chroma-blue { background: #0047bb; }
   .video-stage.bg-transparent {
@@ -1319,67 +1327,178 @@
     33% { transform: scale(1.02) translate3d(7px, -10px, 24px) rotateX(-5deg) rotateY(7deg) rotateZ(2deg); }
     66% { transform: scale(0.99) translate3d(-4px, 7px, -12px) rotateX(4deg) rotateY(9deg) rotateZ(-1.5deg); }
   }
+  .camera-rig.motion-drone-flyby { animation: droneFlyby calc(9.5s / var(--cam-speed, 1)) ease-in-out infinite; }
+  @keyframes droneFlyby {
+    0%, 100% { transform: scale(0.92) translate3d(-18px, 10px, -20px) rotateX(calc(12deg * var(--cam-amp, 1))) rotateY(calc(-16deg * var(--cam-amp, 1))) rotateZ(-2deg); }
+    50% { transform: scale(1.04) translate3d(16px, -12px, 34px) rotateX(calc(-6deg * var(--cam-amp, 1))) rotateY(calc(14deg * var(--cam-amp, 1))) rotateZ(2.5deg); }
+  }
+  .camera-rig.motion-macro-tilt { animation: macroTilt calc(8s / var(--cam-speed, 1)) ease-in-out infinite; }
+  @keyframes macroTilt {
+    0%, 100% { transform: scale(1.06) translate3d(-10px, -4px, 26px) rotateX(calc(10deg * var(--cam-amp, 1))) rotateY(calc(-12deg * var(--cam-amp, 1))); }
+    50% { transform: scale(1.08) translate3d(12px, 6px, 38px) rotateX(calc(4deg * var(--cam-amp, 1))) rotateY(calc(11deg * var(--cam-amp, 1))); }
+  }
+  .camera-rig.motion-vortex-spiral { animation: vortexSpiral calc(11s / var(--cam-speed, 1)) ease-in-out infinite; }
+  @keyframes vortexSpiral {
+    0%, 100% { transform: scale(0.96) rotateX(calc(10deg * var(--cam-amp, 1))) rotateY(calc(-12deg * var(--cam-amp, 1))) rotateZ(calc(-3.5deg * var(--cam-amp, 1))); }
+    25% { transform: scale(1.03) translateZ(26px) rotateX(calc(-8deg * var(--cam-amp, 1))) rotateY(calc(10deg * var(--cam-amp, 1))) rotateZ(calc(2deg * var(--cam-amp, 1))); }
+    50% { transform: scale(0.98) rotateX(calc(-10deg * var(--cam-amp, 1))) rotateY(calc(14deg * var(--cam-amp, 1))) rotateZ(calc(3.5deg * var(--cam-amp, 1))); }
+    75% { transform: scale(1.04) translateZ(30px) rotateX(calc(7deg * var(--cam-amp, 1))) rotateY(calc(-9deg * var(--cam-amp, 1))) rotateZ(calc(-2deg * var(--cam-amp, 1))); }
+  }
+  .camera-rig.motion-bullet-time { animation: bulletTime calc(12s / var(--cam-speed, 1)) ease-in-out infinite; }
+  @keyframes bulletTime {
+    0%, 100% { transform: scale(0.98) translateZ(18px) rotateX(calc(4deg * var(--cam-amp, 1))) rotateY(calc(-20deg * var(--cam-amp, 1))); }
+    50% { transform: scale(1.03) translateZ(36px) rotateX(calc(2deg * var(--cam-amp, 1))) rotateY(calc(20deg * var(--cam-amp, 1))); }
+  }
+  .camera-rig.motion-earthquake-pulse { animation: quakePulse calc(3.2s / var(--cam-speed, 1)) ease-in-out infinite; }
+  @keyframes quakePulse {
+    0%, 82%, 100% { transform: scale(1) translate3d(0, 0, 0) rotateZ(0deg); }
+    85% { transform: scale(1.02) translate3d(-4px, 3px, 14px) rotateZ(-0.9deg); }
+    89% { transform: scale(1.025) translate3d(5px, -3px, 18px) rotateZ(0.9deg); }
+    93% { transform: scale(1.01) translate3d(-3px, 2px, 8px) rotateZ(-0.5deg); }
+    97% { transform: scale(1.005) translate3d(2px, -1px, 4px) rotateZ(0.3deg); }
+  }
+  .camera-rig.motion-cinema-crane { animation: cinemaCrane calc(10.5s / var(--cam-speed, 1)) ease-in-out infinite; }
+  @keyframes cinemaCrane {
+    0%, 100% { transform: scale(0.93) translate3d(0, -14px, -10px) rotateX(calc(16deg * var(--cam-amp, 1))) rotateY(calc(-6deg * var(--cam-amp, 1))); }
+    50% { transform: scale(1.04) translate3d(0, 8px, 32px) rotateX(calc(2deg * var(--cam-amp, 1))) rotateY(calc(7deg * var(--cam-amp, 1))); }
+  }
+
+  /* 3D Ambient Neon Floor Reflection */
+  .video-stage.fx-floor-reflect .device-frame::after {
+    content: "";
+    position: absolute;
+    left: 6%; right: 6%; bottom: -26px; height: 22px;
+    background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.45) 0%, rgba(99, 102, 241, 0.22) 45%, transparent 75%);
+    filter: blur(10px);
+    pointer-events: none;
+    transform: scaleY(0.55);
+  }
   /* START (ENTRANCE) & END (OUTRO) TERMINAL WINDOW MOTION VFX */
-  .device-frame.intro-zoom-blur { animation: introZoomBlur 0.85s cubic-bezier(0.22,1,0.36,1) both; }
+  .device-frame.intro-zoom-blur { animation: introZoomBlur var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
   @keyframes introZoomBlur {
     0% { opacity: 0; filter: blur(16px); transform: perspective(900px) scale(0.72) translateZ(-120px); }
     100% { opacity: 1; filter: blur(0px); transform: perspective(900px) scale(1) translateZ(0px); }
   }
-  .device-frame.intro-flip-3d { animation: introFlip3D 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+  .device-frame.intro-flip-3d { animation: introFlip3D var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
   @keyframes introFlip3D {
     0% { opacity: 0; transform: perspective(1000px) rotateY(-48deg) rotateX(18deg) scale(0.8); }
     100% { opacity: 1; transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1); }
   }
-  .device-frame.intro-cyber-glitch { animation: introGlitch 0.7s steps(5) both; }
+  .device-frame.intro-cyber-glitch { animation: introGlitch var(--winfx-dur, 0.85s) steps(5) both; }
   @keyframes introGlitch {
     0% { opacity: 0; transform: translate(-18px, 6px) skewX(14deg) scale(0.94); filter: hue-rotate(90deg) contrast(1.8); }
     40% { opacity: 0.75; transform: translate(12px, -4px) skewX(-10deg); filter: hue-rotate(-60deg); }
     75% { opacity: 0.95; transform: translate(-5px, 2px) skewX(4deg); }
     100% { opacity: 1; transform: none; filter: none; }
   }
-  .device-frame.intro-drop-bounce { animation: introDropBounce 0.85s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .device-frame.intro-drop-bounce { animation: introDropBounce var(--winfx-dur, 0.85s) cubic-bezier(0.34,1.56,0.64,1) both; }
   @keyframes introDropBounce {
     0% { opacity: 0; transform: translateY(-90px) rotateX(22deg) scale(0.86); }
     100% { opacity: 1; transform: translateY(0px) rotateX(0deg) scale(1); }
   }
-  .device-frame.intro-crt-power { animation: introCrtOn 0.75s cubic-bezier(0.22,1,0.36,1) both; }
+  .device-frame.intro-crt-power { animation: introCrtOn var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
   @keyframes introCrtOn {
     0% { opacity: 0; transform: scale(0.05, 0.012); filter: brightness(4); }
     45% { opacity: 1; transform: scale(1.04, 0.025); filter: brightness(2.5); }
     100% { opacity: 1; transform: scale(1, 1); filter: brightness(1); }
   }
-  .device-frame.intro-portal-rise { animation: introPortalRise 0.95s cubic-bezier(0.22,1,0.36,1) both; }
+  .device-frame.intro-portal-rise { animation: introPortalRise var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
   @keyframes introPortalRise {
     0% { opacity: 0; transform: perspective(900px) translateY(70px) translateZ(-160px) rotateX(-24deg) scale(0.75); box-shadow: 0 0 60px rgba(34,211,238,0.8); }
     100% { opacity: 1; transform: perspective(900px) translateY(0) translateZ(0) rotateX(0deg) scale(1); }
   }
+  .device-frame.intro-shutter-wipe { animation: introShutterWipe var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
+  @keyframes introShutterWipe {
+    0% { opacity: 0.2; clip-path: inset(0 50% 0 50% round 16px); transform: scale(0.96); filter: brightness(1.6); }
+    100% { opacity: 1; clip-path: inset(0 0% 0 0% round 16px); transform: scale(1); filter: brightness(1); }
+  }
+  .device-frame.intro-warp-snap { animation: introWarpSnap var(--winfx-dur, 0.85s) cubic-bezier(0.16,1,0.3,1) both; }
+  @keyframes introWarpSnap {
+    0% { opacity: 0; transform: perspective(900px) scale(1.55) translateZ(180px); filter: blur(18px) brightness(2); }
+    65% { opacity: 1; transform: perspective(900px) scale(0.97) translateZ(-12px); filter: blur(0px) brightness(1.15); }
+    100% { opacity: 1; transform: perspective(900px) scale(1) translateZ(0); filter: blur(0px) brightness(1); }
+  }
+  .device-frame.intro-spin-reveal { animation: introSpinReveal var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
+  @keyframes introSpinReveal {
+    0% { opacity: 0; transform: perspective(1000px) rotateZ(-14deg) rotateY(32deg) scale(0.68); filter: blur(8px); }
+    100% { opacity: 1; transform: perspective(1000px) rotateZ(0deg) rotateY(0deg) scale(1); filter: blur(0px); }
+  }
+  .device-frame.intro-slide-left { animation: introSlideLeft var(--winfx-dur, 0.85s) cubic-bezier(0.16,1,0.3,1) both; }
+  @keyframes introSlideLeft {
+    0% { opacity: 0; transform: translateX(130px) skewX(-6deg) scale(0.94); filter: blur(6px); }
+    100% { opacity: 1; transform: translateX(0px) skewX(0deg) scale(1); filter: blur(0px); }
+  }
+  .device-frame.intro-laser-unfold { animation: introLaserUnfold var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
+  @keyframes introLaserUnfold {
+    0% { opacity: 0; clip-path: inset(48% 0 48% 0 round 12px); filter: brightness(3) drop-shadow(0 0 28px rgba(34,211,238,0.9)); transform: scaleX(1.06); }
+    45% { opacity: 1; clip-path: inset(32% 0 32% 0 round 12px); filter: brightness(1.7) drop-shadow(0 0 18px rgba(34,211,238,0.6)); }
+    100% { opacity: 1; clip-path: inset(0 0 0 0 round 12px); filter: brightness(1); transform: scaleX(1); }
+  }
+  .device-frame.intro-matrix-boot { animation: introMatrixBoot var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) both; }
+  @keyframes introMatrixBoot {
+    0% { opacity: 0; transform: scaleY(0.84) translateY(24px); filter: hue-rotate(70deg) contrast(2.2) brightness(1.8) blur(4px); box-shadow: 0 0 55px rgba(16,185,129,0.75); }
+    55% { opacity: 0.92; transform: scaleY(1.02) translateY(-3px); filter: hue-rotate(25deg) contrast(1.4) brightness(1.25); }
+    100% { opacity: 1; transform: scaleY(1) translateY(0); filter: none; }
+  }
 
-  .device-frame.outro-pullback-3d { animation: outroPullback 1.1s cubic-bezier(0.4,0,0.2,1) forwards; }
+  .device-frame.outro-pullback-3d { animation: outroPullback var(--winfx-dur, 0.85s) cubic-bezier(0.4,0,0.2,1) forwards; }
   @keyframes outroPullback {
     0% { opacity: 1; transform: scale(1) rotateX(0deg) translateZ(0px); }
     100% { opacity: 0.15; filter: blur(6px); transform: perspective(900px) scale(0.78) rotateX(16deg) translateZ(-140px); }
   }
-  .device-frame.outro-crt-off { animation: outroCrtOff 0.65s ease-in forwards; }
+  .device-frame.outro-crt-off { animation: outroCrtOff var(--winfx-dur, 0.85s) ease-in forwards; }
   @keyframes outroCrtOff {
     0% { opacity: 1; transform: scale(1, 1); filter: brightness(1); }
     55% { opacity: 1; transform: scale(1.05, 0.018); filter: brightness(3.2); }
     100% { opacity: 0; transform: scale(0.02, 0.008); filter: brightness(5); }
   }
-  .device-frame.outro-glitch-out { animation: outroGlitch 0.7s steps(5) forwards; }
+  .device-frame.outro-glitch-out { animation: outroGlitch var(--winfx-dur, 0.85s) steps(5) forwards; }
   @keyframes outroGlitch {
     0% { opacity: 1; transform: none; }
     50% { opacity: 0.7; transform: translate(14px, -6px) skewX(-12deg); filter: hue-rotate(110deg) contrast(2); }
     100% { opacity: 0; transform: translate(-20px, 8px) scale(0.92); filter: blur(6px); }
   }
-  .device-frame.outro-fly-away { animation: outroFlyAway 0.95s cubic-bezier(0.4,0,1,1) forwards; }
+  .device-frame.outro-fly-away { animation: outroFlyAway var(--winfx-dur, 0.85s) cubic-bezier(0.4,0,1,1) forwards; }
   @keyframes outroFlyAway {
     0% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) scale(1); }
     100% { opacity: 0; transform: perspective(900px) translateY(-110px) rotateX(28deg) rotateY(16deg) scale(0.72); }
   }
-  .device-frame.outro-zoom-punch { animation: outroZoomPunch 0.8s cubic-bezier(0.22,1,0.36,1) forwards; }
+  .device-frame.outro-zoom-punch { animation: outroZoomPunch var(--winfx-dur, 0.85s) cubic-bezier(0.22,1,0.36,1) forwards; }
   @keyframes outroZoomPunch {
     0% { transform: scale(1); }
     100% { transform: scale(1.06) translateY(-4px); box-shadow: 0 30px 80px rgba(34,211,238,0.45); }
+  }
+  .device-frame.outro-shutter-close { animation: outroShutterClose var(--winfx-dur, 0.85s) cubic-bezier(0.4,0,0.2,1) forwards; }
+  @keyframes outroShutterClose {
+    0% { opacity: 1; clip-path: inset(0 0% 0 0% round 16px); transform: scale(1); }
+    100% { opacity: 0; clip-path: inset(0 50% 0 50% round 16px); transform: scale(0.94); filter: brightness(1.5); }
+  }
+  .device-frame.outro-warp-jump { animation: outroWarpJump var(--winfx-dur, 0.85s) cubic-bezier(0.5,0,0.9,0.4) forwards; }
+  @keyframes outroWarpJump {
+    0% { opacity: 1; transform: perspective(900px) scale(1) translateZ(0); filter: blur(0px) brightness(1); }
+    45% { opacity: 0.9; transform: perspective(900px) scale(0.92) translateZ(-40px); }
+    100% { opacity: 0; transform: perspective(900px) scale(1.65) translateZ(200px); filter: blur(18px) brightness(2.4); }
+  }
+  .device-frame.outro-spin-vanish { animation: outroSpinVanish var(--winfx-dur, 0.85s) cubic-bezier(0.4,0,1,1) forwards; }
+  @keyframes outroSpinVanish {
+    0% { opacity: 1; transform: perspective(1000px) rotateZ(0deg) rotateY(0deg) scale(1); }
+    100% { opacity: 0; transform: perspective(1000px) rotateZ(16deg) rotateY(-38deg) scale(0.55); filter: blur(10px); }
+  }
+  .device-frame.outro-slide-right { animation: outroSlideRight var(--winfx-dur, 0.85s) cubic-bezier(0.4,0,1,1) forwards; }
+  @keyframes outroSlideRight {
+    0% { opacity: 1; transform: translateX(0px) skewX(0deg) scale(1); filter: blur(0px); }
+    100% { opacity: 0; transform: translateX(140px) skewX(8deg) scale(0.92); filter: blur(6px); }
+  }
+  .device-frame.outro-laser-collapse { animation: outroLaserCollapse var(--winfx-dur, 0.85s) cubic-bezier(0.4,0,0.2,1) forwards; }
+  @keyframes outroLaserCollapse {
+    0% { opacity: 1; clip-path: inset(0 0 0 0 round 12px); filter: brightness(1); }
+    60% { opacity: 1; clip-path: inset(47% 0 47% 0 round 12px); filter: brightness(3) drop-shadow(0 0 24px rgba(34,211,238,0.95)); }
+    100% { opacity: 0; clip-path: inset(50% 45% 50% 45% round 12px); filter: brightness(4); }
+  }
+  .device-frame.outro-fade-black { animation: outroFadeBlack var(--winfx-dur, 0.85s) ease-in forwards; }
+  @keyframes outroFadeBlack {
+    0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+    100% { opacity: 0; transform: scale(0.96); filter: brightness(0.1); }
   }
 
   .video-stage.vfx-edge-flash {
@@ -2295,6 +2414,59 @@
   .sidebar-tabs { flex-wrap: wrap; }
   .tab-btn { font-size: 10.5px; padding: 8px 4px; }
 
+  /* Live Edit Preview Mode */
+  .term-body.live-edit-on {
+    outline: 1.5px dashed rgba(34, 211, 238, 0.7);
+    outline-offset: -3px;
+    cursor: text;
+  }
+  .term-body.live-edit-on .term-line:hover {
+    background: rgba(34, 211, 238, 0.08);
+    border-radius: 4px;
+  }
+
+  /* Double-Click Word & Element Quick Editor Popup */
+  .word-edit-popup {
+    position: fixed;
+    z-index: 88;
+    width: min(310px, 92vw);
+    background: #121726;
+    border: 1px solid var(--cyan);
+    border-radius: 11px;
+    padding: 10px 11px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(34, 211, 238, 0.25);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .word-edit-popup.open { display: flex; }
+  .we-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    border-bottom: 1px solid var(--border); padding-bottom: 6px;
+  }
+  .we-title { font-weight: 700; color: var(--cyan); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .we-colors { display: flex; gap: 5px; align-items: center; }
+  .we-dot {
+    width: 16px; height: 16px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; transition: transform 0.12s;
+  }
+  .we-dot:hover { transform: scale(1.15); }
+  .we-dot.active { border-color: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
+  .we-quick-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .we-quick-row .btn { flex: 1; min-width: 68px; font-size: 10px; padding: 4px 6px; }
+
+  /* Quick Rig Pill Bar in OS Tab */
+  .rig-pill-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rig-pill {
+    font-size: 10px; font-weight: 600; padding: 4px 7px; border-radius: 6px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #bae6fd; cursor: pointer;
+  }
+  .rig-pill:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+  .section-card { transition: border-color 0.18s; }
+  .section-card:hover { border-color: rgba(99, 102, 241, 0.42); }
+
   /* Toast */
   .toast {
     position: fixed;
@@ -2555,6 +2727,17 @@
         <option value="master_iphone_devops_rescue">99. iPhone Midnight Outage Rescue (5 Cmds)</option>
         <option value="master_quantum_robotics_twin">100. Quantum-AI Robotics Twin (7 Cmds Split)</option>
       </optgroup>
+      <optgroup label="3D Cinema &amp; Immersive Motion (9)">
+        <option value="cine3d_drone_cloud_launch">101. Global Edge Cloud Launch (Drone Fly-By)</option>
+        <option value="cine3d_bullet_time_exploit">102. Matrix Bullet-Time Zero-Day Patch (Split)</option>
+        <option value="cine3d_crane_ai_foundry">103. 128-GPU AI Foundry Boot (Hollywood Crane)</option>
+        <option value="cine3d_macro_kernel_trace">104. Linux eBPF Kernel Trace (Macro Tilt)</option>
+        <option value="cine3d_vortex_quantum_sim">105. 512-Qubit Warp Sim (Spatial Vortex)</option>
+        <option value="cine3d_quake_ddos_defense">106. 1.2 Tbps DDoS Shield (Impact Quake)</option>
+        <option value="cine3d_win_apple_gold_build">107. Win11 Rust + WASM Build (Crane + Gold)</option>
+        <option value="cine3d_samsung_drone_3d">108. Samsung Ultra 5G Drone Ops (Drone 9:16)</option>
+        <option value="cine3d_iphone_bullet_api">109. iPhone Pro Edge Deploy (Bullet-Time 9:16)</option>
+      </optgroup>
     </select>
   </div>
 
@@ -2605,6 +2788,16 @@
     <div class="sidebar-body">
       <!-- TAB 1: OS & DEVICE -->
       <div class="tab-pane active" id="pane-os">
+        <div class="section-card">
+          <div class="section-title">1-Click Studio Rigs</div>
+          <div class="rig-pill-bar" id="quickRigBar">
+            <button class="rig-pill" data-rig="mac">MacBook 16:9</button>
+            <button class="rig-pill" data-rig="win">Win11 16:9</button>
+            <button class="rig-pill" data-rig="kali">Kali Root</button>
+            <button class="rig-pill" data-rig="iphone">iPhone 9:16</button>
+            <button class="rig-pill" data-rig="samsung">Samsung 9:16</button>
+          </div>
+        </div>
         <div class="section-card">
           <div class="section-title">Shell &amp; Operating System</div>
           <div class="field">
@@ -2732,6 +2925,14 @@
             <div class="swatch" data-bg="bg-chroma-green" style="background:#00b140">Green</div>
             <div class="swatch" data-bg="bg-chroma-blue" style="background:#0047bb">Blue</div>
             <div class="swatch" data-bg="bg-transparent" style="background:#334155">Alpha</div>
+            <div class="swatch" data-bg="bg-mesh-aurora" style="background:linear-gradient(135deg,#10b981,#0ea5e9,#8b5cf6)">Aurora</div>
+            <div class="swatch" data-bg="bg-mesh-synthwave" style="background:linear-gradient(135deg,#ec4899,#4c1d95,#06b6d4)">Synth</div>
+            <div class="swatch" data-bg="bg-mesh-volcano" style="background:linear-gradient(135deg,#ea580c,#991b1b)">Ember</div>
+            <div class="swatch" data-bg="bg-mesh-midnight" style="background:linear-gradient(135deg,#334155,#1e3a8a)">Apple</div>
+            <div class="swatch" data-bg="bg-mesh-emerald" style="background:linear-gradient(135deg,#059669,#064e3b)">Vault</div>
+            <div class="swatch" data-bg="bg-mesh-nebula" style="background:linear-gradient(135deg,#a855f7,#f43f5e)">Nebula</div>
+            <div class="swatch" data-bg="bg-mesh-titanium" style="background:linear-gradient(135deg,#64748b,#1e293b)">Steel</div>
+            <div class="swatch" data-bg="bg-mesh-gold" style="background:linear-gradient(135deg,#ca8a04,#78350f)">Gold</div>
           </div>
           <div class="toggle-row">
             <span>Cyber Grid Backdrop</span>
@@ -2798,7 +2999,7 @@
             <input type="text" id="vfxMatch" placeholder="e.g. OPEN, 192.168.1.42, sudo">
           </div>
           <div class="field">
-            <label>Visual Effect Style</label>
+            <label>Visual Effect Style (62 VFX) <input type="text" id="vfxSearchInp" placeholder="Filter..." style="width:92px;padding:1px 5px;font-size:10px;float:right"></label>
             <select id="vfxType">
               <option value="drag-select">OS Drag-Select + Mouse Cursor</option>
               <option value="marker">Neon Marker Highlighter</option>
@@ -2993,12 +3194,16 @@
             <label>Master Volume <span class="val" id="valVol">45%</span></label>
             <input type="range" id="rngVol" min="0" max="100" value="45">
           </div>
+          <div class="field-row">
+            <button class="btn btn-sm" id="btnTestKeyAudio" title="Audition selected keystroke profile">&#9834; Test Key</button>
+            <button class="btn btn-sm" id="btnTestAmbAudio" title="Preview selected ambient studio bed for 3 seconds">&#9835; Test Bed (3s)</button>
+          </div>
         </div>
 
         <div class="section-card">
-          <div class="section-title">Start &amp; End Window Motion VFX</div>
+          <div class="section-title">Start &amp; End Video Motion VFX</div>
           <div class="field">
-            <label>Start Entrance Effect (Intro)</label>
+            <label>Start Entrance Effect (Intro · 12 FX)</label>
             <select id="selIntroFx">
               <option value="zoom-blur">🎬 3D Zoom-In &amp; Unblur</option>
               <option value="flip-3d">🧊 3D Hologram Flip-In</option>
@@ -3006,11 +3211,17 @@
               <option value="drop-bounce">🚀 Elastic 3D Drop-In</option>
               <option value="crt-power">📺 CRT Monitor Power-On</option>
               <option value="portal-rise">🌀 Spatial Reality Portal Rise</option>
+              <option value="shutter-wipe">🎞️ Cinema Iris Shutter Wipe</option>
+              <option value="warp-snap">🌌 Hyperspace Warp-In Snap</option>
+              <option value="spin-reveal">💫 3D Vortex Spin Reveal</option>
+              <option value="slide-left">⏩ Kinetic Whip Slide-In</option>
+              <option value="laser-unfold">🔦 Laser Split-Beam Unfold</option>
+              <option value="matrix-boot">🟩 Matrix Cyber Boot-Up</option>
               <option value="none">None (Instant)</option>
             </select>
           </div>
           <div class="field">
-            <label>End Exit Effect (Outro)</label>
+            <label>End Exit Effect (Outro · 11 FX)</label>
             <select id="selOutroFx">
               <option value="none">Hold on Final Frame</option>
               <option value="zoom-punch">💥 Dramatic Final Zoom Lock</option>
@@ -3018,11 +3229,33 @@
               <option value="crt-off">📺 CRT Monitor Power-Off</option>
               <option value="glitch-out">⚡ Cyber Glitch Dissolve</option>
               <option value="fly-away">🚀 3D Fly-Away Exit</option>
+              <option value="shutter-close">🎞️ Cinema Iris Shutter Close</option>
+              <option value="warp-jump">🌌 Hyperspace Warp Jump-Out</option>
+              <option value="spin-vanish">💫 3D Vortex Spin Vanish</option>
+              <option value="slide-right">⏩ Kinetic Whip Slide-Out</option>
+              <option value="laser-collapse">🔦 Laser Beam Collapse</option>
+              <option value="fade-black">🌑 Cinema Fade to Black</option>
             </select>
+          </div>
+          <div class="field">
+            <label>Transition Duration <span class="val" id="valWinFxDur">0.85s</span></label>
+            <input type="range" id="rngWinFxDur" min="0.3" max="2.0" step="0.05" value="0.85">
+          </div>
+          <div class="field">
+            <label>End Hold Before Outro <span class="val" id="valOutroHold">0.80s</span></label>
+            <input type="range" id="rngOutroHold" min="0.3" max="3.0" step="0.1" value="0.8">
+          </div>
+          <div class="toggle-row">
+            <span>Transition Whoosh SFX</span>
+            <label class="switch"><input type="checkbox" id="chkWinFxSfx" checked><span class="slider"></span></label>
           </div>
           <div class="toggle-row">
             <span>VFX Edge Glow + Cam Punch</span>
             <label class="switch"><input type="checkbox" id="chkVfxPunch" checked><span class="slider"></span></label>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button type="button" class="btn btn-sm" id="btnTestIntro" style="flex:1;justify-content:center;">▶ Test Intro</button>
+            <button type="button" class="btn btn-sm" id="btnTestOutro" style="flex:1;justify-content:center;">▶ Test Outro</button>
           </div>
         </div>
 
@@ -3049,7 +3282,18 @@
             <input type="range" id="rngPersp" min="500" max="2200" step="50" value="1400">
           </div>
           <div class="field">
-            <label>3D Camera &amp; Reality Motion (12 Modes)</label>
+            <label>1-Click Cinema Camera Rigs</label>
+            <div class="rig-pill-bar" id="quickCamBar">
+              <button class="rig-pill" data-cam="drone-flyby">Drone</button>
+              <button class="rig-pill" data-cam="bullet-time">Bullet-Time</button>
+              <button class="rig-pill" data-cam="cinema-crane">Crane</button>
+              <button class="rig-pill" data-cam="macro-tilt">Macro</button>
+              <button class="rig-pill" data-cam="vortex-spiral">Vortex</button>
+              <button class="rig-pill" data-cam="static">Static</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>3D Camera &amp; Reality Motion (18 Modes)</label>
             <select id="selMotionMode">
               <option value="static">Static Studio</option>
               <option value="parallax">Eye-Tracking 3D Parallax (Cursor)</option>
@@ -3063,6 +3307,12 @@
               <option value="handheld-doc">📹 Handheld Documentary Micro-Cam</option>
               <option value="barrel-showcase">🚀 3D Showcase Entrance Sweep</option>
               <option value="zero-gravity">🛸 Zero-Gravity 6-DoF Drift</option>
+              <option value="drone-flyby">🎥 Cinema Drone Fly-By Arc</option>
+              <option value="macro-tilt">🔬 Macro Lens Depth Shift</option>
+              <option value="vortex-spiral">🌀 3D Spatial Vortex Drift</option>
+              <option value="bullet-time">⏱ Matrix Bullet-Time Arc</option>
+              <option value="earthquake-pulse">💥 Tactical Impact Micro-Jolt</option>
+              <option value="cinema-crane">🏗 Hollywood Crane Reveal</option>
             </select>
           </div>
           <div class="field">
@@ -3070,8 +3320,16 @@
             <input type="range" id="rngCamSpeed" min="0.4" max="2.4" step="0.1" value="1.0">
           </div>
           <div class="field">
+            <label>3D Motion Depth Intensity <span class="val" id="valCamAmp">1.0x</span></label>
+            <input type="range" id="rngCamAmp" min="0.4" max="1.8" step="0.1" value="1.0">
+          </div>
+          <div class="field">
             <label>3D Screen Pop-Out Depth <span class="val" id="valPopZ">48px</span></label>
             <input type="range" id="rngPopZ" min="16" max="90" value="48">
+          </div>
+          <div class="toggle-row">
+            <span>3D Ambient Floor Neon Glow</span>
+            <label class="switch"><input type="checkbox" id="chkFloorReflect" checked><span class="slider"></span></label>
           </div>
           <div class="toggle-row">
             <span>Enter-Key 3D Impact Recoil</span>
@@ -3090,7 +3348,7 @@
       </div>
 
       <!-- TAB 5: PRO NLE (DAVINCI / PREMIERE / AFTER EFFECTS) -->
-      <div class="tab-pane" id="tab-nle">
+      <div class="tab-pane" id="pane-nle">
         <div class="section-card">
           <div class="section-title">Compositing &amp; Export Pass</div>
           <div class="field">
@@ -3275,6 +3533,7 @@
 
       <div class="transport-right">
         <button class="btn btn-sm" id="btnImmToggle" title="Toggle Eye-Immersive 3D Reality Motion">3D Reality: OFF</button>
+        <button class="btn btn-sm" id="btnLiveEditPreview" title="Click or double-click any word/line inside the terminal preview to edit live">&#9998; Edit Preview: OFF</button>
         <button class="btn btn-sm" id="btnLiveToggle">Live Input: OFF</button>
         <button class="btn btn-sm" id="btnScrollBottom" title="Scroll Terminal to Bottom">&#8595; Scroll</button>
       </div>
@@ -3377,6 +3636,52 @@
   <button class="btn btn-sm btn-primary" id="btnApplySelVfx">Apply VFX</button>
 </div>
 
+<!-- DOUBLE-CLICK SPECIFIC WORD / ELEMENT EDITOR POPUP -->
+<div class="word-edit-popup" id="wordEditPopup">
+  <div class="we-head">
+    <span class="we-title" id="weTargetTitle">Edit Word / Element</span>
+    <button class="mini-btn" id="btnCloseWordPop" title="Close">&times;</button>
+  </div>
+  <div class="field">
+    <label>Edit Selected Word</label>
+    <div style="display:flex;gap:5px">
+      <input type="text" id="weWordInput" placeholder="Word text..." style="font-family:var(--font-mono);font-size:11px">
+      <button class="btn btn-sm btn-primary" id="btnWeReplaceWord" style="flex-shrink:0">Replace</button>
+    </div>
+  </div>
+  <div class="field">
+    <label>Edit Full Line</label>
+    <div style="display:flex;gap:5px">
+      <input type="text" id="weLineInput" placeholder="Line text..." style="font-family:var(--font-mono);font-size:11px">
+      <button class="btn btn-sm" id="btnWeSaveLine" style="flex-shrink:0">Save Line</button>
+    </div>
+  </div>
+  <div class="field">
+    <label>Apply Active VFX to This Word</label>
+    <div style="display:flex;gap:4px">
+      <select id="weVfxSelect" style="font-size:10.5px;padding:4px 5px;flex:1"></select>
+      <input type="text" id="weVfxLabel" placeholder="Tag" style="max-width:58px;font-size:10.5px;padding:4px 5px">
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+    <div class="we-colors" id="weColorDots">
+      <span class="we-dot active" data-col="#22d3ee" style="background:#22d3ee" title="Cyan"></span>
+      <span class="we-dot" data-col="#facc15" style="background:#facc15" title="Yellow"></span>
+      <span class="we-dot" data-col="#fb7185" style="background:#fb7185" title="Crimson"></span>
+      <span class="we-dot" data-col="#4ade80" style="background:#4ade80" title="Green"></span>
+      <span class="we-dot" data-col="#c084fc" style="background:#c084fc" title="Purple"></span>
+      <span class="we-dot" data-col="#fb923c" style="background:#fb923c" title="Orange"></span>
+    </div>
+    <button class="btn btn-sm btn-primary" id="btnWeApplyVfx">+ Apply VFX</button>
+  </div>
+  <div class="we-quick-row">
+    <button class="btn btn-sm" id="btnWeRedact">Redact</button>
+    <button class="btn btn-sm" id="btnWeSpotlight">Spotlight</button>
+    <button class="btn btn-sm" id="btnWeClearVfx">Clear VFX</button>
+    <button class="btn btn-sm" id="btnWeDelLine" style="color:#fda4af;border-color:rgba(244,63,94,0.4)">Delete Line</button>
+  </div>
+</div>
+
 <!-- MULTI COMMAND & OUTPUT COMPOSER MODAL -->
 <div class="modal-backdrop" id="composerModal">
   <div class="modal-box" style="max-width:660px">
@@ -3454,7 +3759,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <span style="font-size:11px;color:var(--text-dim)">Pick any example to load its OS, device &amp; VFX—then click Edit Defaults to customize.</span>
         <div class="pill-group" id="exFilterGroup" style="flex-wrap:wrap">
-          <button class="pill-btn active" data-exf="all">All (100)</button>
+          <button class="pill-btn active" data-exf="all">All (109)</button>
           <button class="pill-btn" data-exf="starter">Starter (10)</button>
           <button class="pill-btn" data-exf="medium">Medium (10)</button>
           <button class="pill-btn" data-exf="advanced">Advanced (10)</button>
@@ -3465,6 +3770,7 @@
           <button class="pill-btn" data-exf="vfxpro">Active VFX (9)</button>
           <button class="pill-btn" data-exf="cinematic">Cam &amp; Audio (10)</button>
           <button class="pill-btn" data-exf="master">Master 5-7 Cmds (10)</button>
+          <button class="pill-btn" data-exf="cinema3d">3D Cinema (9)</button>
         </div>
       </div>
       <div class="examples-grid" id="examplesGrid"></div>
@@ -5243,6 +5549,180 @@
         { id: 'b13', type: 'cmd', text: 'fleet-engage --mode autonomous', delay: 280, pane: 'main' },
         { id: 'b14', type: 'out', text: 'Quantum-AI Humanoid Unit #01 -> Full AUTONOMOUS Operation', delay: 540, pane: 'main' }
       ]
+    },
+    cine3d_drone_cloud_launch: {
+      os: 'macos_zsh', device: 'macbook', aspect: '16:9', bg: 'bg-mesh-aurora', motionMode: 'drone-flyby', introFx: 'zoom-blur', outroFx: 'pullback-3d',
+      soundProfile: 'stealth-cream', ambience: 'solar-wind',
+      user: 'cloud', host: 'edge-hq', dir: '~/global-launch', title: 'Global Edge Cloud Launch (Drone Fly-By)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'https?://[^\\s]+', type: 'aurora-wave', mode: 'regex', scope: 'out', enabled: true, color: '#38bdf8', label: 'EDGE' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*ms\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v3', match: '310 PoPs', type: 'warp-speed', mode: 'contains', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v4', match: '100%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'LIVE', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'edge-deploy --regions all --canary 25%', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Propagating edge bundle to 310 PoPs -> https://global.edge.io', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'edge-bench --synthetic --pops 310', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Global Median TTFB: 8.4 ms | p99: 19.2 ms | Cold Starts: 0', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'edge-promote --traffic 100%', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Traffic Shift 100% Complete -> Global Edge Platform LIVE', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_bullet_time_exploit: {
+      os: 'kali', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-emerald', motionMode: 'bullet-time', introFx: 'cyber-glitch', outroFx: 'glitch-out',
+      soundProfile: 'buckling-spring', ambience: 'cyberpunk-rain',
+      user: 'neo', host: 'matrix-01', dir: '~/zero-day', title: 'Matrix Bullet-Time Zero-Day Patch', root: true, split: true,
+      vfx: [
+        { id: 'v1', match: 'CVE-2026-0001', type: 'crimson-siren', mode: 'contains', scope: 'out', enabled: true, color: '#fb7185', label: '0DAY' },
+        { id: 'v2', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#34d399', label: '' },
+        { id: 'v3', match: '0xDEADBEEF', type: 'matrix-rain', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v4', match: 'NEUTRALIZED', type: 'emerald-vault', mode: 'word', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v5', match: 'IMMUNE', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'gdb -q --batch -ex "x/4x 0xDEADBEEF" ./daemon', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: '[ALERT] Heap overflow CVE-2026-0001 triggered at 0xDEADBEEF from 10.0.9.99', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'ebpf-shield --attach kprobe/sys_execve --block 10.0.9.99', delay: 300, pane: 'second' },
+        { id: 'b4', type: 'out', text: 'Live Kernel Patch injected in 1.2 ms -> Exploit NEUTRALIZED', delay: 380, pane: 'second' },
+        { id: 'b5', type: 'cmd', text: 'verify-mitigation --cve CVE-2026-0001', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'ASLR + CFI + eBPF Guard Active -> Cluster Status: IMMUNE', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_crane_ai_foundry: {
+      os: 'arch', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-volcano', motionMode: 'cinema-crane', introFx: 'flip-3d', outroFx: 'pullback-3d',
+      soundProfile: 'sub-thump', ambience: 'datacenter-fan',
+      user: 'foundry', host: 'gpu-128', dir: '~/cluster', title: '128-GPU AI Foundry Boot (Crane)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '128x B200', type: 'quantum-flux', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: '' },
+        { id: 'v2', match: '\\b\\d+°C\\b', type: 'magma-core', mode: 'regex', scope: 'out', enabled: true, color: '#f97316', label: '' },
+        { id: 'v3', match: '2.56 EFLOPS', type: 'warp-speed', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: '99.9%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'IGNITED', type: 'fire-burn', mode: 'word', scope: 'out', enabled: true, color: '#fb923c', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'slurm-boot --partition foundry --gpus 128', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: '128x B200 Fabric Initialized | Liquid Loop: 52°C | Interconnect: 99.9%', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'srun --nodes=16 ./fp4_megatron_bench', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'All-Reduce Bandwidth: 3.2 TB/s | Sustained Peak: 2.56 EFLOPS', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'foundryctl status --global', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: '128x B200 Superpod Training Run IGNITED', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_macro_kernel_trace: {
+      os: 'ubuntu', device: 'monitor', aspect: '16:9', bg: 'bg-mesh-titanium', motionMode: 'macro-tilt', introFx: 'zoom-blur', outroFx: 'pullback-3d',
+      soundProfile: 'topre', ambience: 'server-hum',
+      user: 'kernel', host: 'prod-box', dir: '/sys/kernel', title: 'Linux eBPF Kernel Trace (Macro Tilt)', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: 'bpftrace', type: 'ice-crystal', mode: 'word', scope: 'all', enabled: true, color: '#7dd3fc', label: '' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*µs\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v3', match: 'io_uring', type: 'electric-arc', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: 'ZERO-COPY', type: 'emerald-vault', mode: 'contains', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v5', match: 'OPTIMIZED', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'bpftrace -e "tracepoint:io_uring:io_uring_complete { @us = hist(args->res); }"', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Attaching 1 probe... io_uring completion p50: 4.2 µs | p99: 11.8 µs', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'sysctl -w net.core.busy_poll=50 net.ipv4.tcp_zero_copy=1', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Kernel datapath switched to ZERO-COPY DMA ring buffers', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'perf stat -a -- sleep 1', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'IPC: 3.42 | Context Switches -68% -> Kernel Datapath OPTIMIZED', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_vortex_quantum_sim: {
+      os: 'ubuntu', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-nebula', motionMode: 'vortex-spiral', introFx: 'portal-rise', outroFx: 'pullback-3d',
+      soundProfile: 'sci-fi-hud', ambience: 'quantum-chamber',
+      user: 'qsim', host: 'warp-qpu', dir: '~/circuits', title: '512-Qubit Spatial Vortex Sim', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: '512-Qubit', type: 'quantum-flux', mode: 'contains', scope: 'out', enabled: true, color: '#c084fc', label: 'QPU' },
+        { id: 'v2', match: 'ENTANGLED', type: 'orbit-ring', mode: 'word', scope: 'out', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v3', match: '99.91%', type: 'prism-beam', mode: 'contains', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v4', match: 'SUPREMACY', type: 'warp-speed', mode: 'word', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v5', match: 'LOCKED', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'qsim-init --qubits 512 --topology heavy-hex', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Allocated 512-Qubit superconducting lattice | Cryo: 8.4 mK', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'qsim-run --circuit shor_2048.qasm --shots 16384', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'All 256 Bell pairs ENTANGLED | Two-Qubit Fidelity: 99.91%', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'qsim-verify --benchmark xeb', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Cross-Entropy Benchmark: Quantum SUPREMACY Threshold LOCKED', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_quake_ddos_defense: {
+      os: 'kali', device: 'frameless', aspect: '16:9', bg: 'bg-mesh-synthwave', motionMode: 'earthquake-pulse', introFx: 'cyber-glitch', outroFx: 'glitch-out',
+      soundProfile: 'laser-pulse', ambience: 'synthwave-bass',
+      user: 'shield', host: 'edge-waf', dir: '~', title: '1.2 Tbps DDoS Shield (Impact Quake)', root: true, split: false,
+      vfx: [
+        { id: 'v1', match: '1.24 Tbps', type: 'crimson-siren', mode: 'contains', scope: 'out', enabled: true, color: '#fb7185', label: 'FLOOD' },
+        { id: 'v2', match: '\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b', type: 'cyber-radar', mode: 'regex', scope: 'out', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v3', match: 'XDP-DROP', type: 'electric-arc', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: '100%', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: '' },
+        { id: 'v5', match: 'DEFENDED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'waf-live --alerts --peak', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: '[IMPACT] Volumetric UDP + HTTP/3 flood 1.24 Tbps targeting 203.0.113.50', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'xdp-ctl engage --mode XDP-DROP --anycast-scrub', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Hardware NIC Offload XDP-DROP active: 148 Mpps dropped at line rate', delay: 380, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'waf-status --sla', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Origin CPU: 12% | Availability: 100% -> Edge Perimeter DEFENDED', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_win_apple_gold_build: {
+      os: 'win_ps', device: 'win11', aspect: '16:9', bg: 'bg-mesh-gold', motionMode: 'cinema-crane', introFx: 'drop-bounce', outroFx: 'pullback-3d',
+      soundProfile: 'holy-panda', ambience: 'coffee-shop',
+      user: 'Dev', host: 'WORKSTATION', dir: 'C:\\RustApp', title: 'Win11 Rust + WASM Build (Crane + Gold)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'wasm32', type: 'vapor-grid', mode: 'contains', scope: 'all', enabled: true, color: '#f472b6', label: '' },
+        { id: 'v2', match: '42 KB', type: 'gold-trophy', mode: 'contains', scope: 'out', enabled: true, color: '#facc15', label: 'TINY' },
+        { id: 'v3', match: '0.84 s', type: 'platinum-chrome', mode: 'contains', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v4', match: 'PASSED', type: 'emerald-vault', mode: 'word', scope: 'out', enabled: true, color: '#10b981', label: '' },
+        { id: 'v5', match: 'SHIPPED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'cargo build --release --target wasm32-unknown-unknown', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'Finished release [optimized + LTO] target(s) in 0.84 s', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'wasm-opt -Oz pkg/core.wasm -o pkg/core.min.wasm', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Binary compressed: 188 KB -> 42 KB (gzipped) | Tests: 142/142 PASSED', delay: 360, pane: 'main' },
+        { id: 'b5', type: 'cmd', text: 'wrangler deploy --env production', delay: 280, pane: 'main' },
+        { id: 'b6', type: 'out', text: 'Deployed wasm32 worker globally -> Release SHIPPED', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_samsung_drone_3d: {
+      os: 'termux', device: 'samsung', aspect: '9:16', bg: 'bg-mesh-midnight', motionMode: 'drone-flyby', introFx: 'portal-rise', outroFx: 'pullback-3d',
+      soundProfile: 'glass-crystal', ambience: 'space-station',
+      user: 'pilot', host: 's25ultra', dir: '~/uav', title: 'Samsung 5G Swarm Telemetry (Drone 3D)', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'SWARM-12', type: 'orbit-ring', mode: 'contains', scope: 'all', enabled: true, color: '#818cf8', label: '' },
+        { id: 'v2', match: '\\b\\d+(?:\\.\\d+)?\\s*(?:ms|m|%)\\b', type: 'platinum-chrome', mode: 'regex', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v3', match: '5G-mmWave', type: 'warp-speed', mode: 'contains', scope: 'out', enabled: true, color: '#38bdf8', label: '' },
+        { id: 'v4', match: 'SYNCED', type: 'cinema-flare', mode: 'word', scope: 'out', enabled: true, color: '#4ade80', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'swarmctl link --fleet SWARM-12 --radio 5G-mmWave', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: '12/12 Drones SYNCED on 5G-mmWave | RTT: 3.4 ms', delay: 380, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'swarmctl takeoff --alt 85m --formation helix', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'Altitude: 85 m | Battery Avg: 96% | Vision Avoid: 100%', delay: 540, pane: 'main' }
+      ]
+    },
+    cine3d_iphone_bullet_api: {
+      os: 'ios_ish', device: 'iphone', aspect: '9:16', bg: 'bg-mesh-aurora', motionMode: 'bullet-time', introFx: 'zoom-blur', outroFx: 'pullback-3d',
+      soundProfile: 'silent-alpaca', ambience: 'lofi-vinyl',
+      user: 'ios', host: 'iphone16pro', dir: '~/ship', title: 'iPhone Bullet-Time Edge Ship', root: false, split: false,
+      vfx: [
+        { id: 'v1', match: 'v5.0.0', type: 'neon-marquee', mode: 'contains', scope: 'all', enabled: true, color: '#22d3ee', label: '' },
+        { id: 'v2', match: '200 OK', type: 'cinema-flare', mode: 'contains', scope: 'out', enabled: true, color: '#4ade80', label: '' },
+        { id: 'v3', match: '4.2 ms', type: 'platinum-chrome', mode: 'contains', scope: 'out', enabled: true, color: '#f8fafc', label: '' },
+        { id: 'v4', match: 'LIVE', type: 'gold-trophy', mode: 'word', scope: 'out', enabled: true, color: '#facc15', label: '' }
+      ],
+      blocks: [
+        { id: 'b1', type: 'cmd', text: 'git tag v5.0.0 && git push origin v5.0.0', delay: 300, pane: 'main' },
+        { id: 'b2', type: 'out', text: 'CI/CD Pipeline triggered for v5.0.0 -> Build Passed', delay: 360, pane: 'main' },
+        { id: 'b3', type: 'cmd', text: 'curl -sI https://api.studio.dev/v5 | head -n 1', delay: 300, pane: 'main' },
+        { id: 'b4', type: 'out', text: 'HTTP/3 200 OK | Edge Latency: 4.2 ms | v5.0.0 LIVE', delay: 540, pane: 'main' }
+      ]
     }
   };
 
@@ -5281,11 +5761,16 @@
     ambience: 'off',
     exportQuality: '1080p',
     exportPass: 'composite',
+    camAmp: 1.0,
+    floorReflect: true,
     broadcastSharp: false,
     autoFollow: true,
     safeZone: 'off',
     introFx: 'zoom-blur',
     outroFx: 'none',
+    winFxDur: 0.85,
+    outroHold: 0.8,
+    winFxSfx: true,
     vfxPunch: true,
     soundProfile: 'mech',
     volume: 0.45,
@@ -5316,6 +5801,7 @@
   let isRecording = false;
   let timelineMarkers = [];
   let playbackStartPerf = 0;
+  let outroStartPerf = 0;
   let vfxFocusUntil = 0;
 
   function logMarker(kind, label) {
@@ -5610,9 +6096,62 @@
     } catch (_) {}
   }
 
+  function playWinFxSfx(kind) {
+    if (!state.winFxSfx || !state.audio || state.volume <= 0) return;
+    try {
+      const bus = ensureAudioGraph();
+      if (!audioCtx || !bus) return;
+      const now = audioCtx.currentTime;
+      const dur = Math.min(0.85, Math.max(0.28, (state.winFxDur || 0.85) * 0.65));
+      // Filtered noise whoosh
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.Q.value = 2.2;
+      const nGain = audioCtx.createGain();
+      const vol = state.volume * 0.16;
+      if (kind === 'intro') {
+        filt.frequency.setValueAtTime(180, now);
+        filt.frequency.exponentialRampToValueAtTime(2200, now + dur * 0.8);
+        nGain.gain.setValueAtTime(0.001, now);
+        nGain.gain.linearRampToValueAtTime(vol, now + dur * 0.35);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      } else {
+        filt.frequency.setValueAtTime(1900, now);
+        filt.frequency.exponentialRampToValueAtTime(140, now + dur);
+        nGain.gain.setValueAtTime(vol, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      }
+      noise.connect(filt); filt.connect(nGain); nGain.connect(bus);
+      noise.start(now); noise.stop(now + dur + 0.02);
+
+      // Sub / tonal sweep layer
+      const osc = audioCtx.createOscillator();
+      const oGain = audioCtx.createGain();
+      osc.type = 'sine';
+      if (kind === 'intro') {
+        osc.frequency.setValueAtTime(95, now);
+        osc.frequency.exponentialRampToValueAtTime(360, now + dur * 0.75);
+      } else {
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + dur);
+      }
+      oGain.gain.setValueAtTime(state.volume * 0.11, now);
+      oGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(oGain); oGain.connect(bus);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    } catch (_) {}
+  }
+
   function applyWindowFx(cls) {
     const f = $('deviceFrame');
-    f.className = f.className.replace(/(intro|outro)-[\w-]+/g, '').trim();
+    f.className = f.className.replace(/\b(intro|outro)-[\w-]+\b/g, '').trim();
+    f.style.setProperty('--winfx-dur', (state.winFxDur || 0.85) + 's');
     if (cls && cls !== 'none') {
       void f.offsetWidth;
       f.classList.add(cls);
@@ -5655,6 +6194,7 @@
 
     // Device Frame
     frame.className = 'device-frame device-' + state.device;
+    frame.style.setProperty('--winfx-dur', (state.winFxDur || 0.85) + 's');
 
     // Terminal Theme
     shell.style.setProperty('--term-bg', prof.bg);
@@ -5731,16 +6271,18 @@
 
     // Camera & 12 Eye-Immersive 3D Reality Motion Modes
     const rig = $('cameraRig');
-    const animModes = ['orbit','whip','dolly-in','isometric-hero','dutch-cyber','pendulum-3d','vertigo-zoom','handheld-doc','barrel-showcase','zero-gravity'];
+    const animModes = ['orbit','whip','dolly-in','isometric-hero','dutch-cyber','pendulum-3d','vertigo-zoom','handheld-doc','barrel-showcase','zero-gravity','drone-flyby','macro-tilt','vortex-spiral','bullet-time','earthquake-pulse','cinema-crane'];
     rig.classList.toggle('floating', state.floating);
     animModes.forEach(m => rig.classList.toggle('motion-' + m, state.motionMode === m));
     stage.classList.toggle('imm-3d-active', state.motionMode !== 'static');
+    stage.classList.toggle('fx-floor-reflect', state.floorReflect !== false);
     stage.classList.toggle('broadcast-sharp', !!state.broadcastSharp);
     stage.classList.toggle('sz-shorts', state.safeZone === 'shorts');
     stage.classList.toggle('sz-broadcast', state.safeZone === 'broadcast');
     stage.style.perspective = (state.perspective || 1400) + 'px';
     stage.style.setProperty('--pop-z', (state.popZ || 48) + 'px');
     stage.style.setProperty('--cam-speed', String(state.camSpeed || 1));
+    stage.style.setProperty('--cam-amp', String(state.camAmp || 1));
     $('btnImmToggle').textContent = state.motionMode === 'static' ? '3D Reality: OFF' : `3D: ${state.motionMode.toUpperCase()}`;
     $('btnImmToggle').classList.toggle('btn-primary', state.motionMode !== 'static');
     if (animModes.includes(state.motionMode)) {
@@ -6029,12 +6571,15 @@
     clearTerminals();
     timelineMarkers = [];
     playbackStartPerf = performance.now();
+    outroStartPerf = 0;
     logMarker('START', state.title || 'Playback Start');
     applyWindowFx(state.introFx && state.introFx !== 'none' ? 'intro-' + state.introFx : '');
+    if (state.introFx && state.introFx !== 'none') playWinFxSfx('intro');
     startAmbience();
     if (state.motionMode === 'static') updateCamera(1);
     if (state.introFx && state.introFx !== 'none') {
-      if (!(await waitMs(520, token))) { stopAmbience(); return; }
+      const introWait = Math.min(1800, Math.max(320, Math.round((state.winFxDur || 0.85) * 650)));
+      if (!(await waitMs(introWait, token))) { stopAmbience(); return; }
     }
 
     const charDelay = Math.max(12, Math.round(12000 / Math.max(30, state.wpm)));
@@ -6212,9 +6757,13 @@
     $('termBodyMain').appendChild(endLine);
     scrollTerminal($('termBodyMain'));
     if (state.outroFx && state.outroFx !== 'none') {
-      if (await waitMs(1050, token)) {
+      const holdMs = Math.round((state.outroHold || 0.8) * 1000);
+      if (await waitMs(holdMs, token)) {
+        outroStartPerf = performance.now();
+        logMarker('OUTRO', 'Outro: ' + state.outroFx);
         applyWindowFx('outro-' + state.outroFx);
-        playVfxSfx('vr-portal');
+        playWinFxSfx('outro');
+        await waitMs(Math.round((state.winFxDur || 0.85) * 1000) + 120, token);
       }
     }
     stopAmbience();
@@ -6521,6 +7070,11 @@
     $('selAmbience').value = state.ambience || 'off';
     $('selIntroFx').value = state.introFx || 'zoom-blur';
     $('selOutroFx').value = state.outroFx || 'none';
+    $('rngWinFxDur').value = state.winFxDur || 0.85;
+    $('valWinFxDur').textContent = (state.winFxDur || 0.85).toFixed(2) + 's';
+    $('rngOutroHold').value = state.outroHold || 0.8;
+    $('valOutroHold').textContent = (state.outroHold || 0.8).toFixed(2) + 's';
+    $('chkWinFxSfx').checked = state.winFxSfx !== false;
     $('chkVfxPunch').checked = state.vfxPunch !== false;
     $('selSound').value = state.soundProfile;
     $('rngVol').value = Math.round(state.volume * 100);
@@ -6673,7 +7227,15 @@
       'bg-mesh-obsidian': ['#070709', '#18181b', '#09090b', 'rgba(148,163,184,0.14)','rgba(99,102,241,0.12)'],
       'bg-chroma-green':  ['#00b140', '#00b140', '#00b140', 'rgba(0,0,0,0)',         'rgba(0,0,0,0)'],
       'bg-chroma-blue':   ['#0047bb', '#0047bb', '#0047bb', 'rgba(0,0,0,0)',         'rgba(0,0,0,0)'],
-      'bg-transparent':   ['#090f1d', '#111827', '#090f1d', 'rgba(56,189,248,0.12)', 'rgba(0,0,0,0)']
+      'bg-transparent':   ['#090f1d', '#111827', '#090f1d', 'rgba(56,189,248,0.12)', 'rgba(0,0,0,0)'],
+      'bg-mesh-aurora':   ['#050b14', '#064e3b', '#1e1b4b', 'rgba(16,185,129,0.36)', 'rgba(139,92,246,0.3)'],
+      'bg-mesh-synthwave':['#090616', '#3b0764', '#083344', 'rgba(236,72,153,0.38)', 'rgba(6,182,212,0.3)'],
+      'bg-mesh-volcano':  ['#0d0606', '#450a0a', '#431407', 'rgba(234,88,12,0.38)',  'rgba(220,38,38,0.28)'],
+      'bg-mesh-midnight': ['#060913', '#0f172a', '#1e3a8a', 'rgba(100,116,139,0.28)','rgba(59,130,246,0.26)'],
+      'bg-mesh-emerald':  ['#020c09', '#064e3b', '#022c22', 'rgba(16,185,129,0.34)', 'rgba(52,211,153,0.22)'],
+      'bg-mesh-nebula':   ['#0a0514', '#3b0764', '#4c0519', 'rgba(168,85,247,0.38)', 'rgba(244,63,94,0.3)'],
+      'bg-mesh-titanium': ['#0f172a', '#1e293b', '#0f172a', 'rgba(148,163,184,0.26)','rgba(203,213,225,0.16)'],
+      'bg-mesh-gold':     ['#0c0a06', '#451a03', '#1c1917', 'rgba(202,138,4,0.34)',  'rgba(250,204,21,0.2)']
     };
 
     function extractTokens(lineEl, defaultColor) {
@@ -6932,7 +7494,7 @@
         ctx.stroke();
       }
 
-      // 3. Subtle Cinematic Camera Motion + Auto-Follow VFX Focus Zoom
+      // 3. Subtle Cinematic Camera Motion + Auto-Follow VFX Focus Zoom + Start/End Video Motion VFX
       ctx.save();
       const focusBoost = (state.autoFollow && performance.now() < vfxFocusUntil) ? 0.045 : 0;
       if (state.motionMode !== 'static' || state.floating || focusBoost > 0) {
@@ -6941,6 +7503,104 @@
         const zoomF = baseZoom + focusBoost;
         ctx.translate(W / 2, H / 2 + floatY);
         ctx.scale(zoomF, zoomF);
+        ctx.translate(-W / 2, -H / 2);
+      }
+
+      const winDur = Math.max(0.25, state.winFxDur || 0.85);
+      // 3b. Exported Video Start (Intro) Motion VFX
+      if (state.introFx && state.introFx !== 'none' && elapsed < winDur) {
+        const t = Math.max(0, Math.min(1, elapsed / winDur));
+        const eOut = 1 - Math.pow(1 - t, 3);
+        const fx = state.introFx;
+        let sx = 1, sy = 1, tx = 0, ty = 0, rot = 0, alpha = eOut;
+        if (fx === 'zoom-blur' || fx === 'portal-rise') {
+          sx = sy = 0.74 + 0.26 * eOut;
+          ty = fx === 'portal-rise' ? (1 - eOut) * 90 * scale : 0;
+        } else if (fx === 'flip-3d') {
+          sx = 0.25 + 0.75 * eOut; sy = 0.85 + 0.15 * eOut;
+        } else if (fx === 'cyber-glitch' || fx === 'matrix-boot') {
+          tx = (1 - eOut) * (Math.sin(t * 28) * 26 * scale);
+          sy = fx === 'matrix-boot' ? (0.86 + 0.14 * eOut) : 1;
+        } else if (fx === 'drop-bounce') {
+          const bounce = 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.5);
+          ty = -(1 - bounce) * 140 * scale;
+          sx = sy = 0.88 + 0.12 * eOut;
+        } else if (fx === 'crt-power') {
+          sx = t < 0.45 ? (0.05 + (t / 0.45) * 0.98) : 1;
+          sy = t < 0.45 ? 0.025 : (0.025 + ((t - 0.45) / 0.55) * 0.975);
+          alpha = Math.min(1, t * 2.5);
+        } else if (fx === 'warp-snap') {
+          sx = sy = 1.52 - 0.52 * eOut;
+        } else if (fx === 'spin-reveal') {
+          sx = sy = 0.68 + 0.32 * eOut;
+          rot = (1 - eOut) * -0.22;
+        } else if (fx === 'slide-left') {
+          tx = (1 - eOut) * 180 * scale;
+        } else if (fx === 'shutter-wipe') {
+          const insetX = (1 - eOut) * (W * 0.48);
+          ctx.beginPath(); ctx.rect(insetX, 0, Math.max(1, W - insetX * 2), H); ctx.clip();
+        } else if (fx === 'laser-unfold') {
+          const insetY = (1 - eOut) * (H * 0.48);
+          ctx.beginPath(); ctx.rect(0, insetY, W, Math.max(1, H - insetY * 2)); ctx.clip();
+        }
+        ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
+        ctx.translate(W / 2 + tx, H / 2 + ty);
+        if (rot) ctx.rotate(rot);
+        ctx.scale(sx, sy);
+        ctx.translate(-W / 2, -H / 2);
+      }
+
+      // 3c. Exported Video End (Outro) Motion VFX
+      if (outroStartPerf > 0 && state.outroFx && state.outroFx !== 'none') {
+        const oe = Math.max(0, (performance.now() - outroStartPerf) / 1000);
+        const t = Math.max(0, Math.min(1, oe / winDur));
+        const eIn = t * t * t;
+        const eOut = 1 - Math.pow(1 - t, 3);
+        const fx = state.outroFx;
+        let sx = 1, sy = 1, tx = 0, ty = 0, rot = 0, alpha = 1;
+        if (fx === 'zoom-punch') {
+          sx = sy = 1 + 0.06 * eOut;
+          ty = -6 * scale * eOut;
+        } else if (fx === 'pullback-3d') {
+          sx = sy = 1 - 0.24 * eOut;
+          alpha = 1 - 0.85 * eOut;
+        } else if (fx === 'crt-off') {
+          sx = t < 0.55 ? 1.04 : Math.max(0.01, 1.04 * (1 - (t - 0.55) / 0.45));
+          sy = t < 0.55 ? Math.max(0.018, 1 - (t / 0.55) * 0.982) : 0.012;
+          alpha = t < 0.85 ? 1 : (1 - (t - 0.85) / 0.15);
+        } else if (fx === 'glitch-out') {
+          tx = Math.sin(t * 32) * 24 * scale * t;
+          alpha = 1 - eIn;
+        } else if (fx === 'fly-away') {
+          ty = -160 * scale * eIn;
+          sx = sy = 1 - 0.28 * eIn;
+          alpha = 1 - eIn;
+        } else if (fx === 'warp-jump') {
+          sx = sy = 1 + 0.65 * eIn;
+          alpha = 1 - eIn;
+        } else if (fx === 'spin-vanish') {
+          sx = sy = 1 - 0.45 * eIn;
+          rot = 0.28 * eIn;
+          alpha = 1 - eIn;
+        } else if (fx === 'slide-right') {
+          tx = 200 * scale * eIn;
+          alpha = 1 - eIn;
+        } else if (fx === 'shutter-close') {
+          const insetX = eIn * (W * 0.49);
+          ctx.beginPath(); ctx.rect(insetX, 0, Math.max(1, W - insetX * 2), H); ctx.clip();
+          alpha = 1 - eIn * 0.8;
+        } else if (fx === 'laser-collapse') {
+          const insetY = eIn * (H * 0.49);
+          ctx.beginPath(); ctx.rect(0, insetY, W, Math.max(1, H - insetY * 2)); ctx.clip();
+          alpha = 1 - eIn * 0.7;
+        } else if (fx === 'fade-black') {
+          sx = sy = 1 - 0.04 * eIn;
+          alpha = 1 - eIn;
+        }
+        ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
+        ctx.translate(W / 2 + tx, H / 2 + ty);
+        if (rot) ctx.rotate(rot);
+        ctx.scale(sx, sy);
         ctx.translate(-W / 2, -H / 2);
       }
 
@@ -7217,8 +7877,45 @@
     $('chkAudio').addEventListener('change', e => { state.audio = e.target.checked; });
     $('chkVfxSfx').addEventListener('change', e => { state.vfxSfx = e.target.checked; if (state.vfxSfx) playVfxSfx('popout-3d'); });
     $('selAmbience').addEventListener('change', e => { state.ambience = e.target.value; if (isPlaying) startAmbience(); else stopAmbience(); });
-    $('selIntroFx').addEventListener('change', e => { state.introFx = e.target.value; applyWindowFx(state.introFx !== 'none' ? 'intro-' + state.introFx : ''); });
-    $('selOutroFx').addEventListener('change', e => { state.outroFx = e.target.value; });
+    $('selIntroFx').addEventListener('change', e => {
+      state.introFx = e.target.value;
+      applyWindowFx(state.introFx !== 'none' ? 'intro-' + state.introFx : '');
+      if (state.introFx !== 'none') playWinFxSfx('intro');
+    });
+    $('selOutroFx').addEventListener('change', e => {
+      state.outroFx = e.target.value;
+      if (state.outroFx !== 'none') {
+        applyWindowFx('outro-' + state.outroFx);
+        playWinFxSfx('outro');
+        setTimeout(() => { if (!isPlaying) applyWindowFx(''); }, Math.round((state.winFxDur || 0.85) * 1000) + 450);
+      } else {
+        applyWindowFx('');
+      }
+    });
+    $('rngWinFxDur').addEventListener('input', e => {
+      state.winFxDur = Number(e.target.value);
+      $('valWinFxDur').textContent = state.winFxDur.toFixed(2) + 's';
+      $('deviceFrame').style.setProperty('--winfx-dur', state.winFxDur + 's');
+    });
+    $('rngOutroHold').addEventListener('input', e => {
+      state.outroHold = Number(e.target.value);
+      $('valOutroHold').textContent = state.outroHold.toFixed(2) + 's';
+    });
+    $('chkWinFxSfx').addEventListener('change', e => {
+      state.winFxSfx = e.target.checked;
+      if (state.winFxSfx) playWinFxSfx('intro');
+    });
+    $('btnTestIntro').addEventListener('click', () => {
+      if (state.introFx === 'none') { showToast('Select an Intro effect first'); return; }
+      applyWindowFx('intro-' + state.introFx);
+      playWinFxSfx('intro');
+    });
+    $('btnTestOutro').addEventListener('click', () => {
+      if (state.outroFx === 'none') { showToast('Select an Outro effect first'); return; }
+      applyWindowFx('outro-' + state.outroFx);
+      playWinFxSfx('outro');
+      setTimeout(() => { if (!isPlaying) applyWindowFx(''); }, Math.round((state.winFxDur || 0.85) * 1000) + 600);
+    });
     $('chkVfxPunch').addEventListener('change', e => { state.vfxPunch = e.target.checked; });
     $('selSound').addEventListener('change', e => { state.soundProfile = e.target.value; playKeySound('key'); });
     $('rngVol').addEventListener('input', e => { state.volume = Number(e.target.value) / 100; $('valVol').textContent = e.target.value + '%'; });
@@ -7675,6 +8372,234 @@
       });
     });
 
+    // 1-Click Studio Rigs in OS & Device Tab
+    const QUICK_RIGS = {
+      mac:     { os: 'macos_zsh', device: 'macbook', aspect: '16:9', net: 'Wi-Fi 7' },
+      win:     { os: 'win_ps',    device: 'win11',   aspect: '16:9', net: 'Ethernet' },
+      kali:    { os: 'kali',      device: 'frameless', aspect: '16:9', net: 'VPN 5G', root: true },
+      iphone:  { os: 'ios_ish',   device: 'iphone',  aspect: '9:16', net: '5G + Wi-Fi' },
+      samsung: { os: 'termux',    device: 'samsung', aspect: '9:16', net: '5G' }
+    };
+    $('quickRigBar').querySelectorAll('.rig-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rig = QUICK_RIGS[btn.dataset.rig];
+        if (!rig) return;
+        Object.assign(state, rig);
+        syncControlsFromState();
+        applyVisuals();
+        runPlayback();
+        showToast(`Switched to ${btn.textContent.trim()} rig`);
+      });
+    });
+
+    // Live VFX Dropdown Filter in VFX Tab
+    const vfxAllOptions = Array.from($('vfxType').options).map(o => ({ val: o.value, txt: o.textContent }));
+    $('vfxSearchInp').addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      const sel = $('vfxType');
+      const prev = sel.value;
+      sel.innerHTML = '';
+      vfxAllOptions.filter(o => !q || o.txt.toLowerCase().includes(q) || o.val.includes(q)).forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o.val; opt.textContent = o.txt;
+        sel.appendChild(opt);
+      });
+      if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+    });
+
+    // Audio/Cam 1-Click Sound Audition Buttons
+    $('btnTestKeyAudio').addEventListener('click', () => {
+      const prev = state.audio;
+      state.audio = true;
+      [0, 85, 165, 250].forEach((ms, i) => setTimeout(() => playKeySound(i === 3 ? 'enter' : 'key'), ms));
+      setTimeout(() => { state.audio = prev; }, 350);
+    });
+    $('btnTestAmbAudio').addEventListener('click', () => {
+      if (state.ambience === 'off') { showToast('Pick an Ambient Studio Bed above first.'); return; }
+      startAmbience();
+      showToast(`Previewing "${$('selAmbience').options[$('selAmbience').selectedIndex].text}" (3s)...`);
+      setTimeout(() => { if (!isPlaying) stopAmbience(); }, 3000);
+    });
+
+    // Live Edit in Preview Toggle
+    let liveEditPreviewOn = false;
+    $('btnLiveEditPreview').addEventListener('click', () => {
+      liveEditPreviewOn = !liveEditPreviewOn;
+      $('btnLiveEditPreview').textContent = liveEditPreviewOn ? '✎ Edit Preview: ON' : '✎ Edit Preview: OFF';
+      $('btnLiveEditPreview').classList.toggle('btn-primary', liveEditPreviewOn);
+      [$('termBodyMain'), $('termBodySecond')].forEach(b => {
+        if (!b) return;
+        b.classList.toggle('live-edit-on', liveEditPreviewOn);
+        b.contentEditable = liveEditPreviewOn ? 'true' : 'false';
+      });
+      showToast(liveEditPreviewOn ? 'Live Preview Edit ON — click to type or double-click any word for VFX popup!' : 'Live Preview Edit OFF');
+    });
+
+    // Double-Click Specific Word / Element Quick Editor Popup
+    const wePop = $('wordEditPopup');
+    const weVfxSel = $('weVfxSelect');
+    vfxAllOptions.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.val; opt.textContent = o.txt;
+      weVfxSel.appendChild(opt);
+    });
+    let weState = { word: '', origLine: '', lineEl: null, color: '#22d3ee' };
+
+    $('weColorDots').addEventListener('click', e => {
+      const dot = e.target.closest('.we-dot');
+      if (!dot) return;
+      $('weColorDots').querySelectorAll('.we-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      weState.color = dot.dataset.col;
+    });
+
+    const closeWordPop = () => wePop.classList.remove('open');
+    $('btnCloseWordPop').addEventListener('click', closeWordPop);
+    document.addEventListener('mousedown', e => {
+      if (wePop.classList.contains('open') && !e.target.closest('#wordEditPopup')) closeWordPop();
+    });
+
+    const openWordEditorAt = (e) => {
+      const lineEl = e.target.closest('.term-line');
+      if (!lineEl) return;
+      const sel = window.getSelection();
+      let word = sel ? sel.toString().trim() : '';
+      if (!word && e.target && e.target !== lineEl) word = (e.target.textContent || '').trim();
+      if (word.length > 48) word = word.split(/\s+/)[0] || word.slice(0, 32);
+      const fullLine = (lineEl.textContent || '').trim();
+      weState = { word: word || fullLine.split(/\s+/)[0] || '', origLine: fullLine, lineEl, color: weState.color || '#22d3ee' };
+
+      $('weTargetTitle').textContent = weState.word ? `Edit "${weState.word.slice(0, 22)}"` : 'Edit Terminal Line';
+      $('weWordInput').value = weState.word;
+      $('weLineInput').value = fullLine;
+      $('weVfxLabel').value = '';
+      $('selPopover').classList.remove('visible');
+
+      const px = Math.min(window.innerWidth - 325, Math.max(12, e.clientX - 110));
+      const py = Math.min(window.innerHeight - 310, Math.max(58, e.clientY + 14));
+      wePop.style.left = px + 'px';
+      wePop.style.top = py + 'px';
+      wePop.classList.add('open');
+    };
+
+    [$('termBodyMain'), $('termBodySecond')].forEach(b => {
+      if (b) b.addEventListener('dblclick', openWordEditorAt);
+    });
+
+    const syncTextEditToBlocks = (oldText, newText) => {
+      if (!oldText || oldText === newText) return;
+      for (const blk of state.blocks) {
+        if (blk.text && blk.text.includes(oldText)) {
+          blk.text = blk.text.replace(oldText, newText);
+          renderScriptList();
+          break;
+        }
+      }
+    };
+
+    $('btnWeReplaceWord').addEventListener('click', () => {
+      const nextWord = $('weWordInput').value;
+      if (!weState.lineEl || !weState.word) return;
+      const updatedLine = weState.origLine.replace(weState.word, nextWord);
+      weState.lineEl.innerHTML = syntaxColorLine(updatedLine, false);
+      applyVfxToLine(weState.lineEl, updatedLine);
+      syncTextEditToBlocks(weState.word, nextWord);
+      weState.word = nextWord;
+      weState.origLine = updatedLine;
+      $('weLineInput').value = updatedLine;
+      showToast(`Updated word to "${nextWord}"`);
+      closeWordPop();
+    });
+
+    $('btnWeSaveLine').addEventListener('click', () => {
+      const nextLine = $('weLineInput').value;
+      if (!weState.lineEl) return;
+      weState.lineEl.innerHTML = syntaxColorLine(nextLine, false);
+      applyVfxToLine(weState.lineEl, nextLine);
+      syncTextEditToBlocks(weState.origLine, nextLine);
+      weState.origLine = nextLine;
+      showToast('Updated terminal line live!');
+      closeWordPop();
+    });
+
+    $('btnWeApplyVfx').addEventListener('click', () => {
+      const target = ($('weWordInput').value || weState.word).trim();
+      if (!target) { showToast('Enter a word to attach VFX.'); return; }
+      const vType = weVfxSel.value;
+      state.vfx.push({
+        id: uid(), match: target, type: vType, mode: 'contains', scope: 'all',
+        enabled: true, color: weState.color, label: $('weVfxLabel').value.trim()
+      });
+      renderVfxList();
+      if (weState.lineEl) {
+        weState.lineEl.innerHTML = syntaxColorLine(weState.origLine, false);
+        applyVfxToLine(weState.lineEl, weState.origLine);
+      }
+      showToast(`Applied ${vType} VFX to "${target}"`);
+      closeWordPop();
+    });
+
+    $('btnWeRedact').addEventListener('click', () => {
+      const target = ($('weWordInput').value || weState.word).trim();
+      if (!target) return;
+      state.vfx.push({ id: uid(), match: target, type: 'redact', mode: 'contains', scope: 'all', enabled: true, color: '#c084fc', label: 'SECRET' });
+      renderVfxList();
+      if (weState.lineEl) {
+        weState.lineEl.innerHTML = syntaxColorLine(weState.origLine, false);
+        applyVfxToLine(weState.lineEl, weState.origLine);
+      }
+      showToast(`Redacted "${target}"`);
+      closeWordPop();
+    });
+
+    $('btnWeSpotlight').addEventListener('click', () => {
+      const target = ($('weWordInput').value || weState.word).trim();
+      if (!target) return;
+      state.vfx.push({ id: uid(), match: target, type: 'spotlight', mode: 'contains', scope: 'all', enabled: true, color: '#facc15', label: '' });
+      renderVfxList();
+      if (weState.lineEl) applyVfxToLine(weState.lineEl, weState.origLine);
+      showToast(`Spotlighted line matching "${target}"`);
+      closeWordPop();
+    });
+
+    $('btnWeClearVfx').addEventListener('click', () => {
+      const target = ($('weWordInput').value || weState.word).trim().toLowerCase();
+      state.vfx = state.vfx.filter(r => !r.match || r.match.toLowerCase() !== target);
+      renderVfxList();
+      if (weState.lineEl) {
+        weState.lineEl.classList.remove('vfx-spotlight-target', 'vfx-line-pop');
+        weState.lineEl.innerHTML = syntaxColorLine(weState.origLine, false);
+        applyVfxToLine(weState.lineEl, weState.origLine);
+      }
+      showToast('Cleared matching VFX rule.');
+      closeWordPop();
+    });
+
+    $('btnWeDelLine').addEventListener('click', () => {
+      if (weState.lineEl) weState.lineEl.remove();
+      showToast('Removed line from preview.');
+      closeWordPop();
+    });
+
+    // 1-Click Cinema Camera Rigs, Motion Depth Intensity & Floor Neon Glow
+    $('quickCamBar').querySelectorAll('.rig-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.motionMode = btn.dataset.cam;
+        $('selMotionMode').value = state.motionMode;
+        applyVisuals();
+        showToast(`3D Camera: ${btn.textContent.trim()}`);
+      });
+    });
+    $('rngCamAmp').addEventListener('input', e => {
+      state.camAmp = parseFloat(e.target.value) || 1;
+      $('valCamAmp').textContent = state.camAmp.toFixed(1) + 'x';
+      applyVisuals();
+    });
+    $('chkFloorReflect').addEventListener('change', e => {
+      state.floorReflect = e.target.checked;
+      applyVisuals();
+    });
+
     // Pro NLE Controls (DaVinci Resolve / Fusion / Premiere Pro / After Effects)
     $('selExportPass').addEventListener('change', e => {
       state.exportPass = e.target.value;
@@ -7928,7 +8853,16 @@
       { key: 'master_finops_high_freq', num: 97, tier: 'master', title: 'Multi-Region FinTech Clearing (6 Cmds)', sub: 'macOS • MacBook • 16:9 • Whip Pan + Cafe Bed' },
       { key: 'master_samsung_field_netops', num: 98, tier: 'master', title: 'Samsung Ultra — Field NetOps (5 Cmds)', sub: 'Termux • Galaxy Ultra • 9:16 • Pendulum + Laser' },
       { key: 'master_iphone_devops_rescue', num: 99, tier: 'master', title: 'iPhone Pro — Prod Outage Rescue (5 Cmds)', sub: 'iOS Blink • iPhone Pro • 9:16 • Barrel + Glass' },
-      { key: 'master_quantum_robotics_twin', num: 100, tier: 'master', title: 'Quantum-AI Robotics Twin (7 Cmds Split)', sub: 'Kali + Arch • 16:9 • 7 VFX + Quantum Chamber' }
+      { key: 'master_quantum_robotics_twin', num: 100, tier: 'master', title: 'Quantum-AI Robotics Twin (7 Cmds Split)', sub: 'Kali + Arch • 16:9 • 7 VFX + Quantum Chamber' },
+      { key: 'cine3d_drone_cloud_launch', num: 101, tier: 'cinema3d', title: 'Global Edge Launch (Drone Fly-By)', sub: 'macOS • MacBook • 16:9 • Drone 3D + Aurora BG' },
+      { key: 'cine3d_bullet_time_exploit', num: 102, tier: 'cinema3d', title: 'Matrix Bullet-Time Zero-Day Patch', sub: 'Kali + Ubuntu • 16:9 • Bullet-Time + Emerald' },
+      { key: 'cine3d_crane_ai_foundry', num: 103, tier: 'cinema3d', title: '128-GPU AI Foundry (Hollywood Crane)', sub: 'Arch • Monitor • 16:9 • Crane 3D + Volcano BG' },
+      { key: 'cine3d_macro_kernel_trace', num: 104, tier: 'cinema3d', title: 'Linux eBPF Kernel Trace (Macro Tilt)', sub: 'Ubuntu • Monitor • 16:9 • Macro 3D + Titanium' },
+      { key: 'cine3d_vortex_quantum_sim', num: 105, tier: 'cinema3d', title: '512-Qubit Warp Sim (Spatial Vortex)', sub: 'Ubuntu • Frameless • 16:9 • Vortex + Nebula' },
+      { key: 'cine3d_quake_ddos_defense', num: 106, tier: 'cinema3d', title: '1.2 Tbps DDoS Shield (Impact Quake)', sub: 'Kali • Frameless • 16:9 • Quake + Synthwave' },
+      { key: 'cine3d_win_apple_gold_build', num: 107, tier: 'cinema3d', title: 'Win11 Rust + WASM Build (Crane + Gold)', sub: 'PowerShell 7 • Win11 • 16:9 • Crane + Gold BG' },
+      { key: 'cine3d_samsung_drone_3d', num: 108, tier: 'cinema3d', title: 'Samsung Ultra — 5G Swarm (Drone 9:16)', sub: 'Termux • Galaxy Ultra • 9:16 • Drone + Midnight' },
+      { key: 'cine3d_iphone_bullet_api', num: 109, tier: 'cinema3d', title: 'iPhone Pro — Edge Ship (Bullet-Time)', sub: 'iOS Blink • iPhone Pro • 9:16 • Bullet-Time + Aurora' }
     ];
 
     let exFilter = 'all';
