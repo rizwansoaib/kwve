@@ -98,6 +98,24 @@
       border-radius: 0 !important;
       border: none !important;
     }
+
+    /* Interactive Live Edit Mode */
+    body.live-edit-active #phoneViewport {
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.85), 0 25px 50px -12px rgba(0, 0, 0, 0.75) !important;
+      cursor: pointer;
+    }
+    body.live-edit-active #phoneViewport .live-edit-hover {
+      outline: 1.5px dashed #10b981 !important;
+      outline-offset: 2px;
+      border-radius: 6px;
+      background-color: rgba(16, 185, 129, 0.10);
+      cursor: text !important;
+    }
+    body.live-edit-active #phoneViewport .live-edit-avatar-hover {
+      outline: 2px solid #38bdf8 !important;
+      outline-offset: 2px;
+      cursor: pointer !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-100">
@@ -120,6 +138,10 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
+      <button id="btnLiveEditToggle" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 flex items-center gap-1.5 transition" title="Click any text, message bubble, or avatar directly on the phone to edit live">
+        <span>✏️</span>
+        <span id="liveEditLabel">Live Edit</span>
+      </button>
       <button id="btnSoundToggle" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
         <span id="soundIcon">🔊</span>
         <span id="soundLabel">SFX On</span>
@@ -279,6 +301,48 @@
               <input id="cfgHumanTyping" type="checkbox" class="w-4 h-4 accent-emerald-500" />
             </label>
 
+            <div class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">Hardware &amp; Realism Presets</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnPresetIphone" type="button" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-100 transition">📱 iPhone 16 Pro</button>
+                <button id="btnPresetPixel" type="button" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-100 transition">🤖 Pixel 9 Pro</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+                <label for="cfgBezelFinish" class="text-[11px] text-slate-400">Phone Frame Finish</label>
+                <select id="cfgBezelFinish" class="rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-slate-200">
+                  <option value="titanium">Natural Titanium</option>
+                  <option value="midnight">Midnight Slate</option>
+                  <option value="matte">Matte Black</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 cursor-pointer">
+              <div>
+                <div class="text-xs font-medium text-slate-200">Touch Tap Ripples (Finger Indicator)</div>
+                <div class="text-[11px] text-slate-400">Realistic screen-recording tap circles on Send, Like &amp; Skip Ad</div>
+              </div>
+              <input id="cfgTouchRipples" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+            </label>
+
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 cursor-pointer">
+              <div>
+                <div class="text-xs font-medium text-slate-200">Keyboard Pop-Up Magnifier &amp; Suggestions</div>
+                <div class="text-[11px] text-slate-400">Authentic iOS/Gboard floating keycap preview &amp; predictive bar</div>
+              </div>
+              <input id="cfgKeyPopup" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+            </label>
+
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 cursor-pointer">
+              <div>
+                <div class="text-xs font-medium text-slate-200">Subtle Glass Reflection (16:9 Frame)</div>
+                <div class="text-[11px] text-slate-400">Soft studio specular sheen on horizontal phone bezel</div>
+              </div>
+              <input id="cfgGlassSheen" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+            </label>
+
             <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 cursor-pointer">
               <div>
                 <div class="text-xs font-medium text-slate-200">Show Shorts / Reels Safe Zones</div>
@@ -345,6 +409,29 @@
 
       <!-- STAGE CANVAS WRAPPER -->
       <div id="stageWrapper" class="flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden relative">
+        <!-- FLOATING LIVE EDIT HUD (Outside phoneViewport — never captured in exported MP4) -->
+        <div id="liveEditHud" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/95 border border-emerald-500/50 shadow-xl shadow-black/50 backdrop-blur-md text-[11px]">
+          <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold pr-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live Edit
+          </span>
+          <span class="text-slate-500 hidden sm:inline">· Click text, bubble or avatar</span>
+          <button id="btnLiveQuickAdd" type="button" class="px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">+ Add Item</button>
+          <button id="btnLiveTheme" type="button" class="px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">🌗 Theme</button>
+          <button id="btnLiveAspect" type="button" class="px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">📐 9:16/16:9</button>
+          <button id="btnLiveUndo" type="button" class="px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition disabled:opacity-40" disabled>↺ Undo</button>
+          <button id="btnLiveDone" type="button" class="px-2.5 py-0.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-semibold transition">✓ Done</button>
+        </div>
+
+        <!-- ANCHORED LIVE EDIT POPOVER (Outside phoneViewport — never captured in exported MP4) -->
+        <div id="liveEditPopover" class="hidden absolute z-40 w-72 rounded-2xl bg-[#111827]/98 border border-emerald-500/50 shadow-2xl shadow-black/80 backdrop-blur-md p-3 space-y-2.5 text-xs text-slate-100">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
+            <span id="liveEditPopTitle" class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider truncate">Live Edit</span>
+            <button id="btnCloseLivePop" type="button" class="text-slate-400 hover:text-white px-1 leading-none">✕</button>
+          </div>
+          <div id="liveEditPopBody" class="space-y-2"></div>
+        </div>
+        <input id="liveAvatarFileInput" type="file" accept="image/*" class="hidden" />
         <div id="videoCanvasFrame" class="relative overflow-hidden shadow-2xl shadow-black/70 border border-slate-700/60 transition-all duration-300 flex items-center justify-center">
           <!-- Phone Viewport rendered here -->
           <div id="phoneViewport" class="relative overflow-hidden flex flex-col select-none"></div>
@@ -385,7 +472,7 @@
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
           <span id="stageStatusLabel">Ready · WhatsApp Chat (9:16 · 1080p · 60fps)</span>
-          <span>Live authentic preview · Frame-accurate engine</span>
+          <span>Space Play · ←/→ Scrub · E Live Edit · R Restart</span>
         </div>
       </div>
     </main>
@@ -740,21 +827,37 @@
         const activeBg = '#00a884';
 
         const normKey = String(activeKey || '').toUpperCase();
+        const showPopup = state && state.device && state.device.keyPopup !== false;
         const renderKey = (k, isWide = false, isSpecial = false) => {
           const pressed = normKey && (normKey === k || (k === 'space' && normKey === 'SPACE'));
-          const bgStyle = pressed ? activeBg : (isSpecial ? specBg : keyBg);
-          const txtStyle = pressed ? '#ffffff' : keyText;
+          const bgStyle = pressed ? (os === 'ios' ? (dark ? '#5a5a5e' : '#ffffff') : activeBg) : (isSpecial ? specBg : keyBg);
+          const txtStyle = pressed ? (os === 'ios' ? keyText : '#ffffff') : keyText;
           const radius = os === 'ios' ? 'rounded-[5px]' : 'rounded-[6px]';
+          const popupHtml = (pressed && showPopup && !isWide && !isSpecial && k.length === 1)
+            ? `<div class="absolute -top-9 left-1/2 -translate-x-1/2 w-[34px] h-[38px] rounded-[8px] flex items-center justify-center text-[17px] font-semibold shadow-xl border ${dark ? 'border-white/15' : 'border-black/15'} pointer-events-none z-30" style="background:${dark ? '#48484a' : '#ffffff'};color:${keyText};">${k}</div>`
+            : '';
           return `
-            <div class="${isWide ? 'flex-[4.5]' : (isSpecial ? 'flex-[1.35]' : 'flex-1')} h-[30px] ${radius} flex items-center justify-center text-[11px] font-medium shadow-sm transition-transform duration-75"
-                 style="background:${bgStyle};color:${txtStyle};${pressed ? 'transform:scale(1.12) translateY(-2px);z-index:2;' : ''}">
+            <div class="relative ${isWide ? 'flex-[4.5]' : (isSpecial ? 'flex-[1.35]' : 'flex-1')} h-[30px] ${radius} flex items-center justify-center text-[11px] font-medium shadow-sm transition-transform duration-75"
+                 style="background:${bgStyle};color:${txtStyle};${pressed ? 'transform:scale(1.06);z-index:5;' : ''}">
+              ${popupHtml}
               ${k === 'space' ? (os === 'ios' ? 'space' : 'English') : k}
             </div>
           `;
         };
 
+        const suggestBar = showPopup ? `
+          <div class="flex items-center justify-around px-1 pb-1.5 mb-1 border-b ${dark ? 'border-white/10 text-white/80' : 'border-black/10 text-slate-700'} text-[10.5px]">
+            <span class="flex-1 text-center truncate">I'm</span>
+            <span class="w-px h-3 ${dark ? 'bg-white/15' : 'bg-black/15'}"></span>
+            <span class="flex-1 text-center font-semibold truncate">${normKey && normKey !== 'SPACE' ? normKey + '...' : 'the'}</span>
+            <span class="w-px h-3 ${dark ? 'bg-white/15' : 'bg-black/15'}"></span>
+            <span class="flex-1 text-center truncate">ready</span>
+          </div>
+        ` : '';
+
         return `
-          <div class="w-full px-1.5 pt-2 pb-1.5 shrink-0 select-none border-t ${dark ? 'border-white/10' : 'border-black/10'}" style="background:${bg}">
+          <div class="w-full px-1.5 pt-1.5 pb-1.5 shrink-0 select-none border-t ${dark ? 'border-white/10' : 'border-black/10'}" style="background:${bg}">
+            ${suggestBar}
             <div class="space-y-1.5">
               <div class="flex gap-[4px]">${rows[0].map(k => renderKey(k)).join('')}</div>
               <div class="flex gap-[4px] px-3">${rows[1].map(k => renderKey(k)).join('')}</div>
@@ -768,6 +871,64 @@
             </div>
           </div>
         `;
+      },
+      renderTouchRippleOverlay(timeMs) {
+        if (!state || !state.device || !state.device.showTouchRipples) return '';
+        const taps = [];
+        // Collect realistic interaction tap coordinates (x%, y%) & timestamps for active mode
+        const chatModes = ['chat', 'tg_chat', 'tg_secret', 'ig_dm', 'x_dm', 'fb_messenger'];
+        if (chatModes.includes(state.mode) && state[state.mode] && Array.isArray(state[state.mode].messages)) {
+          const { items } = computeChatTimeline(state[state.mode].messages);
+          for (const it of items) {
+            if (it.msg.sender === 'me' && it.msg.type !== 'system') {
+              // Tap on bottom-right Send button right when message appears
+              taps.push({ at: Math.max(0, it.appearAt - 80), x: 91, y: 92 });
+            }
+          }
+        } else if (state.mode === 'ig_reels') {
+          let cursor = 0;
+          for (const r of state.ig_reels.reels) {
+            const dur = Math.max(2, Number(r.durationSec) || 5) * 1000;
+            if (r.autoLike) taps.push({ at: cursor + (Number(r.likeAtSec) || 1.5) * 1000, x: 91, y: 58 });
+            if (r.openComments) taps.push({ at: cursor + (Number(r.commentsAtSec) || 2.5) * 1000, x: 91, y: 67 });
+            cursor += dur;
+          }
+        } else if (state.mode === 'yt_shorts') {
+          let cursor = 0;
+          for (const s of state.yt_shorts.shorts) {
+            const dur = Math.max(2, Number(s.durationSec) || 5) * 1000;
+            if (s.autoLike) taps.push({ at: cursor + (Number(s.likeAtSec) || 1.4) * 1000, x: 91, y: 61 });
+            if (s.openComments) taps.push({ at: cursor + (Number(s.commentsAtSec) || 2.4) * 1000, x: 91, y: 74 });
+            cursor += dur;
+          }
+        } else if (state.mode === 'yt_video') {
+          const yv = state.yt_video;
+          if (yv.hasPreRollAd && yv.autoSkipAd) {
+            taps.push({ at: (Number(yv.skipAdAtSec) || 2.6) * 1000, x: 84, y: 31 });
+          }
+          if (Number(yv.pauseAtSec) > 0) taps.push({ at: Number(yv.pauseAtSec) * 1000, x: 50, y: 22 });
+          if (Number(yv.resumeAtSec) > 0) taps.push({ at: Number(yv.resumeAtSec) * 1000, x: 50, y: 22 });
+          const sendAt = ((Number(yv.myReplyAtSec) || 6.2) + (Number(yv.myReplyTypingSec) || 2.0)) * 1000;
+          taps.push({ at: sendAt, x: 91, y: 92 });
+        } else if (state.mode === 'ig_post') {
+          const ip = state.ig_post;
+          taps.push({ at: (Number(ip.likeAtSec) || 1.8) * 1000, x: 10, y: 67 });
+          taps.push({ at: (Number(ip.bookmarkAtSec) || 3.6) * 1000, x: 91, y: 67 });
+        } else if (state.mode === 'wa_channel' && Number(state.wa_channel.autoFollowAtSec) > 0) {
+          taps.push({ at: Number(state.wa_channel.autoFollowAtSec) * 1000, x: 80, y: 9 });
+        } else if (state.mode === 'wa_contact' && state.wa_contact.animateAction !== 'none') {
+          taps.push({ at: (Number(state.wa_contact.actionAtSec) || 2.8) * 1000, x: state.wa_contact.animateAction === 'lock' ? 86 : 36, y: state.wa_contact.animateAction === 'lock' ? 76 : 90 });
+        }
+
+        const active = taps.filter(t => timeMs >= t.at && timeMs <= t.at + 380);
+        if (!active.length) return '';
+        return active.map(t => {
+          const p = Math.min(1, Math.max(0, (timeMs - t.at) / 380));
+          const ease = 1 - Math.pow(1 - p, 3);
+          const size = Math.round(18 + ease * 26);
+          const opacity = (1 - p) * 0.85;
+          return `<div class="pointer-events-none absolute z-50 rounded-full" style="left:${t.x}%;top:${t.y}%;width:${size}px;height:${size}px;margin-left:${-size/2}px;margin-top:${-size/2}px;background:rgba(255,255,255,${(opacity*0.35).toFixed(3)});border:2px solid rgba(255,255,255,${opacity.toFixed(3)});box-shadow:0 0 12px rgba(255,255,255,${(opacity*0.45).toFixed(3)});"></div>`;
+        }).join('');
       }
     };
 
@@ -788,7 +949,11 @@
         { id: 'chat', name: 'Chat', desc: '1-on-1 / Group with replies & notifications', icon: '💬' },
         { id: 'chatlist', name: 'Chat List', desc: 'Inbox with live incoming bump & unread', icon: '📋' },
         { id: 'status', name: 'Status', desc: 'Stories viewer with progress & replies', icon: '⭕' },
-        { id: 'calls', name: 'Calls', desc: 'Incoming ringing → live audio/video call', icon: '📞' }
+        { id: 'calls', name: 'Calls', desc: 'Incoming ringing → live audio/video call', icon: '📞' },
+        { id: 'wa_channel', name: 'Channel', desc: 'Verified broadcast posts, live Follow & emoji reactions', icon: '📢' },
+        { id: 'wa_community', name: 'Community', desc: 'Announcements broadcast + linked community groups', icon: '👥' },
+        { id: 'wa_contact', name: 'Contact Info', desc: 'Profile bio, media strip, Chat Lock & Block reveal', icon: '👤' },
+        { id: 'wa_payment', name: 'WhatsApp Pay', desc: 'Animated UPI payment processing → Paid ✓ receipt', icon: '💸' }
       ],
       telegram: [
         { id: 'tg_chat', name: 'Chat', desc: '1-on-1 / Group with replies, polls & keyboard', icon: '💬' },
@@ -843,6 +1008,10 @@
           readReceipts: true,
           showKeyboard: true,
           humanTyping: true,
+          showTouchRipples: true,
+          keyPopup: true,
+          glassSheen: true,
+          bezelFinish: 'titanium',
           safeZone: false
         },
         video: {
@@ -855,6 +1024,12 @@
           isGroup: false,
           contactName: 'Aarav Sharma',
           contactSubtitle: 'online',
+          groupMembers: [
+            { id: 'gm1', name: 'Aarav', color: '#06cf9c', initials: 'AA', avatarUrl: '' },
+            { id: 'gm2', name: 'Priya', color: '#53bdeb', initials: 'PR', avatarUrl: '' },
+            { id: 'gm3', name: 'Rohan', color: '#f59e0b', initials: 'RO', avatarUrl: '' },
+            { id: 'gm4', name: 'Ananya', color: '#ec4899', initials: 'AN', avatarUrl: '' }
+          ],
           avatarInitials: 'AS',
           avatarColor: '#00a884',
           avatarUrl: '',
@@ -1018,6 +1193,63 @@
           ringDuration: 3.2,
           activeDuration: 6.8,
           encryptedLabel: 'End-to-end encrypted'
+        },
+        wa_channel: {
+          channelName: 'Kernel Way Official',
+          initials: 'KW',
+          color: '#00a884',
+          avatarUrl: '',
+          verified: true,
+          followers: '482K followers',
+          autoFollowAtSec: 1.8,
+          posts: [
+            { id: 'wcp1', text: '🚀 Breaking: Our 4K Social Video Engine now exports standard H.264 + AAC MP4s directly in the browser!', time: '4:18 PM', delayBefore: 0.4, photoUrl: '', reactions: [{ em: '🔥', count: 12400 }, { em: '❤️', count: 8200 }, { em: '🤯', count: 3100 }], forwardedCount: 418 },
+            { id: 'wcp2', text: 'Tap Follow & turn on 🔔 notifications so you never miss the next deep-dive tech breakdown.', time: '4:20 PM', delayBefore: 1.6, photoUrl: '', reactions: [{ em: '👍', count: 5400 }, { em: '🚀', count: 2900 }], forwardedCount: 162 }
+          ]
+        },
+        wa_community: {
+          name: 'Builders & Creators Hub',
+          initials: 'BC',
+          color: '#10b981',
+          avatarUrl: '',
+          memberMeta: 'Community · 6 groups · 1,248 members',
+          announcementDelaySec: 1.6,
+          announcementTitle: '📢 Live Q&A starts in 10 mins!',
+          announcementText: 'Drop your best 4K reels & workflow questions in #Showcase — we are reviewing live on stream!',
+          announcementTime: '4:25 PM',
+          groups: [
+            { id: 'wcg1', name: 'General Lounge', initials: 'GL', color: '#0ea5e9', lastMsg: 'Priya: Just exported a 4K 16:9 video!', time: '4:24 PM', unread: 12 },
+            { id: 'wcg2', name: 'Video Editors India', initials: 'VE', color: '#8b5cf6', lastMsg: 'Rohan: Imports straight into Premiere 🔥', time: '4:19 PM', unread: 5 },
+            { id: 'wcg3', name: 'Design & Motion', initials: 'DM', color: '#f59e0b', lastMsg: 'Ananya: Love the Dynamic Island glint', time: '3:52 PM', unread: 0 },
+            { id: 'wcg4', name: 'Launch Feedback', initials: 'LF', color: '#ec4899', lastMsg: 'Aarav: Added WhatsApp Pay mode too!', time: '2:15 PM', unread: 2 }
+          ]
+        },
+        wa_contact: {
+          name: 'Aarav Sharma',
+          initials: 'AS',
+          color: '#00a884',
+          avatarUrl: '',
+          phone: '+91 98765 43210',
+          bio: 'Building 4K creator tools & motion engines 🚀',
+          bioDate: '12 Dec 2026',
+          mediaCount: 148,
+          disappearing: '24 hours',
+          animateAction: 'lock', // none | lock | block
+          actionAtSec: 2.8,
+          durationSec: 6.5
+        },
+        wa_payment: {
+          recipientName: 'Aarav Sharma',
+          initials: 'AS',
+          color: '#00a884',
+          avatarUrl: '',
+          upiId: 'aarav.sharma@okhdfcbank',
+          amount: '₹2,500',
+          note: '4K Video Editing Milestone 🎬',
+          bankName: 'HDFC Bank •••• 4821',
+          txnId: 'UPI436182940128',
+          processingSec: 2.2,
+          paidDurationSec: 4.5
         },
         tg_chat: {
           isGroup: false,
@@ -1756,6 +1988,22 @@
         const a = Math.max(2, Number(state.calls.activeDuration) || 6) * 1000;
         return r + a;
       }
+      if (state.mode === 'wa_channel') {
+        let t = 400;
+        for (const p of state.wa_channel.posts) t += Math.max(0.4, Number(p.delayBefore) || 1) * 1000 + 800;
+        return Math.max(6000, t + 2400);
+      }
+      if (state.mode === 'wa_community') {
+        return Math.max(6000, (Number(state.wa_community.announcementDelaySec) || 1.6) * 1000 + 4400);
+      }
+      if (state.mode === 'wa_contact') {
+        return Math.max(4500, (Number(state.wa_contact.durationSec) || 6.5) * 1000);
+      }
+      if (state.mode === 'wa_payment') {
+        const p = Math.max(0.8, Number(state.wa_payment.processingSec) || 2.2) * 1000;
+        const d = Math.max(2.0, Number(state.wa_payment.paidDurationSec) || 4.5) * 1000;
+        return p + d;
+      }
       return 8000;
     }
 
@@ -1984,6 +2232,27 @@
               </label>
               ${c.avatarUrl ? '<button id="btnClearAvatar" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[10px] border border-rose-500/30">Remove Photo</button>' : '<span class="text-[10px] text-slate-500">Using initials avatar</span>'}
             </div>
+            ${c.isGroup ? `
+              <div class="pt-2.5 mt-1 border-t border-slate-800 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10.5px] font-bold text-emerald-300 uppercase tracking-wider">Group Members (${(c.groupMembers || []).length})</span>
+                  <div class="flex items-center gap-1.5">
+                    <button id="btnLoadGroupDemo" type="button" class="px-2 py-0.5 rounded bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-[10px] font-semibold text-sky-300">✨ 4-Person Demo</button>
+                    <button id="btnAddGroupMember" type="button" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-[10px] font-semibold text-white">+ Add Person</button>
+                  </div>
+                </div>
+                <div id="groupMembersList" class="space-y-1.5">
+                  ${(c.groupMembers || []).map((mb, mIdx) => `
+                    <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-950/80 border border-slate-800" data-gm-idx="${mIdx}">
+                      ${EngineKit.renderAvatarPicker({ url: mb.avatarUrl, initials: mb.initials || mb.name.slice(0,2).toUpperCase(), color: mb.color, inputClass: 'gm-av-file', clearClass: 'gm-av-clr', title: 'Upload member photo' })}
+                      <input type="text" value="${escHtml(mb.name)}" class="gm-name flex-1 min-w-0 rounded bg-slate-900 border border-slate-700 px-2 py-1 text-[11px] font-semibold text-white" placeholder="Member name" />
+                      <input type="color" value="${mb.color}" class="gm-color w-6 h-6 rounded bg-slate-900 border border-slate-700 cursor-pointer shrink-0" title="Name color" />
+                      <button type="button" class="gm-del px-1.5 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[10px]">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
           </div>
 
           <div class="flex items-center justify-between">
@@ -2026,6 +2295,16 @@
                   </div>
                 </div>
 
+                ${c.isGroup && m.sender === 'them' && m.type !== 'system' ? `
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <span class="text-[10px] text-emerald-300 font-semibold shrink-0">Person:</span>
+                    <select class="msg-author-pick rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-white">
+                      ${(c.groupMembers || []).map(mb => `<option value="${escHtml(mb.name)}" ${(m.authorName || '') === mb.name ? 'selected' : ''}>${escHtml(mb.name)}</option>`).join('')}
+                      <option value="__custom__" ${!(c.groupMembers || []).some(mb => mb.name === m.authorName) ? 'selected' : ''}>Custom Name...</option>
+                    </select>
+                    <input type="text" class="msg-author-name flex-1 min-w-0 rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-emerald-200 font-medium" value="${escHtml(m.authorName || '')}" placeholder="Edit sender name..." />
+                  </div>
+                ` : ''}
                 ${m.type === 'voice' ? `
                   <div class="flex items-center gap-2">
                     <span class="text-[11px] text-slate-400">Voice Duration:</span>
@@ -2160,7 +2439,101 @@
         `;
 
         // Bind header listeners
-        document.getElementById('chatIsGroup').addEventListener('change', e => { c.isGroup = e.target.checked; updateStage(); });
+        const ensureGroupMembers = () => {
+          if (!Array.isArray(c.groupMembers) || !c.groupMembers.length) {
+            c.groupMembers = [
+              { id: 'gm1', name: c.contactName.split(' ')[0] || 'Aarav', color: '#06cf9c', initials: (c.contactName.slice(0,2) || 'AA').toUpperCase(), avatarUrl: c.avatarUrl || '' },
+              { id: 'gm2', name: 'Priya', color: '#53bdeb', initials: 'PR', avatarUrl: '' },
+              { id: 'gm3', name: 'Rohan', color: '#f59e0b', initials: 'RO', avatarUrl: '' }
+            ];
+          }
+        };
+        document.getElementById('chatIsGroup').addEventListener('change', e => {
+          c.isGroup = e.target.checked;
+          if (c.isGroup) {
+            ensureGroupMembers();
+            if (c.contactSubtitle === 'online' || c.contactSubtitle === 'last seen recently') {
+              c.contactSubtitle = c.groupMembers.map(mb => mb.name).join(', ') + ', You';
+            }
+          }
+          renderContentEditor();
+          updateStage();
+        });
+        if (c.isGroup) {
+          ensureGroupMembers();
+          const btnAddGm = document.getElementById('btnAddGroupMember');
+          if (btnAddGm) {
+            btnAddGm.addEventListener('click', () => {
+              const palette = ['#06cf9c', '#53bdeb', '#f59e0b', '#ec4899', '#a78bfa', '#34d399', '#fb7185'];
+              const n = c.groupMembers.length + 1;
+              const name = `Member ${n}`;
+              c.groupMembers.push({ id: 'gm_' + Date.now(), name, color: palette[(n - 1) % palette.length], initials: ('M' + n).slice(0, 2), avatarUrl: '' });
+              c.contactSubtitle = c.groupMembers.map(mb => mb.name).join(', ') + ', You';
+              renderContentEditor();
+              updateStage();
+            });
+          }
+          const btnDemoGm = document.getElementById('btnLoadGroupDemo');
+          if (btnDemoGm) {
+            btnDemoGm.addEventListener('click', () => {
+              c.contactName = 'Creator Squad 🚀';
+              c.avatarInitials = 'CS';
+              c.groupMembers = [
+                { id: 'gm1', name: 'Aarav', color: '#06cf9c', initials: 'AA', avatarUrl: '' },
+                { id: 'gm2', name: 'Priya', color: '#53bdeb', initials: 'PR', avatarUrl: '' },
+                { id: 'gm3', name: 'Rohan', color: '#f59e0b', initials: 'RO', avatarUrl: '' },
+                { id: 'gm4', name: 'Ananya', color: '#ec4899', initials: 'AN', avatarUrl: '' }
+              ];
+              c.contactSubtitle = 'Aarav, Priya, Rohan, Ananya, You';
+              c.messages = [
+                { id: 'gm_m1', sender: 'them', authorName: 'Aarav', type: 'text', text: 'Guys the new 4K WhatsApp Group export is live!! 🔥', time: '4:20 PM', delayBefore: 0.4, typingDuration: 1.0, showNotification: true, reaction: '🔥' },
+                { id: 'gm_m2', sender: 'them', authorName: 'Priya', type: 'text', text: 'Wait every person gets their own color & profile photo now?! 😍', time: '4:21 PM', delayBefore: 0.8, typingDuration: 1.1, replyToId: 'gm_m1', reaction: '' },
+                { id: 'gm_m3', sender: 'me', authorName: 'You', type: 'text', text: 'Yep! And you can edit any member name right in Step 3 or Live Edit ✨', time: '4:21 PM', delayBefore: 0.7, typingDuration: 1.5, reaction: '❤️' },
+                { id: 'gm_m4', sender: 'them', authorName: 'Rohan', type: 'text', text: 'Just imported the MP4 into Premiere Pro — zero glitches 💯', time: '4:22 PM', delayBefore: 0.8, typingDuration: 1.0, reaction: '👍' },
+                { id: 'gm_m5', sender: 'them', authorName: 'Ananya', type: 'text', text: 'Shipping this tonight! 🚀', time: '4:22 PM', delayBefore: 0.6, typingDuration: 0.9, reaction: '' }
+              ];
+              renderContentEditor();
+              syncDurationAndStage();
+              playback.currentMs = 0;
+              playback.triggeredSounds.clear();
+              startPlayback();
+              showToast('Loaded 4-person WhatsApp Group Chat demo!');
+            });
+          }
+          const gmList = document.getElementById('groupMembersList');
+          if (gmList) {
+            gmList.querySelectorAll('[data-gm-idx]').forEach(row => {
+              const mIdx = parseInt(row.dataset.gmIdx, 10);
+              const mb = c.groupMembers[mIdx];
+              if (!mb) return;
+              row.querySelector('.gm-name').addEventListener('input', e => {
+                const oldName = mb.name;
+                const newName = e.target.value;
+                mb.name = newName;
+                mb.initials = (newName.trim().slice(0, 2) || 'U').toUpperCase();
+                c.messages.forEach(msg => { if (msg.sender === 'them' && msg.authorName === oldName) msg.authorName = newName; });
+                c.contactSubtitle = c.groupMembers.map(x => x.name).filter(Boolean).join(', ') + ', You';
+                const subInp = document.getElementById('chatContactSub');
+                if (subInp) subInp.value = c.contactSubtitle;
+                updateStage();
+              });
+              row.querySelector('.gm-name').addEventListener('change', () => { renderContentEditor(); });
+              row.querySelector('.gm-color').addEventListener('input', e => { mb.color = e.target.value; updateStage(); });
+              row.querySelector('.gm-av-file').addEventListener('change', e => {
+                readImageFileAsDataUrl(e.target.files[0], u => { mb.avatarUrl = u; renderContentEditor(); updateStage(); });
+              });
+              const clrBtn = row.querySelector('.gm-av-clr');
+              if (clrBtn) clrBtn.addEventListener('click', () => { mb.avatarUrl = ''; renderContentEditor(); updateStage(); });
+              row.querySelector('.gm-del').addEventListener('click', () => {
+                if (c.groupMembers.length <= 1) { showToast('Keep at least 1 group member', 'amber'); return; }
+                c.groupMembers.splice(mIdx, 1);
+                c.contactSubtitle = c.groupMembers.map(x => x.name).filter(Boolean).join(', ') + ', You';
+                renderContentEditor();
+                updateStage();
+              });
+            });
+          }
+        }
         document.getElementById('chatContactName').addEventListener('input', e => { c.contactName = e.target.value; updateStage(); });
         document.getElementById('chatContactSub').addEventListener('input', e => { c.contactSubtitle = e.target.value; updateStage(); });
         document.getElementById('chatAvatarInit').addEventListener('input', e => { c.avatarInitials = e.target.value; updateStage(); });
@@ -2234,9 +2607,29 @@
           card.querySelector('.msg-sender').addEventListener('change', e => {
             m.sender = e.target.value;
             if (m.sender === 'me') m.showNotification = false;
+            m.authorName = m.sender === 'me' ? 'You' : ((c.isGroup && c.groupMembers && c.groupMembers[0]) ? c.groupMembers[0].name : c.contactName);
             renderContentEditor();
             syncDurationAndStage();
           });
+          const authorPick = card.querySelector('.msg-author-pick');
+          const authorNameInp = card.querySelector('.msg-author-name');
+          if (authorPick) {
+            authorPick.addEventListener('change', e => {
+              if (e.target.value !== '__custom__') {
+                m.authorName = e.target.value;
+                if (authorNameInp) authorNameInp.value = e.target.value;
+                updateStage();
+              } else if (authorNameInp) {
+                authorNameInp.focus();
+              }
+            });
+          }
+          if (authorNameInp) {
+            authorNameInp.addEventListener('input', e => {
+              m.authorName = e.target.value;
+              updateStage();
+            });
+          }
           card.querySelector('.msg-type').addEventListener('change', e => {
             m.type = e.target.value;
             renderContentEditor();
@@ -2584,6 +2977,192 @@
         document.getElementById('caDir').addEventListener('change', e => { ca.direction = e.target.value; updateStage(); });
         document.getElementById('caRing').addEventListener('input', e => { ca.ringDuration = parseFloat(e.target.value) || 3; syncDurationAndStage(); });
         document.getElementById('caActive').addEventListener('input', e => { ca.activeDuration = parseFloat(e.target.value) || 6; syncDurationAndStage(); });
+      }
+
+      else if (state.mode === 'wa_channel') {
+        const ch = state.wa_channel;
+        container.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+            <div class="flex items-center gap-2">
+              ${EngineKit.renderAvatarPicker({ url: ch.avatarUrl, initials: ch.initials, color: ch.color, inputId: 'wchAvFile', clearId: 'wchAvClr', title: 'Upload channel photo' })}
+              <input id="wchName" type="text" value="${escHtml(ch.channelName)}" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[10px] text-slate-400">Followers</label><input id="wchFol" type="text" value="${escHtml(ch.followers)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+              <div><label class="block text-[10px] text-slate-400">Auto-Follow At (sec)</label><input id="wchFolAt" type="number" step="0.2" min="0" value="${ch.autoFollowAtSec}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer"><input id="wchVer" type="checkbox" ${ch.verified ? 'checked' : ''} class="accent-emerald-500" /> Verified Channel Badge</label>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">Broadcast Posts (${ch.posts.length})</span>
+            <button id="btnAddWchPost" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">+ Add Post</button>
+          </div>
+          <div id="wchPostsList" class="space-y-2"></div>
+        `;
+        document.getElementById('wchName').addEventListener('input', e => { ch.channelName = e.target.value; updateStage(); });
+        document.getElementById('wchFol').addEventListener('input', e => { ch.followers = e.target.value; updateStage(); });
+        document.getElementById('wchFolAt').addEventListener('input', e => { ch.autoFollowAtSec = parseFloat(e.target.value) || 0; updateStage(); });
+        document.getElementById('wchVer').addEventListener('change', e => { ch.verified = e.target.checked; updateStage(); });
+        document.getElementById('wchAvFile').addEventListener('change', e => { readImageFileAsDataUrl(e.target.files[0], u => { ch.avatarUrl = u; renderContentEditor(); updateStage(); }); });
+        const clr = document.getElementById('wchAvClr');
+        if (clr) clr.addEventListener('click', () => { ch.avatarUrl = ''; renderContentEditor(); updateStage(); });
+
+        const list = document.getElementById('wchPostsList');
+        ch.posts.forEach((p, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>Post #${idx + 1}</span>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">🖼️ Photo<input type="file" accept="image/*" class="wcp-photo hidden" /></label>
+                ${p.photoUrl ? '<button class="wcp-clr-photo text-rose-300">Clear Img</button>' : ''}
+                <button class="wcp-del text-rose-400">✕</button>
+              </div>
+            </div>
+            <textarea rows="2" class="wcp-text w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white">${escHtml(p.text)}</textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="${escHtml(p.time)}" class="wcp-time rounded bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-white" />
+              <input type="number" step="0.2" min="0.2" value="${p.delayBefore}" class="wcp-delay rounded bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-white" title="Delay before (sec)" />
+            </div>
+          `;
+          card.querySelector('.wcp-text').addEventListener('input', e => { p.text = e.target.value; updateStage(); });
+          card.querySelector('.wcp-time').addEventListener('input', e => { p.time = e.target.value; updateStage(); });
+          card.querySelector('.wcp-delay').addEventListener('input', e => { p.delayBefore = parseFloat(e.target.value) || 0.5; syncDurationAndStage(); });
+          card.querySelector('.wcp-photo').addEventListener('change', e => { readImageFileAsDataUrl(e.target.files[0], u => { p.photoUrl = u; renderContentEditor(); updateStage(); }); });
+          const cp = card.querySelector('.wcp-clr-photo');
+          if (cp) cp.addEventListener('click', () => { p.photoUrl = ''; renderContentEditor(); updateStage(); });
+          card.querySelector('.wcp-del').addEventListener('click', () => { if (ch.posts.length > 1) { ch.posts.splice(idx, 1); renderContentEditor(); syncDurationAndStage(); } });
+          list.appendChild(card);
+        });
+        document.getElementById('btnAddWchPost').addEventListener('click', () => {
+          ch.posts.push({ id: 'wcp_' + Date.now(), text: 'New verified channel update 🔥', time: state.device.clock || '4:26 PM', delayBefore: 1.2, photoUrl: '', reactions: [{ em: '🔥', count: 1850 }, { em: '❤️', count: 940 }], forwardedCount: 42 });
+          renderContentEditor(); syncDurationAndStage();
+        });
+      }
+
+      else if (state.mode === 'wa_community') {
+        const cm = state.wa_community;
+        container.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+            <div class="flex items-center gap-2">
+              ${EngineKit.renderAvatarPicker({ url: cm.avatarUrl, initials: cm.initials, color: cm.color, inputId: 'wcmAvFile', clearId: 'wcmAvClr', title: 'Upload community icon' })}
+              <input id="wcmName" type="text" value="${escHtml(cm.name)}" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white font-semibold" />
+            </div>
+            <input id="wcmMeta" type="text" value="${escHtml(cm.memberMeta)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs text-white" />
+            <div class="pt-1 border-t border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-[10px] text-emerald-300 font-semibold uppercase">Live Incoming Announcement</label>
+                <input id="wcmDelay" type="number" step="0.2" min="0.3" value="${cm.announcementDelaySec}" class="w-16 rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-[11px] text-white text-center" title="Delay (sec)" />
+              </div>
+              <input id="wcmAnnTitle" type="text" value="${escHtml(cm.announcementTitle)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" />
+              <textarea id="wcmAnnText" rows="2" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white">${escHtml(cm.announcementText)}</textarea>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">Linked Groups (${cm.groups.length})</span>
+            <button id="btnAddWcmGrp" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">+ Add Group</button>
+          </div>
+          <div id="wcmGroupsList" class="space-y-1.5"></div>
+        `;
+        document.getElementById('wcmName').addEventListener('input', e => { cm.name = e.target.value; updateStage(); });
+        document.getElementById('wcmMeta').addEventListener('input', e => { cm.memberMeta = e.target.value; updateStage(); });
+        document.getElementById('wcmDelay').addEventListener('input', e => { cm.announcementDelaySec = parseFloat(e.target.value) || 1.5; syncDurationAndStage(); });
+        document.getElementById('wcmAnnTitle').addEventListener('input', e => { cm.announcementTitle = e.target.value; updateStage(); });
+        document.getElementById('wcmAnnText').addEventListener('input', e => { cm.announcementText = e.target.value; updateStage(); });
+        document.getElementById('wcmAvFile').addEventListener('change', e => { readImageFileAsDataUrl(e.target.files[0], u => { cm.avatarUrl = u; renderContentEditor(); updateStage(); }); });
+        const clr = document.getElementById('wcmAvClr');
+        if (clr) clr.addEventListener('click', () => { cm.avatarUrl = ''; renderContentEditor(); updateStage(); });
+
+        const gl = document.getElementById('wcmGroupsList');
+        cm.groups.forEach((g, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-2 rounded-lg bg-slate-900/70 border border-slate-800 space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-center gap-1.5">
+              <input type="text" value="${escHtml(g.name)}" class="wcg-name flex-1 rounded bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white font-medium" />
+              <input type="number" min="0" value="${g.unread}" class="wcg-unread w-12 rounded bg-slate-950 border border-slate-700 px-1.5 py-1 text-[11px] text-emerald-300 text-center" title="Unread count" />
+              <button class="wcg-del text-rose-400 text-xs px-1">✕</button>
+            </div>
+            <input type="text" value="${escHtml(g.lastMsg)}" class="wcg-msg w-full rounded bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-slate-300" />
+          `;
+          card.querySelector('.wcg-name').addEventListener('input', e => { g.name = e.target.value; updateStage(); });
+          card.querySelector('.wcg-unread').addEventListener('input', e => { g.unread = parseInt(e.target.value, 10) || 0; updateStage(); });
+          card.querySelector('.wcg-msg').addEventListener('input', e => { g.lastMsg = e.target.value; updateStage(); });
+          card.querySelector('.wcg-del').addEventListener('click', () => { if (cm.groups.length > 1) { cm.groups.splice(idx, 1); renderContentEditor(); updateStage(); } });
+          gl.appendChild(card);
+        });
+        document.getElementById('btnAddWcmGrp').addEventListener('click', () => {
+          cm.groups.push({ id: 'wcg_' + Date.now(), name: 'New Subgroup', initials: 'NG', color: '#14b8a6', lastMsg: 'Welcome everyone!', time: 'Now', unread: 3 });
+          renderContentEditor(); updateStage();
+        });
+      }
+
+      else if (state.mode === 'wa_contact') {
+        const ct = state.wa_contact;
+        container.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+            <div class="flex items-center gap-2">
+              ${EngineKit.renderAvatarPicker({ url: ct.avatarUrl, initials: ct.initials, color: ct.color, inputId: 'wctAvFile', clearId: 'wctAvClr', title: 'Upload contact photo' })}
+              <input id="wctName" type="text" value="${escHtml(ct.name)}" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[10px] text-slate-400">Phone Number</label><input id="wctPhone" type="text" value="${escHtml(ct.phone)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+              <div><label class="block text-[10px] text-slate-400">Media Count</label><input id="wctMedia" type="number" min="0" value="${ct.mediaCount}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            </div>
+            <div><label class="block text-[10px] text-slate-400">About / Bio</label><input id="wctBio" type="text" value="${escHtml(ct.bio)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400">Animated Reveal Action</label>
+                <select id="wctAct" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white">
+                  <option value="lock" ${ct.animateAction === 'lock' ? 'selected' : ''}>Toggle Chat Lock 🔒</option>
+                  <option value="block" ${ct.animateAction === 'block' ? 'selected' : ''}>Block Contact Reveal 🚫</option>
+                  <option value="none" ${ct.animateAction === 'none' ? 'selected' : ''}>Static Profile View</option>
+                </select>
+              </div>
+              <div><label class="block text-[10px] text-slate-400">Trigger At (sec)</label><input id="wctAt" type="number" step="0.2" min="0.5" value="${ct.actionAtSec}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            </div>
+          </div>
+        `;
+        document.getElementById('wctName').addEventListener('input', e => { ct.name = e.target.value; updateStage(); });
+        document.getElementById('wctPhone').addEventListener('input', e => { ct.phone = e.target.value; updateStage(); });
+        document.getElementById('wctMedia').addEventListener('input', e => { ct.mediaCount = parseInt(e.target.value, 10) || 0; updateStage(); });
+        document.getElementById('wctBio').addEventListener('input', e => { ct.bio = e.target.value; updateStage(); });
+        document.getElementById('wctAct').addEventListener('change', e => { ct.animateAction = e.target.value; updateStage(); });
+        document.getElementById('wctAt').addEventListener('input', e => { ct.actionAtSec = parseFloat(e.target.value) || 2.5; updateStage(); });
+        document.getElementById('wctAvFile').addEventListener('change', e => { readImageFileAsDataUrl(e.target.files[0], u => { ct.avatarUrl = u; renderContentEditor(); updateStage(); }); });
+        const clr = document.getElementById('wctAvClr');
+        if (clr) clr.addEventListener('click', () => { ct.avatarUrl = ''; renderContentEditor(); updateStage(); });
+      }
+
+      else if (state.mode === 'wa_payment') {
+        const py = state.wa_payment;
+        container.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
+            <div class="flex items-center gap-2">
+              ${EngineKit.renderAvatarPicker({ url: py.avatarUrl, initials: py.initials, color: py.color, inputId: 'wpyAvFile', clearId: 'wpyAvClr', title: 'Upload recipient photo' })}
+              <input id="wpyName" type="text" value="${escHtml(py.recipientName)}" class="flex-1 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[10px] text-slate-400">Amount (₹ / $)</label><input id="wpyAmt" type="text" value="${escHtml(py.amount)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-emerald-300 font-bold" /></div>
+              <div><label class="block text-[10px] text-slate-400">UPI / Handle</label><input id="wpyUpi" type="text" value="${escHtml(py.upiId)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            </div>
+            <div><label class="block text-[10px] text-slate-400">Payment Note</label><input id="wpyNote" type="text" value="${escHtml(py.note)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[10px] text-slate-400">Bank Account</label><input id="wpyBank" type="text" value="${escHtml(py.bankName)}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+              <div><label class="block text-[10px] text-slate-400">Processing (sec)</label><input id="wpyProc" type="number" step="0.2" min="0.8" value="${py.processingSec}" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-xs text-white" /></div>
+            </div>
+          </div>
+        `;
+        document.getElementById('wpyName').addEventListener('input', e => { py.recipientName = e.target.value; updateStage(); });
+        document.getElementById('wpyAmt').addEventListener('input', e => { py.amount = e.target.value; updateStage(); });
+        document.getElementById('wpyUpi').addEventListener('input', e => { py.upiId = e.target.value; updateStage(); });
+        document.getElementById('wpyNote').addEventListener('input', e => { py.note = e.target.value; updateStage(); });
+        document.getElementById('wpyBank').addEventListener('input', e => { py.bankName = e.target.value; updateStage(); });
+        document.getElementById('wpyProc').addEventListener('input', e => { py.processingSec = parseFloat(e.target.value) || 2.0; syncDurationAndStage(); });
+        document.getElementById('wpyAvFile').addEventListener('change', e => { readImageFileAsDataUrl(e.target.files[0], u => { py.avatarUrl = u; renderContentEditor(); updateStage(); }); });
+        const clr = document.getElementById('wpyAvClr');
+        if (clr) clr.addEventListener('click', () => { py.avatarUrl = ''; renderContentEditor(); updateStage(); });
       }
 
       else if (state.mode === 'tg_channel') {
@@ -3969,11 +4548,12 @@
             ${d.recIndicator ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9.5px] font-mono font-bold tracking-tight shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>${recStr}</span>` : ''}
           </div>
           ${isIos ? `
-            <div class="absolute left-1/2 -translate-x-1/2 top-2 w-[78px] h-[22px] bg-black rounded-full flex items-center justify-end pr-2">
-              <div class="w-2 h-2 rounded-full bg-[#1a2234] border border-slate-700"></div>
+            <div class="absolute left-1/2 -translate-x-1/2 top-2 w-[82px] h-[22px] bg-black rounded-full flex items-center justify-between px-2 shadow-inner border border-white/5">
+              <div class="w-1.5 h-1.5 rounded-full ${d.recIndicator ? 'bg-amber-400' : 'bg-transparent'}"></div>
+              <div class="w-2.5 h-2.5 rounded-full border border-slate-700/80" style="background:radial-gradient(circle at 35% 35%, #3b5998 0%, #0f172a 55%, #000000 100%);"></div>
             </div>
           ` : `
-            <div class="absolute left-1/2 -translate-x-1/2 top-2 w-3 h-3 bg-black rounded-full border border-slate-700/60"></div>
+            <div class="absolute left-1/2 -translate-x-1/2 top-2 w-3.5 h-3.5 rounded-full border border-slate-700/70" style="background:radial-gradient(circle at 35% 35%, #334155 0%, #090d16 65%, #000 100%);"></div>
           `}
           <div class="flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -3982,11 +4562,18 @@
               <rect x="12" y="8" width="3" height="13" rx="1"/>
               <rect x="17" y="4" width="3" height="17" rx="1" opacity="0.9"/>
             </svg>
-            <span class="text-[10px] font-bold">${escHtml(d.network)}</span>
-            <div class="flex items-center gap-0.5">
-              <div class="w-5 h-2.5 rounded-[3px] border border-current p-[1.5px] flex items-center">
-                <div class="h-full rounded-[1px] bg-current" style="width:${Math.min(100, Math.max(8, d.battery))}%"></div>
+            ${d.network === 'Wi-Fi' ? `
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            ` : `<span class="text-[10px] font-bold">${escHtml(d.network)}</span>`}
+            <div class="flex items-center">
+              <div class="w-[21px] h-[10.5px] rounded-[3px] border border-current p-[1.5px] flex items-center">
+                <div class="h-full rounded-[1px]" style="width:${Math.min(100, Math.max(8, d.battery))}%;background:${d.battery <= 20 ? '#ef4444' : 'currentColor'}"></div>
               </div>
+              <div class="w-[1.5px] h-[4px] rounded-r-[1px] bg-current opacity-80 ml-[1px]"></div>
             </div>
           </div>
         </div>
@@ -4056,7 +4643,8 @@
       for (const it of items) {
         if (it.msg.type !== 'system' && timeMs >= it.typingStart && timeMs < it.appearAt) {
           if (it.msg.sender === 'them') {
-            headerSub = it.msg.type === 'voice' ? 'recording audio...' : 'typing...';
+            const who = c.isGroup ? ((it.msg.authorName || 'Someone') + ' is ') : '';
+            headerSub = it.msg.type === 'voice' ? (who + 'recording audio...') : (who + 'typing...');
             headerSubGreen = true;
           } else if (it.msg.type === 'text' || it.msg.type === 'document' || it.msg.type === 'link') {
             const pct = Math.min(1, Math.max(0, (timeMs - it.typingStart) / Math.max(1, it.appearAt - it.typingStart)));
@@ -4071,7 +4659,7 @@
         }
         if (it.notifStart >= 0 && timeMs >= it.notifStart && timeMs <= it.notifEnd) {
           activeNotif = {
-            sender: c.contactName,
+            sender: c.isGroup ? `${it.msg.authorName || 'Member'} · ${c.contactName}` : c.contactName,
             text: it.msg.type === 'voice' ? '🎤 Voice message' : (it.msg.type === 'photo' ? ('📷 ' + (it.msg.text || 'Photo')) : (it.msg.type === 'link' ? ('🔗 ' + (it.msg.linkTitle || it.msg.linkUrl || it.msg.text)) : it.msg.text)),
             style: EngineKit.notifStyle(timeMs - it.notifStart, it.notifEnd - timeMs)
           };
@@ -4113,7 +4701,15 @@
         }
         const isMe = m.sender === 'me';
         const prev = idx > 0 ? visibleItems[idx - 1].msg : null;
-        const isFirstInGroup = !prev || prev.type === 'system' || prev.sender !== m.sender;
+        const isFirstInGroup = !prev || prev.type === 'system' || prev.sender !== m.sender || (c.isGroup && !isMe && (prev.authorName || '') !== (m.authorName || ''));
+        const gmObj = (c.isGroup && !isMe && Array.isArray(c.groupMembers))
+          ? (c.groupMembers.find(mb => mb.name === m.authorName) || null)
+          : null;
+        const gmPalette = ['#06cf9c', '#53bdeb', '#f59e0b', '#ec4899', '#a78bfa', '#34d399'];
+        const gmFallbackCol = gmPalette[Math.abs((m.authorName || 'A').charCodeAt(0)) % gmPalette.length];
+        const memberColor = gmObj ? gmObj.color : gmFallbackCol;
+        const memberInitials = gmObj ? (gmObj.initials || gmObj.name.slice(0,2).toUpperCase()) : ((m.authorName || c.contactName || 'U').slice(0,2).toUpperCase());
+        const memberAvatarUrl = gmObj ? gmObj.avatarUrl : '';
         const isNowDeleted = m.type === 'deleted' || (it.deletedAt > 0 && timeMs >= it.deletedAt);
 
         // Tick progression
@@ -4127,7 +4723,7 @@
           <div class="mb-1.5 rounded-md px-2 py-1 text-[10px] border-l-[3px] ${
             dark ? 'bg-black/25 border-[#06cf9c]' : 'bg-black/5 border-[#00a884]'
           }">
-            <div class="font-semibold ${isMe ? 'text-[#06cf9c]' : 'text-[#53bdeb]'}">${escHtml(quoted.sender === 'me' ? 'You' : c.contactName)}</div>
+            <div class="font-semibold ${isMe ? 'text-[#06cf9c]' : 'text-[#53bdeb]'}">${escHtml(quoted.sender === 'me' ? 'You' : (c.isGroup ? (quoted.authorName || c.contactName) : c.contactName))}</div>
             <div class="truncate opacity-80">${escHtml(quoted.type === 'voice' ? '🎤 Voice message' : (quoted.type === 'photo' ? '📷 ' + (quoted.text || 'Photo') : (quoted.type === 'link' ? '🔗 ' + (quoted.linkTitle || quoted.linkUrl) : quoted.text)))}</div>
           </div>
         ` : '';
@@ -4296,13 +4892,19 @@
           ? `<div class="text-[10px] italic opacity-70 mb-0.5 flex items-center gap-1">${m.forwarded === 'many' ? '↪↪ Forwarded many times' : '↪ Forwarded'}</div>`
           : '';
 
+        const groupAvHtml = (c.isGroup && !isMe)
+          ? (isFirstInGroup
+              ? `<div class="mr-1.5 mt-0.5 shrink-0">${EngineKit.renderAvatar({ url: memberAvatarUrl, initials: memberInitials, color: memberColor, sizeClass: 'w-6 h-6 text-[9px]' })}</div>`
+              : `<div class="w-6 mr-1.5 shrink-0"></div>`)
+          : '';
         return `
-          <div class="flex ${isMe ? 'justify-end' : 'justify-start'} ${isFirstInGroup ? 'mt-2' : 'mt-0.5'} ${showReaction ? 'mb-3' : ''}">
-            <div class="anim-bubble relative max-w-[82%] rounded-xl px-2.5 py-1.5 shadow-sm ${isFirstInGroup ? (isMe ? 'rounded-tr-none' : 'rounded-tl-none') : ''}"
+          <div class="flex items-start ${isMe ? 'justify-end' : 'justify-start'} ${isFirstInGroup ? 'mt-2' : 'mt-0.5'} ${showReaction ? 'mb-3' : ''}">
+            ${groupAvHtml}
+            <div class="anim-bubble relative ${c.isGroup && !isMe ? 'max-w-[78%]' : 'max-w-[82%]'} rounded-xl px-2.5 py-1.5 shadow-sm ${isFirstInGroup ? (isMe ? 'rounded-tr-none' : 'rounded-tl-none') : ''}"
                  style="background:${isMe ? meBubble : themBubble}; color:${msgTextCol}; ${EngineKit.popStyle(timeMs - it.appearAt)}">
               ${isFirstInGroup && isMe ? `<svg class="absolute -right-2 top-0 w-2.5 h-3" style="color:${meBubble}" viewBox="0 0 8 13" fill="currentColor"><path d="M5.188 1H0v11.193l6.467-8.625C7.526 2.156 6.958 1 5.188 1z"/></svg>` : ''}
               ${isFirstInGroup && !isMe ? `<svg class="absolute -left-2 top-0 w-2.5 h-3" style="color:${themBubble}" viewBox="0 0 8 13" fill="currentColor"><path d="M1.533 3.568L8 12.193V1H2.812C1.042 1 .474 2.156 1.533 3.568z"/></svg>` : ''}
-              ${c.isGroup && !isMe && isFirstInGroup ? `<div class="text-[10.5px] font-bold text-[#06cf9c] mb-0.5">${escHtml(m.authorName || c.contactName)}</div>` : ''}
+              ${c.isGroup && !isMe && isFirstInGroup ? `<div class="text-[10.5px] font-bold mb-0.5" style="color:${memberColor}">${escHtml(m.authorName || c.contactName)}</div>` : ''}
               ${fwdHtml}
               ${!isNowDeleted ? replyHtml : ''}
               <div class="flex flex-wrap items-end gap-x-2">
@@ -4631,6 +5233,344 @@
     // =========================================================================
     // 7B. AUTHENTIC TELEGRAM RENDERERS (CHAT, CHANNEL, CHAT LIST, SECRET CHAT)
     // =========================================================================
+    function renderWaChannelScreen(timeMs) {
+      const d = state.device;
+      const ch = state.wa_channel;
+      const dark = d.theme === 'dark';
+      const bg = dark ? 'bg-[#0b141a] text-[#e9edef]' : 'bg-[#efeae2] text-[#111b21]';
+      const hdr = dark ? 'bg-[#1f2c34]' : 'bg-[#008069] text-white';
+      const cardBg = dark ? 'bg-[#1f2c34]' : 'bg-white';
+      const muted = dark ? 'text-[#8696a0]' : 'text-[#667781]';
+
+      const followAt = (Number(ch.autoFollowAtSec) || 1.8) * 1000;
+      const isFollowing = followAt > 0 && timeMs >= followAt;
+      if (playback.playing && isFollowing && !playback.triggeredSounds.has('wch_follow')) {
+        playback.triggeredSounds.add('wch_follow');
+        SFX.playSend();
+      }
+
+      let cursor = 300;
+      const visiblePosts = [];
+      for (const p of ch.posts) {
+        cursor += Math.max(0.35, Number(p.delayBefore) || 1) * 1000;
+        if (timeMs >= cursor) {
+          visiblePosts.push({ p, appearAt: cursor });
+          if (playback.playing && !playback.triggeredSounds.has('wch_' + p.id)) {
+            playback.triggeredSounds.add('wch_' + p.id);
+            SFX.playReceive();
+          }
+        }
+        cursor += 650;
+      }
+
+      return `
+        <div class="flex flex-col h-full w-full relative select-none overflow-hidden ${bg}">
+          ${renderOSStatusBar(!dark && false, timeMs)}
+          <div class="${hdr} px-3 py-2 flex items-center justify-between gap-2 shrink-0 shadow-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base leading-none">←</span>
+              ${EngineKit.renderAvatar({ url: ch.avatarUrl, initials: ch.initials, color: ch.color, sizeClass: 'w-8 h-8 text-xs' })}
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold flex items-center gap-1 truncate">
+                  <span class="truncate">${escHtml(ch.channelName)}</span>
+                  ${ch.verified ? '<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#00a884] text-white text-[8px] shrink-0">✓</span>' : ''}
+                </div>
+                <div class="text-[10px] opacity-80 truncate">${escHtml(ch.followers)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-1 rounded-full text-[10.5px] font-bold transition ${isFollowing ? 'bg-white/15 text-emerald-300 border border-emerald-400/40' : 'bg-[#00a884] text-[#0b141a]'}">${isFollowing ? 'Following' : 'Follow'}</span>
+              <span class="text-sm opacity-80">⋮</span>
+            </div>
+          </div>
+
+          <div id="waChatFeed" class="flex-1 min-h-0 overflow-y-auto px-3 py-3 space-y-3 ${d.wallpaper ? (dark ? 'wa-doodle-dark' : 'wa-doodle-light') : ''}">
+            <div class="flex justify-center"><span class="px-2.5 py-0.5 rounded-lg text-[10px] font-medium ${dark ? 'bg-[#182229] text-[#8696a0]' : 'bg-white/90 text-[#54656f]'} shadow-sm">Today</span></div>
+            ${visiblePosts.map(({ p, appearAt }) => {
+              const bump = Math.floor(Math.max(0, timeMs - appearAt) / 450);
+              return `
+                <div class="${cardBg} rounded-2xl rounded-tl-sm p-2.5 shadow-sm max-w-[92%] space-y-2" style="${EngineKit.popStyle(timeMs - appearAt)}">
+                  ${p.photoUrl ? `<img src="${escHtml(p.photoUrl)}" class="w-full h-36 object-cover rounded-xl" alt="Channel post" />` : ''}
+                  <div class="text-[12.5px] leading-snug whitespace-pre-wrap">${escHtml(p.text)}</div>
+                  <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <div class="flex items-center gap-1 flex-wrap">
+                      ${(p.reactions || []).map((r, ri) => {
+                        const liveCnt = (r.count || 100) + bump * (ri === 0 ? 14 : 6);
+                        const fmtCnt = liveCnt >= 1000 ? (liveCnt / 1000).toFixed(1) + 'K' : String(liveCnt);
+                        return `<span class="px-1.5 py-0.5 rounded-full text-[10px] ${dark ? 'bg-[#2a3942] text-[#e9edef]' : 'bg-slate-100 text-slate-700'} font-medium">${r.em} ${fmtCnt}</span>`;
+                      }).join('')}
+                    </div>
+                    <span class="text-[9.5px] ${muted} shrink-0">${escHtml(p.time)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="${dark ? 'bg-[#1f2c34] border-white/10 text-[#8696a0]' : 'bg-white border-slate-200 text-[#667781]'} border-t px-4 py-2.5 text-center text-[11px] shrink-0">
+            Channel · Only admins can send messages
+          </div>
+          <div class="h-3.5 ${dark ? 'bg-[#1f2c34]' : 'bg-white'} flex items-center justify-center shrink-0"><div class="w-28 h-1 rounded-full ${dark ? 'bg-white/25' : 'bg-black/20'}"></div></div>
+        </div>
+      `;
+    }
+
+    function renderWaCommunityScreen(timeMs) {
+      const d = state.device;
+      const cm = state.wa_community;
+      const dark = d.theme === 'dark';
+      const bg = dark ? 'bg-[#0b141a] text-[#e9edef]' : 'bg-[#f0f2f5] text-[#111b21]';
+      const card = dark ? 'bg-[#111b21]' : 'bg-white';
+      const muted = dark ? 'text-[#8696a0]' : 'text-[#667781]';
+      const annAt = (Number(cm.announcementDelaySec) || 1.6) * 1000;
+      const annArrived = timeMs >= annAt;
+
+      if (playback.playing && annArrived && !playback.triggeredSounds.has('wcm_ann')) {
+        playback.triggeredSounds.add('wcm_ann');
+        SFX.playNotification();
+      }
+
+      return `
+        <div class="flex flex-col h-full w-full relative select-none overflow-hidden ${bg}">
+          ${renderOSStatusBar(!dark, timeMs)}
+          ${annArrived && timeMs <= annAt + 2600 ? renderPushNotification(cm.name, cm.announcementTitle, 'whatsapp', EngineKit.notifStyle(timeMs - annAt, (annAt + 2600) - timeMs)) : ''}
+
+          <div class="${card} px-3.5 pt-2 pb-3 border-b ${dark ? 'border-white/10' : 'border-slate-200'} shrink-0">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-base">←</span>
+              <span class="text-xs font-semibold ${muted}">Community</span>
+              <span class="text-sm">⋮</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center font-bold text-white shrink-0 shadow" style="background:${cm.color}">
+                ${cm.avatarUrl ? `<img src="${escHtml(cm.avatarUrl)}" class="w-full h-full object-cover" alt="Community" />` : `<span class="text-lg">👥</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="text-[15px] font-bold truncate">${escHtml(cm.name)}</div>
+                <div class="text-[11px] ${muted} truncate">${escHtml(cm.memberMeta)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="waChatFeed" class="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
+            <div class="${card} rounded-2xl p-3 border ${annArrived ? 'border-[#00a884]/60' : (dark ? 'border-white/10' : 'border-slate-200')} space-y-1.5 shadow-sm" style="${annArrived ? EngineKit.popStyle(timeMs - annAt) : ''}">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-xl bg-[#00a884]/20 text-[#00a884] flex items-center justify-center text-sm">📢</span>
+                  <div>
+                    <div class="text-xs font-bold">Announcements</div>
+                    <div class="text-[10px] ${muted}">${annArrived ? 'New admin broadcast' : 'All community members'}</div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="text-[9.5px] ${annArrived ? 'text-[#00a884] font-semibold' : muted}">${escHtml(cm.announcementTime)}</span>
+                  ${annArrived ? '<span class="mt-0.5 w-4 h-4 rounded-full bg-[#00a884] text-[#0b141a] text-[9px] font-bold flex items-center justify-center">1</span>' : ''}
+                </div>
+              </div>
+              ${annArrived ? `
+                <div class="mt-1.5 p-2 rounded-xl ${dark ? 'bg-[#1f2c34]' : 'bg-emerald-50'} text-[11.5px] leading-snug">
+                  <div class="font-bold text-[#00a884] mb-0.5">${escHtml(cm.announcementTitle)}</div>
+                  <div>${escHtml(cm.announcementText)}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="text-[10.5px] font-bold uppercase tracking-wider ${muted} px-1">Groups you're in</div>
+            <div class="${card} rounded-2xl divide-y ${dark ? 'divide-white/5' : 'divide-slate-100'} overflow-hidden">
+              ${cm.groups.map(g => `
+                <div class="px-3 py-2.5 flex items-center gap-2.5">
+                  ${EngineKit.renderAvatar({ url: g.avatarUrl, initials: g.initials, color: g.color, sizeClass: 'w-9 h-9 text-xs' })}
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[12.5px] font-semibold truncate">${escHtml(g.name)}</span>
+                      <span class="text-[9.5px] ${g.unread > 0 ? 'text-[#00a884] font-semibold' : muted} shrink-0">${escHtml(g.time)}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                      <span class="text-[11px] ${muted} truncate">${escHtml(g.lastMsg)}</span>
+                      ${g.unread > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#00a884] text-[#0b141a] text-[9px] font-bold shrink-0">${g.unread}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="h-3.5 flex items-center justify-center shrink-0"><div class="w-28 h-1 rounded-full ${dark ? 'bg-white/25' : 'bg-black/20'}"></div></div>
+        </div>
+      `;
+    }
+
+    function renderWaContactScreen(timeMs) {
+      const d = state.device;
+      const ct = state.wa_contact;
+      const dark = d.theme === 'dark';
+      const bg = dark ? 'bg-[#0b141a] text-[#e9edef]' : 'bg-[#f0f2f5] text-[#111b21]';
+      const card = dark ? 'bg-[#111b21]' : 'bg-white';
+      const muted = dark ? 'text-[#8696a0]' : 'text-[#667781]';
+      const actAt = (Number(ct.actionAtSec) || 2.8) * 1000;
+      const triggered = ct.animateAction !== 'none' && timeMs >= actAt;
+
+      if (playback.playing && triggered && !playback.triggeredSounds.has('wct_act')) {
+        playback.triggeredSounds.add('wct_act');
+        SFX.playSend();
+      }
+
+      return `
+        <div class="flex flex-col h-full w-full relative select-none overflow-hidden ${bg}">
+          ${renderOSStatusBar(!dark, timeMs)}
+          <div class="px-3.5 py-2 flex items-center justify-between shrink-0">
+            <span class="text-base">←</span>
+            <span class="text-xs font-semibold ${muted}">Contact info</span>
+            <span class="text-sm">⋮</span>
+          </div>
+
+          <div id="waChatFeed" class="flex-1 min-h-0 overflow-y-auto px-3 pb-4 space-y-2.5">
+            <div class="${card} rounded-2xl py-4 px-3 flex flex-col items-center text-center shadow-sm">
+              ${EngineKit.renderAvatar({ url: ct.avatarUrl, initials: ct.initials, color: ct.color, sizeClass: 'w-20 h-20 text-2xl', extraClass: 'shadow-lg mb-2' })}
+              <div class="text-[17px] font-bold">${escHtml(ct.name)}</div>
+              <div class="text-xs ${muted} mt-0.5">${escHtml(ct.phone)}</div>
+              <div class="grid grid-cols-4 gap-2 w-full mt-3.5">
+                ${[['📞','Audio'],['📹','Video'],['💸','Pay'],['🔍','Search']].map(([ic, lb]) => `
+                  <div class="py-2 rounded-xl border ${dark ? 'border-white/10 bg-[#182229]' : 'border-slate-200 bg-slate-50'} flex flex-col items-center gap-0.5">
+                    <span class="text-sm">${ic}</span>
+                    <span class="text-[10px] text-[#00a884] font-semibold">${lb}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="${card} rounded-2xl p-3 space-y-0.5">
+              <div class="text-[12.5px]">${escHtml(ct.bio)}</div>
+              <div class="text-[10px] ${muted}">${escHtml(ct.bioDate)}</div>
+            </div>
+
+            <div class="${card} rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="${muted} font-medium">Media, links, and docs</span>
+                <span class="${muted}">${ct.mediaCount} ›</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${['from-emerald-600 to-teal-800','from-indigo-600 to-purple-800','from-amber-500 to-rose-700','from-sky-500 to-blue-800'].map((g, i) => `
+                  <div class="h-12 rounded-lg bg-gradient-to-br ${g} flex items-center justify-center text-xs text-white/90 font-bold">${['🎬','📸','📄','🎵'][i]}</div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="${card} rounded-2xl divide-y ${dark ? 'divide-white/5' : 'divide-slate-100'} text-xs">
+              <div class="px-3 py-2.5 flex items-center justify-between">
+                <span>⏱️ Disappearing messages</span>
+                <span class="${muted} text-[11px]">${escHtml(ct.disappearing)}</span>
+              </div>
+              <div class="px-3 py-2.5 flex items-center justify-between">
+                <div>
+                  <div class="font-medium">🔒 Chat lock</div>
+                  <div class="text-[10px] ${muted}">Lock and hide this chat on this device</div>
+                </div>
+                <div class="w-9 h-5 rounded-full p-0.5 transition ${(ct.animateAction === 'lock' && triggered) ? 'bg-[#00a884]' : (dark ? 'bg-slate-700' : 'bg-slate-300')}">
+                  <div class="w-4 h-4 rounded-full bg-white shadow transition-transform ${(ct.animateAction === 'lock' && triggered) ? 'translate-x-4' : ''}"></div>
+                </div>
+              </div>
+              <div class="px-3 py-2.5 flex items-center gap-2">
+                <span>🔐</span>
+                <div>
+                  <div class="font-medium">Encryption</div>
+                  <div class="text-[10px] ${muted}">Messages and calls are end-to-end encrypted.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="${card} rounded-2xl p-3 space-y-2 text-xs font-semibold">
+              <div class="flex items-center justify-between text-rose-400">
+                <span>🚫 ${ct.animateAction === 'block' && triggered ? `Blocked ${escHtml(ct.name)}` : `Block ${escHtml(ct.name)}`}</span>
+                ${ct.animateAction === 'block' && triggered ? '<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[9.5px]">Blocked</span>' : ''}
+              </div>
+              <div class="text-rose-400/90">👎 Report ${escHtml(ct.name)}</div>
+            </div>
+          </div>
+          <div class="h-3.5 flex items-center justify-center shrink-0"><div class="w-28 h-1 rounded-full ${dark ? 'bg-white/25' : 'bg-black/20'}"></div></div>
+        </div>
+      `;
+    }
+
+    function renderWaPaymentScreen(timeMs) {
+      const d = state.device;
+      const py = state.wa_payment;
+      const dark = d.theme === 'dark';
+      const procMs = Math.max(0.8, Number(py.processingSec) || 2.2) * 1000;
+      const paid = timeMs >= procMs;
+
+      if (playback.playing && paid && !playback.triggeredSounds.has('wpy_paid')) {
+        playback.triggeredSounds.add('wpy_paid');
+        SFX.playNotification();
+      }
+
+      const bg = dark ? 'bg-[#0b141a] text-white' : 'bg-[#f8fafc] text-slate-900';
+      const card = dark ? 'bg-[#111b21] border-white/10' : 'bg-white border-slate-200';
+      const muted = dark ? 'text-[#8696a0]' : 'text-slate-500';
+      const spinDeg = Math.round((timeMs / 8) % 360);
+
+      return `
+        <div class="flex flex-col h-full w-full relative select-none overflow-hidden ${bg}">
+          ${renderOSStatusBar(!dark, timeMs)}
+          <div class="px-3.5 py-2 flex items-center justify-between shrink-0">
+            <span class="text-base">✕</span>
+            <span class="text-xs font-semibold ${muted}">WhatsApp Pay · UPI</span>
+            <span class="text-sm">⋮</span>
+          </div>
+
+          <div class="flex-1 min-h-0 flex flex-col items-center justify-center px-5 text-center space-y-4">
+            ${paid ? `
+              <div class="w-20 h-20 rounded-full bg-[#00a884] flex items-center justify-center text-white text-4xl font-bold shadow-xl shadow-emerald-500/30" style="${EngineKit.reactStyle(timeMs - procMs)}">✓</div>
+              <div style="${EngineKit.popStyle(timeMs - procMs)}">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#00a884]">Payment Successful</div>
+                <div class="text-4xl font-extrabold tracking-tight mt-1">${escHtml(py.amount)}</div>
+                <div class="text-xs ${muted} mt-1">Paid to <strong class="${dark ? 'text-white' : 'text-slate-900'}">${escHtml(py.recipientName)}</strong></div>
+              </div>
+            ` : `
+              <div class="w-16 h-16 rounded-full border-4 border-[#00a884]/25 border-t-[#00a884]" style="transform:rotate(${spinDeg}deg)"></div>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Processing UPI Payment...</div>
+                <div class="text-3xl font-extrabold tracking-tight mt-1">${escHtml(py.amount)}</div>
+                <div class="text-xs ${muted} mt-1">Paying ${escHtml(py.recipientName)}</div>
+              </div>
+            `}
+
+            <div class="w-full ${card} border rounded-2xl p-3.5 text-left space-y-2.5 shadow-sm">
+              <div class="flex items-center gap-2.5 pb-2 border-b ${dark ? 'border-white/10' : 'border-slate-100'}">
+                ${EngineKit.renderAvatar({ url: py.avatarUrl, initials: py.initials, color: py.color, sizeClass: 'w-9 h-9 text-xs' })}
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${escHtml(py.recipientName)}</div>
+                  <div class="text-[10.5px] ${muted} truncate">${escHtml(py.upiId)}</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="${muted}">Note</span>
+                <span class="font-medium truncate max-w-[180px]">${escHtml(py.note)}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="${muted}">Paid from</span>
+                <span class="font-medium">${escHtml(py.bankName)}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="${muted}">UPI Ref ID</span>
+                <span class="font-mono text-[10px] ${muted}">${escHtml(py.txnId)}</span>
+              </div>
+            </div>
+
+            <div class="text-[10px] ${muted} flex items-center gap-1.5 pt-1">
+              <span>🔒</span> Powered by <strong>BHIM UPI</strong> · Secured by WhatsApp
+            </div>
+          </div>
+
+          <div class="px-5 pb-4 shrink-0">
+            <div class="w-full py-2.5 rounded-full text-center text-xs font-bold ${paid ? 'bg-[#00a884] text-[#0b141a]' : (dark ? 'bg-white/10 text-white/50' : 'bg-slate-200 text-slate-500')}">
+              ${paid ? 'Done · Back to Chat' : 'Verifying with bank...'}
+            </div>
+          </div>
+          <div class="h-3.5 flex items-center justify-center shrink-0"><div class="w-28 h-1 rounded-full ${dark ? 'bg-white/25' : 'bg-black/20'}"></div></div>
+        </div>
+      `;
+    }
+
     function renderTgChatScreen(timeMs) {
       const d = state.device;
       const c = state.tg_chat;
@@ -7069,6 +8009,10 @@
       else if (state.mode === 'chatlist') phone.innerHTML = renderChatListScreen(timeMs);
       else if (state.mode === 'status') phone.innerHTML = renderStatusScreen(timeMs);
       else if (state.mode === 'calls') phone.innerHTML = renderCallsScreen(timeMs);
+      else if (state.mode === 'wa_channel') phone.innerHTML = renderWaChannelScreen(timeMs);
+      else if (state.mode === 'wa_community') phone.innerHTML = renderWaCommunityScreen(timeMs);
+      else if (state.mode === 'wa_contact') phone.innerHTML = renderWaContactScreen(timeMs);
+      else if (state.mode === 'wa_payment') phone.innerHTML = renderWaPaymentScreen(timeMs);
       else if (state.mode === 'tg_chat') phone.innerHTML = renderTgChatScreen(timeMs);
       else if (state.mode === 'tg_channel') phone.innerHTML = renderTgChannelScreen(timeMs);
       else if (state.mode === 'tg_chatlist') phone.innerHTML = renderTgChatListScreen(timeMs);
@@ -7091,6 +8035,20 @@
       else if (state.mode === 'fb_notifications') phone.innerHTML = renderFbNotifScreen(timeMs);
       else if (state.mode === 'yt_video') renderYtVideoInto(phone, timeMs);
       else if (state.mode === 'yt_shorts') renderYtShortsInto(phone, timeMs);
+
+      const rippleHtml = EngineKit.renderTouchRippleOverlay(timeMs);
+      if (rippleHtml) {
+        let ripLayer = phone.querySelector('.engine-touch-ripple-layer');
+        if (!ripLayer) {
+          ripLayer = document.createElement('div');
+          ripLayer.className = 'engine-touch-ripple-layer pointer-events-none absolute inset-0 z-50 overflow-hidden';
+          phone.appendChild(ripLayer);
+        }
+        ripLayer.innerHTML = rippleHtml;
+      } else {
+        const oldRip = phone.querySelector('.engine-touch-ripple-layer');
+        if (oldRip) oldRip.innerHTML = '';
+      }
 
       const feed = document.getElementById('waChatFeed');
       if (feed) feed.scrollTop = feed.scrollHeight;
@@ -7174,6 +8132,14 @@
       document.getElementById('cfgKeyboard').checked = state.device.showKeyboard;
       document.getElementById('cfgHumanTyping').checked = state.device.humanTyping;
       document.getElementById('cfgSafeZone').checked = state.device.safeZone;
+      const elRip = document.getElementById('cfgTouchRipples');
+      if (elRip) elRip.checked = state.device.showTouchRipples !== false;
+      const elKp = document.getElementById('cfgKeyPopup');
+      if (elKp) elKp.checked = state.device.keyPopup !== false;
+      const elGs = document.getElementById('cfgGlassSheen');
+      if (elGs) elGs.checked = state.device.glassSheen !== false;
+      const elBf = document.getElementById('cfgBezelFinish');
+      if (elBf) elBf.value = state.device.bezelFinish || 'titanium';
 
       document.getElementById('cfgAspect').value = state.video.aspect;
       document.getElementById('cfgResolution').value = state.video.resolution;
@@ -7272,6 +8238,53 @@
     document.getElementById('cfgKeyboard').addEventListener('change', e => { state.device.showKeyboard = e.target.checked; updateStage(); });
     document.getElementById('cfgHumanTyping').addEventListener('change', e => { state.device.humanTyping = e.target.checked; updateStage(); });
     document.getElementById('cfgSafeZone').addEventListener('change', e => { state.device.safeZone = e.target.checked; updateStage(); });
+    document.getElementById('cfgTouchRipples').addEventListener('change', e => { state.device.showTouchRipples = e.target.checked; renderFrameAt(playback.currentMs); });
+    document.getElementById('cfgKeyPopup').addEventListener('change', e => { state.device.keyPopup = e.target.checked; renderFrameAt(playback.currentMs); });
+    document.getElementById('cfgGlassSheen').addEventListener('change', e => { state.device.glassSheen = e.target.checked; updateStage(); });
+    document.getElementById('cfgBezelFinish').addEventListener('change', e => {
+      state.device.bezelFinish = e.target.value;
+      const phone = document.getElementById('phoneViewport');
+      if (phone) {
+        phone.style.borderColor = e.target.value === 'titanium' ? '#71717a' : (e.target.value === 'matte' ? '#0f172a' : '#334155');
+      }
+      updateStage();
+    });
+    document.getElementById('btnPresetIphone').addEventListener('click', () => {
+      Object.assign(state.device, { os: 'ios', network: '5G', battery: 92, bezelFinish: 'titanium', showTouchRipples: true, keyPopup: true, glassSheen: true, humanTyping: true, recIndicator: true });
+      syncFormInputs();
+      updateStage();
+      showToast('Applied iPhone 16 Pro (iOS) realism preset');
+    });
+    document.getElementById('btnPresetPixel').addEventListener('click', () => {
+      Object.assign(state.device, { os: 'android', network: '5G', battery: 86, bezelFinish: 'matte', showTouchRipples: true, keyPopup: true, glassSheen: true, humanTyping: true, recIndicator: true });
+      syncFormInputs();
+      updateStage();
+      showToast('Applied Pixel 9 Pro (Android) realism preset');
+    });
+
+    // Pro Studio Keyboard Shortcuts (Space: Play/Pause, Arrows: Scrub, R: Restart, E: Live Edit)
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (playback.playing) pausePlayback(); else startPlayback();
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        pausePlayback();
+        const stepMs = e.shiftKey ? 100 : 500;
+        playback.currentMs = Math.max(0, Math.min(playback.totalMs, playback.currentMs + (e.key === 'ArrowRight' ? stepMs : -stepMs)));
+        renderFrameAt(playback.currentMs);
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        playback.currentMs = 0;
+        playback.triggeredSounds.clear();
+        startPlayback();
+      } else if (e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        if (window.LiveEditor) window.LiveEditor.setEnabled(!window.LiveEditor.enabled);
+      }
+    });
 
     document.getElementById('cfgAspect').addEventListener('change', e => { state.video.aspect = e.target.value; updateStage(); });
     document.getElementById('cfgResolution').addEventListener('change', e => { state.video.resolution = e.target.value; updateStage(); });
@@ -7707,16 +8720,29 @@
         ctx.shadowColor = 'rgba(0,0,0,0.68)';
         ctx.shadowBlur = Math.round(targetH * 0.06);
         ctx.shadowOffsetY = Math.round(targetH * 0.02);
-        drawRoundedRectPath(ctx, px - bezel, py - bezel, phoneW + bezel * 2, phoneH + bezel * 2, radius + bezel);
-        ctx.fillStyle = '#1e293b';
-        ctx.fill();
-        ctx.restore();
+            drawRoundedRectPath(ctx, px - bezel, py - bezel, phoneW + bezel * 2, phoneH + bezel * 2, radius + bezel);
+            const finish = (state.device && state.device.bezelFinish) || 'titanium';
+            ctx.fillStyle = finish === 'titanium' ? '#52525b' : (finish === 'matte' ? '#0f172a' : '#1e293b');
+            ctx.fill();
+            ctx.lineWidth = Math.max(1.5, bezel * 0.25);
+            ctx.strokeStyle = finish === 'titanium' ? 'rgba(228,228,231,0.45)' : 'rgba(148,163,184,0.22)';
+            ctx.stroke();
+            ctx.restore();
 
-        ctx.save();
-        drawRoundedRectPath(ctx, px, py, phoneW, phoneH, radius);
-        ctx.clip();
-        ctx.drawImage(snap, px, py, phoneW, phoneH);
-        ctx.restore();
+            ctx.save();
+            drawRoundedRectPath(ctx, px, py, phoneW, phoneH, radius);
+            ctx.clip();
+            ctx.drawImage(snap, px, py, phoneW, phoneH);
+            if (state.device && state.device.glassSheen) {
+              const sheen = ctx.createLinearGradient(px, py, px + phoneW * 0.75, py + phoneH * 0.55);
+              sheen.addColorStop(0, 'rgba(255,255,255,0.10)');
+              sheen.addColorStop(0.32, 'rgba(255,255,255,0.03)');
+              sheen.addColorStop(0.33, 'rgba(255,255,255,0)');
+              sheen.addColorStop(1, 'rgba(255,255,255,0)');
+              ctx.fillStyle = sheen;
+              ctx.fillRect(px, py, phoneW, phoneH);
+            }
+            ctx.restore();
       }
     }
 
@@ -7726,6 +8752,7 @@
         return;
       }
       recAbort = false;
+      if (window.LiveEditor && window.LiveEditor.enabled) window.LiveEditor.setEnabled(false);
       pausePlayback();
 
       const btnRec = document.getElementById('btnBrowserRecord');
@@ -8136,6 +9163,648 @@
 
     document.getElementById('btnBrowserRecord').addEventListener('click', recordBrowserVideo);
     document.getElementById('btnCancelRecord').addEventListener('click', () => { recAbort = true; });
+
+    // =========================================================================
+    // 12. INTERACTIVE LIVE EDIT ENGINE (CLICK-TO-EDIT ON LIVE PHONE PREVIEW)
+    // =========================================================================
+    const LiveEditor = {
+      enabled: false,
+      undoStack: [],
+      hoveredEl: null,
+      pendingAvatarTarget: null,
+
+      pushUndo() {
+        try {
+          const snap = JSON.stringify(state);
+          if (this.undoStack.length && this.undoStack[this.undoStack.length - 1] === snap) return;
+          this.undoStack.push(snap);
+          if (this.undoStack.length > 20) this.undoStack.shift();
+          this.syncUndoBtn();
+        } catch (_) {}
+      },
+
+      undo() {
+        if (!this.undoStack.length) return;
+        try {
+          const snap = this.undoStack.pop();
+          state = JSON.parse(snap);
+          this.closePopover();
+          renderAll();
+          this.syncUndoBtn();
+          showToast('Undid last live edit');
+        } catch (_) {}
+      },
+
+      syncUndoBtn() {
+        const btn = document.getElementById('btnLiveUndo');
+        if (!btn) return;
+        btn.disabled = this.undoStack.length === 0;
+        btn.textContent = this.undoStack.length ? `↺ Undo (${this.undoStack.length})` : '↺ Undo';
+      },
+
+      setEnabled(flag, resumeOnExit = false) {
+        this.enabled = !!flag;
+        document.body.classList.toggle('live-edit-active', this.enabled);
+        const btn = document.getElementById('btnLiveEditToggle');
+        const lbl = document.getElementById('liveEditLabel');
+        const hud = document.getElementById('liveEditHud');
+        if (btn && lbl) {
+          if (this.enabled) {
+            btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-semibold text-emerald-300 border border-emerald-400 flex items-center gap-1.5 transition shadow-sm shadow-emerald-500/20';
+            lbl.textContent = 'Live Edit: ON';
+          } else {
+            btn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 flex items-center gap-1.5 transition';
+            lbl.textContent = 'Live Edit';
+          }
+        }
+        if (hud) hud.classList.toggle('hidden', !this.enabled);
+        if (this.enabled) {
+          pausePlayback();
+          this.syncUndoBtn();
+        } else {
+          this.clearHover();
+          this.closePopover();
+          if (resumeOnExit) startPlayback();
+        }
+      },
+
+      clearHover() {
+        if (this.hoveredEl) {
+          this.hoveredEl.classList.remove('live-edit-hover', 'live-edit-avatar-hover');
+          this.hoveredEl = null;
+        }
+      },
+
+      closePopover() {
+        const pop = document.getElementById('liveEditPopover');
+        if (pop) pop.classList.add('hidden');
+        this.pendingAvatarTarget = null;
+      },
+
+      positionPopover(anchorEl) {
+        const pop = document.getElementById('liveEditPopover');
+        const wrap = document.getElementById('stageWrapper');
+        if (!pop || !wrap) return;
+        pop.classList.remove('hidden');
+        const wRect = wrap.getBoundingClientRect();
+        const aRect = anchorEl.getBoundingClientRect();
+        const popW = 288;
+        const popH = Math.min(360, pop.offsetHeight || 220);
+
+        let left = (aRect.right - wRect.left) + 12;
+        if (left + popW > wRect.width - 12) {
+          left = (aRect.left - wRect.left) - popW - 12;
+        }
+        if (left < 12) {
+          left = Math.max(12, Math.min(wRect.width - popW - 12, (aRect.left - wRect.left)));
+        }
+        let top = (aRect.top - wRect.top) - 10;
+        top = Math.max(54, Math.min(wRect.height - popH - 12, top));
+
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+      },
+
+      isAvatarElement(el) {
+        if (!el || !el.classList) return false;
+        if (el.tagName === 'IMG' && el.classList.contains('rounded-full')) return true;
+        if (el.tagName === 'DIV' && el.classList.contains('rounded-full') && el.classList.contains('font-bold') && (el.textContent || '').trim().length <= 3) return true;
+        return false;
+      },
+
+      findAvatarTarget(el) {
+        const modeObj = state[state.mode];
+        const imgSrc = el.tagName === 'IMG' ? (el.getAttribute('src') || '') : '';
+        const txt = (el.textContent || '').trim();
+
+        // Check if it's "You" avatar
+        if ((imgSrc && state.device.myAvatarUrl && imgSrc === state.device.myAvatarUrl) || txt === 'YO') {
+          return { obj: state.device, key: 'myAvatarUrl', label: 'Your Profile Picture' };
+        }
+
+        // Check top-level contact/channel avatar in current mode
+        if (modeObj && typeof modeObj === 'object') {
+          if ('avatarUrl' in modeObj) {
+            if ((imgSrc && modeObj.avatarUrl === imgSrc) || (txt && (modeObj.avatarInitials === txt || modeObj.initials === txt))) {
+              return { obj: modeObj, key: 'avatarUrl', label: `${modeObj.contactName || modeObj.channel || modeObj.name || 'Profile'} Avatar` };
+            }
+          }
+          // Search nested arrays (comments, posts, chats, items, reels, shorts, notifications)
+          const matches = [];
+          const scan = (node, labelHint) => {
+            if (!node || typeof node !== 'object') return;
+            if (Array.isArray(node)) {
+              node.forEach(item => scan(item, labelHint));
+              return;
+            }
+            if ('avatarUrl' in node) {
+              const name = node.name || node.user || node.channel || node.contactName || labelHint || 'User';
+              const init = node.initials || node.avatarInitials || '';
+              if ((imgSrc && node.avatarUrl === imgSrc) || (txt && init === txt)) {
+                matches.push({ obj: node, key: 'avatarUrl', label: `${name} Avatar` });
+              }
+            }
+            for (const k of Object.keys(node)) {
+              if (typeof node[k] === 'object' && node[k] !== null) scan(node[k], k);
+            }
+          };
+          scan(modeObj, state.mode);
+          if (matches.length) return matches[0];
+          if ('avatarUrl' in modeObj) {
+            return { obj: modeObj, key: 'avatarUrl', label: `${modeObj.contactName || modeObj.channel || 'Contact'} Avatar` };
+          }
+        }
+        return { obj: state.device, key: 'myAvatarUrl', label: 'Your Profile Picture' };
+      },
+
+      getActiveChatMessages() {
+        const chatModes = ['chat', 'tg_chat', 'tg_secret', 'ig_dm', 'x_dm', 'fb_messenger'];
+        if (chatModes.includes(state.mode) && state[state.mode] && Array.isArray(state[state.mode].messages)) {
+          return state[state.mode].messages;
+        }
+        return null;
+      },
+
+      resolveClickedTarget(rawEl) {
+        const phone = document.getElementById('phoneViewport');
+        if (!rawEl || !phone || !phone.contains(rawEl)) return null;
+
+        // 1. Check avatar click first
+        let cur = rawEl;
+        while (cur && cur !== phone) {
+          if (this.isAvatarElement(cur)) {
+            return { kind: 'avatar', el: cur, target: this.findAvatarTarget(cur) };
+          }
+          cur = cur.parentElement;
+        }
+
+        // Collect candidate texts walking up 4 levels from clicked element
+        const candidates = [];
+        cur = rawEl;
+        for (let depth = 0; depth < 5 && cur && cur !== phone; depth++, cur = cur.parentElement) {
+          const t = (cur.textContent || '').replace(/\s+/g, ' ').trim();
+          if (t && t.length <= 420) candidates.push({ el: cur, text: t });
+        }
+
+        // 2. Check OS clock click
+        for (const c of candidates) {
+          if (c.text === state.device.clock) {
+            return { kind: 'field', el: c.el, obj: state.device, key: 'clock', label: 'Device Clock', multiline: false };
+          }
+        }
+
+        // 3. Check chat message bubble match (exact or substring match on message text)
+        const msgs = this.getActiveChatMessages();
+        if (msgs) {
+          for (const c of candidates) {
+            const idx = msgs.findIndex(m => {
+              const mt = (m.text || '').replace(/\s+/g, ' ').trim();
+              if (!mt) return false;
+              return c.text === mt || (c.text.includes(mt) && mt.length >= 3);
+            });
+            if (idx !== -1) {
+              return { kind: 'chat_msg', el: c.el, messages: msgs, index: idx };
+            }
+          }
+        }
+
+        // 4. Universal deep string match inside state[state.mode]
+        const modeObj = state[state.mode];
+        const skipKeys = new Set(['id', 'color', 'avatarColor', 'avatarUrl', 'videoUrl', 'mediaUrl', 'bg', 'type', 'sender', 'badge', 'kind', 'os', 'theme', 'aspect', 'resolution']);
+        const allFields = [];
+        const collectFields = (node, pathLabel) => {
+          if (!node || typeof node !== 'object') return;
+          if (Array.isArray(node)) {
+            node.forEach((item, i) => collectFields(item, `${pathLabel} #${i + 1}`));
+            return;
+          }
+          for (const k of Object.keys(node)) {
+            const v = node[k];
+            if (typeof v === 'string' && !skipKeys.has(k) && v.trim().length > 0) {
+              allFields.push({ obj: node, key: k, val: v.replace(/\s+/g, ' ').trim(), label: k });
+            } else if (typeof v === 'object' && v !== null) {
+              collectFields(v, k);
+            }
+          }
+        };
+        collectFields(modeObj, state.mode);
+
+        // Pass A: Exact match on any candidate text
+        for (const c of candidates) {
+          const hit = allFields.find(f => f.val === c.text);
+          if (hit) {
+            return { kind: 'field', el: c.el, obj: hit.obj, key: hit.key, label: hit.label, multiline: hit.val.length > 36 || hit.key === 'text' || hit.key === 'caption' };
+          }
+        }
+        // Pass B: Stripped prefix match (e.g. "🎵 Original audio", "📌 Pinned by @...")
+        for (const c of candidates) {
+          const hit = allFields.find(f => f.val.length >= 4 && c.text.includes(f.val));
+          if (hit) {
+            return { kind: 'field', el: c.el, obj: hit.obj, key: hit.key, label: hit.label, multiline: hit.val.length > 36 || hit.key === 'text' || hit.key === 'caption' };
+          }
+        }
+
+        return null;
+      },
+
+      openAvatarPopover(anchorEl, target) {
+        this.pendingAvatarTarget = target;
+        document.getElementById('liveEditPopTitle').textContent = `📷 ${target.label}`;
+        const body = document.getElementById('liveEditPopBody');
+        const hasImg = !!(target.obj && target.obj[target.key]);
+        body.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            ${hasImg
+              ? `<img src="${escHtml(target.obj[target.key])}" class="w-11 h-11 rounded-full object-cover border border-slate-600" alt="Avatar" />`
+              : `<div class="w-11 h-11 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-base">👤</div>`}
+            <div class="flex-1 text-[11px] text-slate-300">Swap this profile photo directly on the phone preview.</div>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="livePopUploadAv" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">📷 Upload Photo</button>
+            ${hasImg ? `<button id="livePopClearAv" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition">Remove</button>` : ''}
+          </div>
+        `;
+        this.positionPopover(anchorEl);
+        document.getElementById('livePopUploadAv').addEventListener('click', () => {
+          const inp = document.getElementById('liveAvatarFileInput');
+          if (inp) { inp.value = ''; inp.click(); }
+        });
+        const clr = document.getElementById('livePopClearAv');
+        if (clr) {
+          clr.addEventListener('click', () => {
+            this.pushUndo();
+            target.obj[target.key] = '';
+            renderContentEditor();
+            syncFormInputs();
+            renderFrameAt(playback.currentMs);
+            this.closePopover();
+            showToast('Removed profile photo');
+          });
+        }
+      },
+
+      openFieldPopover(anchorEl, obj, key, label, multiline) {
+        const pretty = label.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+        document.getElementById('liveEditPopTitle').textContent = `✏️ ${pretty}`;
+        const body = document.getElementById('liveEditPopBody');
+        const curVal = obj[key] || '';
+        body.innerHTML = `
+          ${multiline
+            ? `<textarea id="livePopInput" rows="3" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 outline-none px-2.5 py-2 text-xs text-white resize-y">${escHtml(curVal)}</textarea>`
+            : `<input id="livePopInput" type="text" value="${escHtml(curVal)}" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 outline-none px-2.5 py-1.5 text-xs text-white" />`}
+          <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <span>Updates phone &amp; sidebar live</span>
+            <button id="livePopDoneBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Done</button>
+          </div>
+        `;
+        this.positionPopover(anchorEl);
+        const inp = document.getElementById('livePopInput');
+        let pushed = false;
+        inp.focus();
+        inp.select();
+        inp.addEventListener('input', () => {
+          if (!pushed) { this.pushUndo(); pushed = true; }
+          obj[key] = inp.value;
+          renderFrameAt(playback.currentMs);
+        });
+        inp.addEventListener('change', () => {
+          renderContentEditor();
+          syncFormInputs();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { this.closePopover(); }
+          if ((!multiline && e.key === 'Enter') || (multiline && e.key === 'Enter' && (e.metaKey || e.ctrlKey))) {
+            e.preventDefault();
+            renderContentEditor();
+            syncFormInputs();
+            this.closePopover();
+          }
+        });
+        document.getElementById('livePopDoneBtn').addEventListener('click', () => {
+          renderContentEditor();
+          syncFormInputs();
+          this.closePopover();
+        });
+      },
+
+      openChatMsgPopover(anchorEl, messages, idx) {
+        const msg = messages[idx];
+        if (!msg) return;
+        document.getElementById('liveEditPopTitle').textContent = `💬 Bubble #${idx + 1} (${msg.sender === 'me' ? 'You' : 'Them'})`;
+        const body = document.getElementById('liveEditPopBody');
+        const reactions = ['❤️', '🔥', '😂', '👍', '😮', '🙏'];
+        body.innerHTML = `
+          <textarea id="livePopMsgText" rows="3" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 outline-none px-2.5 py-2 text-xs text-white resize-y">${escHtml(msg.text || '')}</textarea>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="livePopToggleSender" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium">
+              Sender: <strong class="text-emerald-300">${msg.sender === 'me' ? 'You' : 'Them'}</strong> ⇄
+            </button>
+            <input id="livePopMsgTime" type="text" value="${escHtml(msg.time || '')}" placeholder="Time" class="rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-white" />
+          </div>
+          ${(state[state.mode] && state[state.mode].isGroup && msg.sender === 'them') ? `
+            <div class="space-y-1">
+              <input id="livePopAuthor" type="text" value="${escHtml(msg.authorName || '')}" placeholder="Member name..." class="w-full rounded-lg bg-slate-950 border border-emerald-500/40 px-2 py-1 text-[11px] text-emerald-200 font-semibold" />
+              ${Array.isArray(state[state.mode].groupMembers) ? `
+                <div class="flex flex-wrap gap-1">
+                  ${state[state.mode].groupMembers.map(mb => `<button type="button" data-live-member="${escHtml(mb.name)}" class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${msg.authorName === mb.name ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${escHtml(mb.name)}</button>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[10px] text-slate-400 mr-0.5">React:</span>
+            ${reactions.map(em => `<button type="button" data-live-react="${em}" class="w-6 h-6 rounded-md ${msg.reaction === em ? 'bg-emerald-500/30 border border-emerald-400' : 'bg-slate-800 hover:bg-slate-700'} text-xs flex items-center justify-center">${em}</button>`).join('')}
+            <button type="button" data-live-react="" class="px-1.5 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-300">✕</button>
+          </div>
+          <div class="flex items-center gap-2 text-[10px] text-slate-300">
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="livePopEdited" type="checkbox" ${msg.edited ? 'checked' : ''} class="accent-emerald-500" /> Edited</label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="livePopFwd" type="checkbox" ${msg.forwarded ? 'checked' : ''} class="accent-emerald-500" /> Forwarded</label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input id="livePopNotif" type="checkbox" ${msg.showNotification ? 'checked' : ''} class="accent-emerald-500" /> Notif</label>
+          </div>
+          <div class="flex items-center justify-between gap-1 pt-1 border-t border-slate-800">
+            <div class="flex items-center gap-1">
+              <button id="livePopMoveUp" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]" title="Move up">↑</button>
+              <button id="livePopMoveDn" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]" title="Move down">↓</button>
+              <button id="livePopAddReply" type="button" class="px-2 py-1 rounded-lg bg-sky-600/80 hover:bg-sky-500 text-white text-[11px] font-semibold">+ Reply</button>
+            </div>
+            <button id="livePopDelMsg" type="button" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-[11px]">🗑</button>
+          </div>
+        `;
+        this.positionPopover(anchorEl);
+
+        const ta = document.getElementById('livePopMsgText');
+        let pushed = false;
+        ta.focus();
+        ta.addEventListener('input', () => {
+          if (!pushed) { this.pushUndo(); pushed = true; }
+          msg.text = ta.value;
+          renderFrameAt(playback.currentMs);
+        });
+        ta.addEventListener('change', () => { renderContentEditor(); });
+
+        document.getElementById('livePopMsgTime').addEventListener('input', (e) => {
+          this.pushUndo();
+          msg.time = e.target.value;
+          renderFrameAt(playback.currentMs);
+        });
+        const lpAuth = document.getElementById('livePopAuthor');
+        if (lpAuth) {
+          lpAuth.addEventListener('input', (e) => {
+            this.pushUndo();
+            msg.authorName = e.target.value;
+            renderFrameAt(playback.currentMs);
+          });
+          lpAuth.addEventListener('change', () => { renderContentEditor(); });
+        }
+        body.querySelectorAll('[data-live-member]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.pushUndo();
+            msg.authorName = btn.getAttribute('data-live-member');
+            renderContentEditor();
+            renderFrameAt(playback.currentMs);
+            this.openChatMsgPopover(anchorEl, messages, idx);
+          });
+        });
+
+        document.getElementById('livePopToggleSender').addEventListener('click', () => {
+          this.pushUndo();
+          msg.sender = msg.sender === 'me' ? 'them' : 'me';
+          renderContentEditor();
+          syncDurationAndStage();
+          this.openChatMsgPopover(anchorEl, messages, idx);
+        });
+
+        body.querySelectorAll('[data-live-react]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.pushUndo();
+            msg.reaction = btn.getAttribute('data-live-react') || '';
+            renderContentEditor();
+            renderFrameAt(playback.currentMs);
+            this.openChatMsgPopover(anchorEl, messages, idx);
+          });
+        });
+
+        ['livePopEdited', 'livePopFwd', 'livePopNotif'].forEach(id => {
+          const cb = document.getElementById(id);
+          cb.addEventListener('change', () => {
+            this.pushUndo();
+            if (id === 'livePopEdited') msg.edited = cb.checked;
+            if (id === 'livePopFwd') msg.forwarded = cb.checked;
+            if (id === 'livePopNotif') msg.showNotification = cb.checked;
+            renderContentEditor();
+            renderFrameAt(playback.currentMs);
+          });
+        });
+
+        document.getElementById('livePopMoveUp').addEventListener('click', () => {
+          if (idx <= 0) return;
+          this.pushUndo();
+          [messages[idx - 1], messages[idx]] = [messages[idx], messages[idx - 1]];
+          renderContentEditor();
+          syncDurationAndStage();
+          this.openChatMsgPopover(anchorEl, messages, idx - 1);
+        });
+
+        document.getElementById('livePopMoveDn').addEventListener('click', () => {
+          if (idx >= messages.length - 1) return;
+          this.pushUndo();
+          [messages[idx + 1], messages[idx]] = [messages[idx], messages[idx + 1]];
+          renderContentEditor();
+          syncDurationAndStage();
+          this.openChatMsgPopover(anchorEl, messages, idx + 1);
+        });
+
+        document.getElementById('livePopAddReply').addEventListener('click', () => {
+          this.pushUndo();
+          const newMsg = {
+            id: 'm_' + Date.now(),
+            sender: msg.sender === 'me' ? 'them' : 'me',
+            type: 'text',
+            text: 'New live reply ✨',
+            time: state.device.clock || '4:26 PM',
+            delayBefore: 0.7,
+            typingDuration: 1.1,
+            reaction: ''
+          };
+          messages.splice(idx + 1, 0, newMsg);
+          renderContentEditor();
+          syncDurationAndStage();
+          playback.currentMs = playback.totalMs;
+          renderFrameAt(playback.currentMs);
+          this.openChatMsgPopover(anchorEl, messages, idx + 1);
+          showToast('Added reply bubble!');
+        });
+
+        document.getElementById('livePopDelMsg').addEventListener('click', () => {
+          if (messages.length <= 1) { showToast('Keep at least 1 message', 'amber'); return; }
+          this.pushUndo();
+          messages.splice(idx, 1);
+          renderContentEditor();
+          syncDurationAndStage();
+          this.closePopover();
+          showToast('Deleted message bubble');
+        });
+      },
+
+      quickAddItem() {
+        this.pushUndo();
+        const msgs = this.getActiveChatMessages();
+        if (msgs) {
+          const last = msgs[msgs.length - 1];
+          const newMsg = {
+            id: 'm_' + Date.now(),
+            sender: last && last.sender === 'me' ? 'them' : 'me',
+            type: 'text',
+            text: 'Just added live on stage! 🚀',
+            time: state.device.clock || '4:26 PM',
+            delayBefore: 0.8,
+            typingDuration: 1.2,
+            reaction: ''
+          };
+          msgs.push(newMsg);
+          renderContentEditor();
+          syncDurationAndStage();
+          playback.currentMs = playback.totalMs;
+          renderFrameAt(playback.currentMs);
+          const phone = document.getElementById('phoneViewport');
+          this.openChatMsgPopover(phone, msgs, msgs.length - 1);
+          showToast('Added live message — edit it right here!');
+          return;
+        }
+        const m = state[state.mode];
+        if (m && Array.isArray(m.comments)) {
+          const newCmt = { id: 'c_' + Date.now(), user: '@live_viewer', name: 'Live Viewer', initials: 'LV', color: '#10b981', avatarUrl: '', time: 'Just now', text: 'Added directly in Live Edit! 🔥', likes: 12, delayBefore: 0.9 };
+          m.comments.push(newCmt);
+          renderContentEditor();
+          syncDurationAndStage();
+          playback.currentMs = playback.totalMs;
+          renderFrameAt(playback.currentMs);
+          this.openFieldPopover(document.getElementById('phoneViewport'), newCmt, 'text', 'Comment Text', true);
+          showToast('Added live comment!');
+          return;
+        }
+        if (m && Array.isArray(m.items)) {
+          const newIt = { id: 'n_' + Date.now(), user: 'Aarav', initials: 'AS', color: '#3b82f6', avatarUrl: '', kind: 'like', text: 'liked your latest update', time: 'now', unread: true, section: 'New', delayBefore: 0.8 };
+          m.items.push(newIt);
+          renderContentEditor();
+          syncDurationAndStage();
+          playback.currentMs = playback.totalMs;
+          renderFrameAt(playback.currentMs);
+          this.openFieldPopover(document.getElementById('phoneViewport'), newIt, 'text', 'Notification Text', false);
+          showToast('Added live notification!');
+          return;
+        }
+        showToast('Click any text or avatar on the phone to edit it live!');
+      },
+
+      init() {
+        const phone = document.getElementById('phoneViewport');
+        const btnToggle = document.getElementById('btnLiveEditToggle');
+        if (btnToggle) btnToggle.addEventListener('click', () => this.setEnabled(!this.enabled));
+        const btnDone = document.getElementById('btnLiveDone');
+        if (btnDone) btnDone.addEventListener('click', () => this.setEnabled(false, true));
+        const btnClosePop = document.getElementById('btnCloseLivePop');
+        if (btnClosePop) btnClosePop.addEventListener('click', () => this.closePopover());
+        const btnUndo = document.getElementById('btnLiveUndo');
+        if (btnUndo) btnUndo.addEventListener('click', () => this.undo());
+        const btnAdd = document.getElementById('btnLiveQuickAdd');
+        if (btnAdd) btnAdd.addEventListener('click', () => this.quickAddItem());
+        const btnTheme = document.getElementById('btnLiveTheme');
+        if (btnTheme) btnTheme.addEventListener('click', () => {
+          this.pushUndo();
+          state.device.theme = state.device.theme === 'dark' ? 'light' : 'dark';
+          syncFormInputs();
+          renderFrameAt(playback.currentMs);
+        });
+        const btnAspect = document.getElementById('btnLiveAspect');
+        if (btnAspect) btnAspect.addEventListener('click', () => {
+          this.pushUndo();
+          state.video.aspect = state.video.aspect === '9:16' ? '16:9' : '9:16';
+          syncFormInputs();
+          updateStage();
+        });
+
+        const avInput = document.getElementById('liveAvatarFileInput');
+        if (avInput) {
+          avInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            const target = this.pendingAvatarTarget;
+            if (!file || !target) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              this.pushUndo();
+              target.obj[target.key] = reader.result;
+              renderContentEditor();
+              syncFormInputs();
+              renderFrameAt(playback.currentMs);
+              this.closePopover();
+              showToast(`Updated ${target.label}!`);
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (phone) {
+          phone.addEventListener('mousemove', (e) => {
+            if (!this.enabled) return;
+            const resolved = this.resolveClickedTarget(e.target);
+            if (resolved && resolved.el !== this.hoveredEl) {
+              this.clearHover();
+              this.hoveredEl = resolved.el;
+              resolved.el.classList.add(resolved.kind === 'avatar' ? 'live-edit-avatar-hover' : 'live-edit-hover');
+            } else if (!resolved) {
+              this.clearHover();
+            }
+          });
+
+          phone.addEventListener('mouseleave', () => this.clearHover());
+
+          phone.addEventListener('click', (e) => {
+            if (!this.enabled) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const resolved = this.resolveClickedTarget(e.target);
+            if (!resolved) {
+              this.closePopover();
+              return;
+            }
+            if (resolved.kind === 'avatar') {
+              this.openAvatarPopover(resolved.el, resolved.target);
+            } else if (resolved.kind === 'chat_msg') {
+              this.openChatMsgPopover(resolved.el, resolved.messages, resolved.index);
+            } else if (resolved.kind === 'field') {
+              this.openFieldPopover(resolved.el, resolved.obj, resolved.key, resolved.label, resolved.multiline);
+            }
+          });
+
+          // Double-click shortcut: enter Live Edit directly on any element even when Live Edit is OFF
+          phone.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+            if (!this.enabled) this.setEnabled(true);
+            const resolved = this.resolveClickedTarget(e.target);
+            if (!resolved) return;
+            if (resolved.kind === 'avatar') this.openAvatarPopover(resolved.el, resolved.target);
+            else if (resolved.kind === 'chat_msg') this.openChatMsgPopover(resolved.el, resolved.messages, resolved.index);
+            else if (resolved.kind === 'field') this.openFieldPopover(resolved.el, resolved.obj, resolved.key, resolved.label, resolved.multiline);
+          });
+        }
+
+        // Keyboard shortcuts: Escape closes popover / exits Live Edit; Cmd/Ctrl+Z undoes in Live Edit
+        document.addEventListener('keydown', (e) => {
+          if (!this.enabled) return;
+          if (e.key === 'Escape') {
+            const pop = document.getElementById('liveEditPopover');
+            if (pop && !pop.classList.contains('hidden')) this.closePopover();
+            else this.setEnabled(false);
+          } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            this.undo();
+          }
+        });
+      }
+    };
+    window.LiveEditor = LiveEditor;
+    LiveEditor.init();
 
     window.addEventListener('resize', () => { if (state.video.aspect === '16:9') applyStageLayout(); });
     // Start cleanly from 0ms and play messages one-by-one smoothly with zero blank flicker
