@@ -116,6 +116,24 @@
       outline-offset: 2px;
       cursor: pointer !important;
     }
+
+    /* Real Device Skins & 3D Camera Rig */
+    #videoCanvasFrame {
+      perspective: 1150px;
+    }
+    #device3dRig {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-radius 0.25s ease;
+    }
+    .hw-btn {
+      position: absolute;
+      width: 3px;
+      border-radius: 2px;
+      pointer-events: none;
+      transition: background 0.25s ease;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-100">
@@ -301,22 +319,69 @@
               <input id="cfgHumanTyping" type="checkbox" class="w-4 h-4 accent-emerald-500" />
             </label>
 
-            <div class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 space-y-2">
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">Hardware &amp; Realism Presets</span>
+                <span class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">📱 Real Device Skin &amp; Hardware</span>
+                <label class="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
+                  <input id="cfgHwButtons" type="checkbox" class="accent-emerald-500" /> Side Buttons
+                </label>
               </div>
+              <select id="cfgDeviceSkin" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white font-medium">
+                <option value="iphone16pro">iPhone 16 Pro (Natural Titanium · Dynamic Island)</option>
+                <option value="iphone15black">iPhone 15 Pro (Black Titanium · Dynamic Island)</option>
+                <option value="s24ultra">Samsung Galaxy S24 Ultra (Sharp Corners · Punch-Hole)</option>
+                <option value="pixel9pro">Google Pixel 9 Pro (Polished Aluminum · Punch-Hole)</option>
+                <option value="frameless">Frameless Full-Bleed Screen (No Hardware Skin)</option>
+              </select>
               <div class="grid grid-cols-2 gap-1.5">
-                <button id="btnPresetIphone" type="button" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-100 transition">📱 iPhone 16 Pro</button>
-                <button id="btnPresetPixel" type="button" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-100 transition">🤖 Pixel 9 Pro</button>
+                <button id="btnPresetIphone" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10.5px] font-medium text-slate-100 transition">📱 iPhone 16 Pro</button>
+                <button id="btnPresetPixel" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10.5px] font-medium text-slate-100 transition">🤖 Pixel 9 Pro</button>
               </div>
               <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
-                <label for="cfgBezelFinish" class="text-[11px] text-slate-400">Phone Frame Finish</label>
+                <label for="cfgBezelFinish" class="text-[11px] text-slate-400">Frame Finish</label>
                 <select id="cfgBezelFinish" class="rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-[11px] text-slate-200">
                   <option value="titanium">Natural Titanium</option>
                   <option value="midnight">Midnight Slate</option>
                   <option value="matte">Matte Black</option>
+                  <option value="desert">Desert Gold</option>
                 </select>
               </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">🎥 3D Camera &amp; Motion Reality</span>
+                <button id="btnReset3dCam" type="button" class="text-[10px] text-slate-400 hover:text-white underline">Reset</button>
+              </div>
+              <select id="cfgCameraMode" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white font-medium">
+                <option value="flat">Flat Screen Recording (0° Standard)</option>
+                <option value="handheld">Natural Handheld Micro-Sway (Organic)</option>
+                <option value="orbit">Cinematic 3D Showcase Orbit (Smooth Sweep)</option>
+                <option value="hero_tilt">3D Isometric Hero Angle + Slow Push-In</option>
+                <option value="zoom_punch">Dynamic Action Zoom (Pulse on Events)</option>
+              </select>
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-0.5"><span>3D Tilt X</span><span id="valTiltX" class="font-mono text-sky-300">0°</span></div>
+                  <input id="cfgTiltX" type="range" min="-22" max="22" step="1" value="0" class="w-full accent-sky-500 h-1 bg-slate-700 rounded cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-0.5"><span>3D Rotate Y</span><span id="valRotY" class="font-mono text-sky-300">0°</span></div>
+                  <input id="cfgRotY" type="range" min="-28" max="28" step="1" value="0" class="w-full accent-sky-500 h-1 bg-slate-700 rounded cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-0.5"><span>Camera Zoom</span><span id="valCamZoom" class="font-mono text-sky-300">1.00x</span></div>
+                  <input id="cfgCamZoom" type="range" min="0.82" max="1.18" step="0.02" value="1" class="w-full accent-sky-500 h-1 bg-slate-700 rounded cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-0.5"><span>Motion Depth</span><span id="valMotionInt" class="font-mono text-sky-300">70%</span></div>
+                  <input id="cfgMotionInt" type="range" min="0" max="100" step="5" value="70" class="w-full accent-sky-500 h-1 bg-slate-700 rounded cursor-pointer" />
+                </div>
+              </div>
+              <label class="flex items-center justify-between pt-1 border-t border-slate-800/80 cursor-pointer">
+                <span class="text-[11px] text-slate-300">Interactive Mouse 3D Parallax (Preview)</span>
+                <input id="cfgMouse3d" type="checkbox" class="w-3.5 h-3.5 accent-sky-500" />
+              </label>
             </div>
 
             <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 cursor-pointer">
@@ -433,8 +498,15 @@
         </div>
         <input id="liveAvatarFileInput" type="file" accept="image/*" class="hidden" />
         <div id="videoCanvasFrame" class="relative overflow-hidden shadow-2xl shadow-black/70 border border-slate-700/60 transition-all duration-300 flex items-center justify-center">
-          <!-- Phone Viewport rendered here -->
-          <div id="phoneViewport" class="relative overflow-hidden flex flex-col select-none"></div>
+          <!-- 3D Hardware Device Rig (wraps Phone Viewport cleanly) -->
+          <div id="device3dRig" class="relative flex items-center justify-center">
+            <div id="hwButtonsLeft" class="pointer-events-none absolute -left-[4px] top-0 bottom-0 z-10"></div>
+            <div id="hwButtonsRight" class="pointer-events-none absolute -right-[4px] top-0 bottom-0 z-10"></div>
+            <!-- Phone Viewport rendered here -->
+            <div id="phoneViewport" class="relative overflow-hidden flex flex-col select-none"></div>
+            <!-- Dynamic 3D Specular Glass Sheen (preview overlay) -->
+            <div id="glassSheenOverlay" class="hidden pointer-events-none absolute inset-0 z-40 rounded-[inherit]"></div>
+          </div>
           <!-- Safe zone overlay (preview only) -->
           <div id="safeZoneOverlay" class="hidden pointer-events-none absolute inset-0 z-40">
             <div class="absolute top-0 inset-x-0 h-[12%] bg-rose-500/15 border-b border-dashed border-rose-400/60 flex items-end justify-center pb-1">
@@ -1012,6 +1084,14 @@
           keyPopup: true,
           glassSheen: true,
           bezelFinish: 'titanium',
+          deviceSkin: 'iphone16pro',
+          showHardwareButtons: true,
+          cameraMode: 'flat',
+          tiltX: 0,
+          rotY: 0,
+          camZoom: 1,
+          motionIntensity: 70,
+          mouse3d: true,
           safeZone: false
         },
         video: {
@@ -7238,6 +7318,123 @@
     // =========================================================================
     // 8. STAGE SIZING (9:16 vs 16:9) & FRAME RENDERER
     // =========================================================================
+    const DEVICE_SKINS = {
+      iphone16pro: { name: 'iPhone 16 Pro', os: 'ios', radius: 42, bezelPx: 7, finish: 'titanium', rimCol: '#8a8880', innerRim: 'rgba(255,255,255,0.22)', edgeCol: '#5c5b56', leftBtns: [{ t: 98, h: 22 }, { t: 138, h: 36 }, { t: 184, h: 36 }], rightBtns: [{ t: 148, h: 52 }, { t: 380, h: 32 }] },
+      iphone15black: { name: 'iPhone 15 Pro', os: 'ios', radius: 42, bezelPx: 7, finish: 'matte', rimCol: '#27272a', innerRim: 'rgba(255,255,255,0.12)', edgeCol: '#18181b', leftBtns: [{ t: 98, h: 22 }, { t: 138, h: 36 }, { t: 184, h: 36 }], rightBtns: [{ t: 148, h: 52 }] },
+      s24ultra: { name: 'Galaxy S24 Ultra', os: 'android', radius: 10, bezelPx: 5, finish: 'titanium', rimCol: '#71717a', innerRim: 'rgba(255,255,255,0.18)', edgeCol: '#3f3f46', leftBtns: [], rightBtns: [{ t: 120, h: 54 }, { t: 192, h: 30 }] },
+      pixel9pro: { name: 'Pixel 9 Pro', os: 'android', radius: 38, bezelPx: 6, finish: 'midnight', rimCol: '#94a3b8', innerRim: 'rgba(255,255,255,0.24)', edgeCol: '#475569', leftBtns: [], rightBtns: [{ t: 128, h: 30 }, { t: 174, h: 50 }] },
+      frameless: { name: 'Frameless', os: null, radius: 0, bezelPx: 0, finish: 'matte', rimCol: 'transparent', innerRim: 'transparent', edgeCol: 'transparent', leftBtns: [], rightBtns: [] }
+    };
+
+    const FINISH_COLORS = {
+      titanium: { rim: '#787670', edge: '#4b4a46', highlight: 'rgba(244,244,245,0.42)' },
+      midnight: { rim: '#1e293b', edge: '#0f172a', highlight: 'rgba(148,163,184,0.28)' },
+      matte: { rim: '#18181b', edge: '#09090b', highlight: 'rgba(255,255,255,0.15)' },
+      desert: { rim: '#b49473', edge: '#7c6248', highlight: 'rgba(254,243,199,0.45)' }
+    };
+
+    let mouseParallax = { x: 0, y: 0 };
+
+    function getActiveSkin() {
+      const skinKey = (state.device && state.device.deviceSkin) || 'iphone16pro';
+      const base = DEVICE_SKINS[skinKey] || DEVICE_SKINS.iphone16pro;
+      const fin = FINISH_COLORS[(state.device && state.device.bezelFinish) || base.finish] || FINISH_COLORS.titanium;
+      return { ...base, rimCol: skinKey === 'frameless' ? 'transparent' : fin.rim, edgeCol: skinKey === 'frameless' ? 'transparent' : fin.edge, highlightCol: fin.highlight };
+    }
+
+    function compute3DCameraPose(timeMs, includeMouse = false) {
+      const d = state.device || {};
+      const mode = d.cameraMode || 'flat';
+      const intensity = (d.motionIntensity != null ? Number(d.motionIntensity) : 70) / 100;
+      const tSec = (timeMs || 0) / 1000;
+      const totalSec = Math.max(1, (playback.totalMs || 10000) / 1000);
+      const prog = Math.min(1, Math.max(0, tSec / totalSec));
+
+      let rx = Number(d.tiltX) || 0;
+      let ry = Number(d.rotY) || 0;
+      let zoom = Number(d.camZoom) || 1;
+      let panY = 0;
+
+      if (mode === 'handheld') {
+        rx += (Math.sin(tSec * 1.35) * 2.4 + Math.cos(tSec * 0.7) * 1.1) * intensity;
+        ry += (Math.cos(tSec * 1.05) * 3.2 + Math.sin(tSec * 0.55) * 1.2) * intensity;
+        panY += Math.sin(tSec * 1.6) * 4.5 * intensity;
+        zoom *= (1 + Math.sin(tSec * 0.8) * 0.015 * intensity);
+      } else if (mode === 'orbit') {
+        ry += Math.sin(tSec * 0.85) * 15 * intensity;
+        rx += (4.5 + Math.cos(tSec * 0.65) * 3.5) * intensity;
+        panY += Math.sin(tSec * 1.1) * 3 * intensity;
+        zoom *= (0.94 + Math.cos(tSec * 0.85) * 0.03 * intensity);
+      } else if (mode === 'hero_tilt') {
+        rx += 7.5 * intensity;
+        ry += (-13 + prog * 8) * intensity;
+        zoom *= (0.92 + prog * 0.10 * intensity);
+      } else if (mode === 'zoom_punch') {
+        const pulse = Math.pow(Math.max(0, Math.sin(tSec * 2.1)), 6);
+        zoom *= (1 + pulse * 0.07 * intensity);
+        rx += (2.5 + pulse * 3.5) * intensity;
+        ry += Math.sin(tSec * 0.9) * 4.5 * intensity;
+      }
+
+      if (includeMouse && d.mouse3d && (!window.LiveEditor || !window.LiveEditor.enabled)) {
+        ry += mouseParallax.x * 8;
+        rx -= mouseParallax.y * 6;
+      }
+
+      const is3DActive = mode !== 'flat' || Math.abs(rx) > 0.2 || Math.abs(ry) > 0.2 || Math.abs(zoom - 1) > 0.01;
+      return { rx, ry, zoom, panY, is3DActive };
+    }
+
+    function apply3DCameraTransform(timeMs = playback.currentMs) {
+      const rig = document.getElementById('device3dRig');
+      const phone = document.getElementById('phoneViewport');
+      const sheen = document.getElementById('glassSheenOverlay');
+      const frame = document.getElementById('videoCanvasFrame');
+      if (!rig || !phone || !frame) return;
+
+      const isRenderMode = document.body.classList.contains('render-mode');
+      const isVertical = state.video.aspect === '9:16';
+      const skin = getActiveSkin();
+      const pose = compute3DCameraPose(timeMs, !isRenderMode);
+      const baseScale = parseFloat(rig.dataset.baseScale || '1') || 1;
+
+      const totalScale = baseScale * (pose.is3DActive && isVertical ? Math.min(0.92, pose.zoom * 0.88) : pose.zoom);
+      rig.style.transform = `translateY(${pose.panY.toFixed(2)}px) scale(${totalScale.toFixed(4)}) rotateX(${pose.rx.toFixed(2)}deg) rotateY(${pose.ry.toFixed(2)}deg)`;
+
+      // Dynamic 3D metallic side thickness + directional drop shadow
+      if (skin.bezelPx > 0 && (pose.is3DActive || !isVertical || !isRenderMode)) {
+        const edgeX = (-pose.ry * 0.42).toFixed(1);
+        const edgeY = (pose.rx * 0.35).toFixed(1);
+        const shadX = (-pose.ry * 1.4).toFixed(1);
+        const shadY = (20 + pose.rx * 1.2).toFixed(1);
+        phone.style.boxShadow = `${edgeX}px ${edgeY}px 0px ${skin.edgeCol}, ${shadX}px ${shadY}px 48px rgba(0,0,0,0.68), inset 0 0 0 1px ${skin.innerRim}`;
+      } else {
+        phone.style.boxShadow = 'none';
+      }
+
+      // Dynamic moving specular glass glare
+      if (sheen) {
+        if (state.device.glassSheen && (pose.is3DActive || !isVertical) && skin.bezelPx > 0) {
+          sheen.classList.remove('hidden');
+          const glarePos = Math.round(35 + pose.ry * 2.2);
+          sheen.style.background = `linear-gradient(${122 + pose.ry}deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) ${Math.max(12, glarePos - 14)}%, rgba(255,255,255,0) ${Math.max(22, glarePos)}%, rgba(255,255,255,0) 100%)`;
+        } else {
+          sheen.classList.add('hidden');
+        }
+      }
+
+      // Show studio backdrop behind 9:16 when 3D camera is active
+      if (isVertical && !isRenderMode) {
+        const backdrops = {
+          ambient: 'radial-gradient(circle at 30% 20%, #064e3b 0%, #0b141a 55%, #020617 100%)',
+          midnight: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #020617 100%)',
+          warm: 'radial-gradient(circle at 70% 30%, #7c2d12 0%, #1c1917 65%, #09090b 100%)',
+          solid: '#000000'
+        };
+        frame.style.background = pose.is3DActive ? (backdrops[state.video.backdrop] || backdrops.ambient) : '#000000';
+      }
+    }
+
     function applyStageLayout() {
       const frame = document.getElementById('videoCanvasFrame');
       const phone = document.getElementById('phoneViewport');
@@ -7252,6 +7449,17 @@
         solid: '#000000'
       };
 
+      const rig = document.getElementById('device3dRig');
+      const hwL = document.getElementById('hwButtonsLeft');
+      const hwR = document.getElementById('hwButtonsRight');
+      const skin = getActiveSkin();
+      const showBtns = !!(state.device.showHardwareButtons && skin.bezelPx > 0);
+
+      if (hwL && hwR) {
+        hwL.innerHTML = showBtns ? skin.leftBtns.map(b => `<div class="hw-btn" style="top:${b.t}px;height:${b.h}px;background:${skin.rimCol};box-shadow:-1px 0 2px rgba(0,0,0,0.5);"></div>`).join('') : '';
+        hwR.innerHTML = showBtns ? skin.rightBtns.map(b => `<div class="hw-btn" style="top:${b.t}px;height:${b.h}px;background:${skin.rimCol};box-shadow:1px 0 2px rgba(0,0,0,0.5);"></div>`).join('') : '';
+      }
+
       if (isVertical) {
         frame.style.aspectRatio = '';
         if (isRenderMode) {
@@ -7262,40 +7470,38 @@
           phone.style.transform = 'none';
           phone.style.borderRadius = '0px';
           phone.style.border = 'none';
-          phone.style.boxShadow = 'none';
+          if (rig) { rig.dataset.baseScale = '1'; rig.style.transform = 'none'; }
         } else {
-          frame.style.width = '340px';
-          frame.style.height = '604px';
-          frame.style.borderRadius = '28px';
+          frame.style.width = '354px';
+          frame.style.height = '618px';
+          frame.style.borderRadius = skin.bezelPx > 0 ? Math.max(12, skin.radius + 4) + 'px' : '12px';
           frame.style.background = '#000';
-          phone.style.width = '100%';
-          phone.style.height = '100%';
+          phone.style.width = '340px';
+          phone.style.height = '604px';
           phone.style.transform = 'none';
-          phone.style.borderRadius = '28px';
-          phone.style.border = 'none';
-          phone.style.boxShadow = 'none';
+          phone.style.borderRadius = skin.radius + 'px';
+          phone.style.border = skin.bezelPx > 0 ? `${skin.bezelPx}px solid ${skin.rimCol}` : 'none';
+          if (rig) rig.dataset.baseScale = '1';
         }
       } else {
-        // True 16:9 Horizontal framed stage with native-proportion scaled phone (no squishing!)
         if (isRenderMode) {
           const vw = window.innerWidth || 1920;
           const vh = window.innerHeight || 1080;
-          const scale = (vh * 0.92) / 604;
+          const scale = (vh * 0.88) / 604;
           frame.style.width = vw + 'px';
           frame.style.height = vh + 'px';
           frame.style.borderRadius = '0px';
           frame.style.background = backdrops[state.video.backdrop] || backdrops.ambient;
           phone.style.width = '340px';
           phone.style.height = '604px';
-          phone.style.transform = `scale(${scale.toFixed(4)})`;
-          phone.style.transformOrigin = 'center center';
-          phone.style.borderRadius = '32px';
-          phone.style.border = '6px solid #1e293b';
-          phone.style.boxShadow = '0 30px 90px rgba(0,0,0,0.65)';
+          phone.style.transform = 'none';
+          phone.style.borderRadius = skin.radius + 'px';
+          phone.style.border = skin.bezelPx > 0 ? `${skin.bezelPx}px solid ${skin.rimCol}` : 'none';
+          if (rig) rig.dataset.baseScale = scale.toFixed(4);
         } else {
           const stageW = Math.min(720, Math.max(420, (frame.parentElement?.clientWidth || 720) - 32));
           const stageH = Math.round(stageW * 9 / 16);
-          const scale = (stageH * 0.90) / 604;
+          const scale = (stageH * 0.86) / 604;
           frame.style.width = stageW + 'px';
           frame.style.height = stageH + 'px';
           frame.style.aspectRatio = '16 / 9';
@@ -7303,13 +7509,13 @@
           frame.style.background = backdrops[state.video.backdrop] || backdrops.ambient;
           phone.style.width = '340px';
           phone.style.height = '604px';
-          phone.style.transform = `scale(${scale.toFixed(4)})`;
-          phone.style.transformOrigin = 'center center';
-          phone.style.borderRadius = '28px';
-          phone.style.border = '5px solid #1e293b';
-          phone.style.boxShadow = '0 22px 55px rgba(0,0,0,0.65)';
+          phone.style.transform = 'none';
+          phone.style.borderRadius = skin.radius + 'px';
+          phone.style.border = skin.bezelPx > 0 ? `${skin.bezelPx}px solid ${skin.rimCol}` : 'none';
+          if (rig) rig.dataset.baseScale = scale.toFixed(4);
         }
       }
+      apply3DCameraTransform(playback.currentMs);
 
       safe.classList.toggle('hidden', !state.device.safeZone || isRenderMode || !isVertical);
 
@@ -8059,6 +8265,7 @@
       const slider = document.getElementById('timelineSlider');
       slider.max = String(playback.totalMs);
       slider.value = String(Math.min(playback.totalMs, Math.round(timeMs)));
+      apply3DCameraTransform(timeMs);
     }
 
     function syncDurationAndStage() {
@@ -8140,6 +8347,22 @@
       if (elGs) elGs.checked = state.device.glassSheen !== false;
       const elBf = document.getElementById('cfgBezelFinish');
       if (elBf) elBf.value = state.device.bezelFinish || 'titanium';
+      const elSkin = document.getElementById('cfgDeviceSkin');
+      if (elSkin) elSkin.value = state.device.deviceSkin || 'iphone16pro';
+      const elHwB = document.getElementById('cfgHwButtons');
+      if (elHwB) elHwB.checked = state.device.showHardwareButtons !== false;
+      const elCam = document.getElementById('cfgCameraMode');
+      if (elCam) elCam.value = state.device.cameraMode || 'flat';
+      const elTx = document.getElementById('cfgTiltX');
+      if (elTx) { elTx.value = String(state.device.tiltX || 0); document.getElementById('valTiltX').textContent = `${state.device.tiltX || 0}°`; }
+      const elRy = document.getElementById('cfgRotY');
+      if (elRy) { elRy.value = String(state.device.rotY || 0); document.getElementById('valRotY').textContent = `${state.device.rotY || 0}°`; }
+      const elZm = document.getElementById('cfgCamZoom');
+      if (elZm) { elZm.value = String(state.device.camZoom || 1); document.getElementById('valCamZoom').textContent = `${Number(state.device.camZoom || 1).toFixed(2)}x`; }
+      const elMi = document.getElementById('cfgMotionInt');
+      if (elMi) { elMi.value = String(state.device.motionIntensity != null ? state.device.motionIntensity : 70); document.getElementById('valMotionInt').textContent = `${state.device.motionIntensity != null ? state.device.motionIntensity : 70}%`; }
+      const elM3 = document.getElementById('cfgMouse3d');
+      if (elM3) elM3.checked = state.device.mouse3d !== false;
 
       document.getElementById('cfgAspect').value = state.video.aspect;
       document.getElementById('cfgResolution').value = state.video.resolution;
@@ -8256,11 +8479,72 @@
       showToast('Applied iPhone 16 Pro (iOS) realism preset');
     });
     document.getElementById('btnPresetPixel').addEventListener('click', () => {
-      Object.assign(state.device, { os: 'android', network: '5G', battery: 86, bezelFinish: 'matte', showTouchRipples: true, keyPopup: true, glassSheen: true, humanTyping: true, recIndicator: true });
+      Object.assign(state.device, { os: 'android', deviceSkin: 'pixel9pro', network: '5G', battery: 86, bezelFinish: 'midnight', showHardwareButtons: true, showTouchRipples: true, keyPopup: true, glassSheen: true, humanTyping: true, recIndicator: true });
       syncFormInputs();
       updateStage();
       showToast('Applied Pixel 9 Pro (Android) realism preset');
     });
+    document.getElementById('cfgDeviceSkin').addEventListener('change', e => {
+      const skinKey = e.target.value;
+      state.device.deviceSkin = skinKey;
+      const sk = DEVICE_SKINS[skinKey];
+      if (sk) {
+        if (sk.os) state.device.os = sk.os;
+        if (sk.finish) state.device.bezelFinish = sk.finish;
+      }
+      syncFormInputs();
+      updateStage();
+      showToast(`Switched device skin to ${sk ? sk.name : skinKey}`);
+    });
+    document.getElementById('cfgHwButtons').addEventListener('change', e => { state.device.showHardwareButtons = e.target.checked; updateStage(); });
+    document.getElementById('cfgCameraMode').addEventListener('change', e => { state.device.cameraMode = e.target.value; updateStage(); });
+    document.getElementById('cfgTiltX').addEventListener('input', e => {
+      state.device.tiltX = parseFloat(e.target.value) || 0;
+      document.getElementById('valTiltX').textContent = `${state.device.tiltX}°`;
+      apply3DCameraTransform(playback.currentMs);
+    });
+    document.getElementById('cfgRotY').addEventListener('input', e => {
+      state.device.rotY = parseFloat(e.target.value) || 0;
+      document.getElementById('valRotY').textContent = `${state.device.rotY}°`;
+      apply3DCameraTransform(playback.currentMs);
+    });
+    document.getElementById('cfgCamZoom').addEventListener('input', e => {
+      state.device.camZoom = parseFloat(e.target.value) || 1;
+      document.getElementById('valCamZoom').textContent = `${state.device.camZoom.toFixed(2)}x`;
+      apply3DCameraTransform(playback.currentMs);
+    });
+    document.getElementById('cfgMotionInt').addEventListener('input', e => {
+      state.device.motionIntensity = parseInt(e.target.value, 10) || 0;
+      document.getElementById('valMotionInt').textContent = `${state.device.motionIntensity}%`;
+      apply3DCameraTransform(playback.currentMs);
+    });
+    document.getElementById('cfgMouse3d').addEventListener('change', e => {
+      state.device.mouse3d = e.target.checked;
+      if (!e.target.checked) { mouseParallax = { x: 0, y: 0 }; apply3DCameraTransform(playback.currentMs); }
+    });
+    document.getElementById('btnReset3dCam').addEventListener('click', () => {
+      Object.assign(state.device, { cameraMode: 'flat', tiltX: 0, rotY: 0, camZoom: 1, motionIntensity: 70 });
+      mouseParallax = { x: 0, y: 0 };
+      syncFormInputs();
+      updateStage();
+      showToast('Reset 3D camera to flat 0°');
+    });
+
+    // Interactive Mouse 3D Parallax on preview stage (paused automatically during Live Edit)
+    const stageWrapEl = document.getElementById('stageWrapper');
+    if (stageWrapEl) {
+      stageWrapEl.addEventListener('mousemove', (e) => {
+        if (!state.device.mouse3d || (window.LiveEditor && window.LiveEditor.enabled)) return;
+        const rect = stageWrapEl.getBoundingClientRect();
+        mouseParallax.x = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        mouseParallax.y = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+        apply3DCameraTransform(playback.currentMs);
+      });
+      stageWrapEl.addEventListener('mouseleave', () => {
+        mouseParallax = { x: 0, y: 0 };
+        apply3DCameraTransform(playback.currentMs);
+      });
+    }
 
     // Pro Studio Keyboard Shortcuts (Space: Play/Pause, Arrows: Scrub, R: Restart, E: Live Edit)
     document.addEventListener('keydown', (e) => {
@@ -8703,46 +8987,95 @@
         });
       }
 
-      if (isVert) {
+      const skin = getActiveSkin();
+      const pose = compute3DCameraPose(playback.currentMs, false);
+      const useStudioFrame = !isVert || pose.is3DActive;
+
+      if (!useStudioFrame) {
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, targetW, targetH);
         ctx.drawImage(snap, 0, 0, targetW, targetH);
       } else {
         draw169Backdrop(ctx, targetW, targetH, state.video.backdrop);
-        const phoneH = Math.round(targetH * 0.90);
+        const phoneH = Math.round(targetH * (isVert ? 0.84 : 0.88));
         const phoneW = Math.round(phoneH * (340 / 604));
-        const px = Math.round((targetW - phoneW) / 2);
-        const py = Math.round((targetH - phoneH) / 2);
-        const radius = Math.round(phoneW * 0.085);
-        const bezel = Math.max(6, Math.round(phoneW * 0.018));
+        const radius = Math.round(phoneW * (skin.radius / 340));
+        const bezel = skin.bezelPx > 0 ? Math.max(5, Math.round(phoneW * (skin.bezelPx / 340))) : 0;
+
+        // 3D foreshortening + perspective tilt transform on Canvas 2D
+        const cosY = Math.cos((pose.ry * Math.PI) / 180);
+        const cosX = Math.cos((pose.rx * Math.PI) / 180);
+        const skewY = Math.sin((pose.ry * Math.PI) / 180) * 0.14;
+        const skewX = -Math.sin((pose.rx * Math.PI) / 180) * 0.08;
+        const scX = pose.zoom * Math.max(0.65, cosY);
+        const scY = pose.zoom * Math.max(0.72, cosX);
+        const panPx = (pose.panY / 604) * phoneH;
 
         ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.68)';
-        ctx.shadowBlur = Math.round(targetH * 0.06);
-        ctx.shadowOffsetY = Math.round(targetH * 0.02);
-            drawRoundedRectPath(ctx, px - bezel, py - bezel, phoneW + bezel * 2, phoneH + bezel * 2, radius + bezel);
-            const finish = (state.device && state.device.bezelFinish) || 'titanium';
-            ctx.fillStyle = finish === 'titanium' ? '#52525b' : (finish === 'matte' ? '#0f172a' : '#1e293b');
-            ctx.fill();
-            ctx.lineWidth = Math.max(1.5, bezel * 0.25);
-            ctx.strokeStyle = finish === 'titanium' ? 'rgba(228,228,231,0.45)' : 'rgba(148,163,184,0.22)';
-            ctx.stroke();
-            ctx.restore();
+        ctx.translate(targetW / 2, targetH / 2 + panPx);
+        ctx.transform(scX, skewY, skewX, scY, 0, 0);
 
-            ctx.save();
-            drawRoundedRectPath(ctx, px, py, phoneW, phoneH, radius);
-            ctx.clip();
-            ctx.drawImage(snap, px, py, phoneW, phoneH);
-            if (state.device && state.device.glassSheen) {
-              const sheen = ctx.createLinearGradient(px, py, px + phoneW * 0.75, py + phoneH * 0.55);
-              sheen.addColorStop(0, 'rgba(255,255,255,0.10)');
-              sheen.addColorStop(0.32, 'rgba(255,255,255,0.03)');
-              sheen.addColorStop(0.33, 'rgba(255,255,255,0)');
-              sheen.addColorStop(1, 'rgba(255,255,255,0)');
-              ctx.fillStyle = sheen;
-              ctx.fillRect(px, py, phoneW, phoneH);
+        const px = -phoneW / 2;
+        const py = -phoneH / 2;
+
+        // 3D Extruded Metallic Side Edge + Grounded Drop Shadow
+        if (bezel > 0) {
+          const edgeShiftX = -pose.ry * (phoneW * 0.0022);
+          const edgeShiftY = pose.rx * (phoneH * 0.0014);
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.72)';
+          ctx.shadowBlur = Math.round(targetH * 0.065);
+          ctx.shadowOffsetX = Math.round(-pose.ry * (targetW * 0.0018));
+          ctx.shadowOffsetY = Math.round(targetH * 0.025 + pose.rx * (targetH * 0.001));
+          drawRoundedRectPath(ctx, px - bezel + edgeShiftX, py - bezel + edgeShiftY, phoneW + bezel * 2, phoneH + bezel * 2, radius + bezel);
+          ctx.fillStyle = skin.edgeCol;
+          ctx.fill();
+          ctx.restore();
+
+          // Hardware Side Buttons
+          if (state.device.showHardwareButtons) {
+            const btnW = Math.max(3, Math.round(bezel * 0.55));
+            ctx.fillStyle = skin.rimCol;
+            for (const b of skin.leftBtns) {
+              const by = py + (b.t / 604) * phoneH;
+              const bh = (b.h / 604) * phoneH;
+              ctx.fillRect(px - bezel - btnW + 1, by, btnW, bh);
             }
-            ctx.restore();
+            for (const b of skin.rightBtns) {
+              const by = py + (b.t / 604) * phoneH;
+              const bh = (b.h / 604) * phoneH;
+              ctx.fillRect(px + phoneW + bezel - 1, by, btnW, bh);
+            }
+          }
+
+          // Outer Metallic Bezel Rim
+          ctx.save();
+          drawRoundedRectPath(ctx, px - bezel, py - bezel, phoneW + bezel * 2, phoneH + bezel * 2, radius + bezel);
+          ctx.fillStyle = skin.rimCol;
+          ctx.fill();
+          ctx.lineWidth = Math.max(1.5, bezel * 0.22);
+          ctx.strokeStyle = skin.highlightCol || 'rgba(255,255,255,0.28)';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Clipped Screen + Dynamic Moving Specular Glass Glare
+        ctx.save();
+        drawRoundedRectPath(ctx, px, py, phoneW, phoneH, radius);
+        ctx.clip();
+        ctx.drawImage(snap, px, py, phoneW, phoneH);
+        if (state.device && state.device.glassSheen && bezel > 0) {
+          const shift = (pose.ry / 25) * phoneW * 0.35;
+          const sheen = ctx.createLinearGradient(px + shift, py, px + phoneW * 0.78 + shift, py + phoneH * 0.58);
+          sheen.addColorStop(0, 'rgba(255,255,255,0.13)');
+          sheen.addColorStop(0.32, 'rgba(255,255,255,0.035)');
+          sheen.addColorStop(0.34, 'rgba(255,255,255,0)');
+          sheen.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sheen;
+          ctx.fillRect(px, py, phoneW, phoneH);
+        }
+        ctx.restore();
+        ctx.restore();
       }
     }
 
