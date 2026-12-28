@@ -1750,7 +1750,8 @@
         <div class="shortcut-grid">
           <div class="shortcut-item"><span>Focus search</span><kbd>/</kbd></div>
           <div class="shortcut-item"><span>Move selection</span><span><kbd>↑</kbd> <kbd>↓</kbd></span></div>
-          <div class="shortcut-item"><span>Open / Preview</span><kbd>Enter</kbd></div>
+          <div class="shortcut-item"><span>Open link / folder</span><kbd>Enter</kbd></div>
+          <div class="shortcut-item"><span>Quick preview</span><kbd>Space</kbd></div>
           <div class="shortcut-item"><span>Parent folder</span><kbd>Backspace</kbd></div>
           <div class="shortcut-item"><span>Toggle Card / List</span><kbd>g</kbd></div>
           <div class="shortcut-item"><span>Cycle theme</span><kbd>t</kbd></div>
@@ -2422,7 +2423,7 @@
               <li class="file-row${selectedClass}" data-idx="${idx}" style="--i:${animIdx++};">
                 <div class="file-name-cell">
                   <span class="row-icon-badge cat-${cat}">${getIcon(item)}</span>
-                  <button class="item-btn" type="button" data-preview="${idx}">${safeName}</button>
+                  <a class="item-btn" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${safeName}</a>
                 </div>
                 <div class="cell-type"><span class="type-badge">${escapeHtml(getTypeLabel(item))}</span></div>
                 <div class="file-size">${formatSize(item.size)}</div>
@@ -2479,8 +2480,8 @@
         const cat = getCategory(item);
         const accent = CAT_ACCENT[cat] || "var(--accent)";
         const selectedClass = idx === state.selectedIndex ? " selected" : "";
-        const attr = isDir ? `data-nav="${escapeHtml(item.path)}"` : `data-preview="${idx}"`;
         const liveUrl = getLiveUrl(item);
+        const attr = isDir ? `data-nav="${escapeHtml(item.path)}"` : `data-open-url="${escapeHtml(liveUrl)}"`;
 
         let visualPreview = "";
         if (!isDir && cat === "image") {
@@ -2802,14 +2803,21 @@
         copyText("/" + copyPathBtn.dataset.copyPath, "Folder path copied");
         return;
       }
+      const prevEl = e.target.closest("[data-preview]");
+      if (prevEl) {
+        e.stopPropagation();
+        openPreview(Number(prevEl.dataset.preview));
+        return;
+      }
       const navEl = e.target.closest("[data-nav]");
       if (navEl) {
         navigateTo(navEl.dataset.nav);
         return;
       }
-      const prevEl = e.target.closest("[data-preview]");
-      if (prevEl) {
-        openPreview(Number(prevEl.dataset.preview));
+      const openEl = e.target.closest("[data-open-url]");
+      if (openEl) {
+        if (e.target.closest("a")) return;
+        window.open(openEl.dataset.openUrl, "_blank", "noopener,noreferrer");
       }
     });
 
@@ -3012,7 +3020,13 @@
         const item = state.filteredItems[state.selectedIndex];
         if (item) {
           if (item.type === "dir") navigateTo(item.path);
-          else openPreview(state.selectedIndex);
+          else window.open(getLiveUrl(item), "_blank", "noopener,noreferrer");
+        }
+      } else if (e.key === " " && state.selectedIndex >= 0) {
+        const item = state.filteredItems[state.selectedIndex];
+        if (item && item.type === "file") {
+          e.preventDefault();
+          openPreview(state.selectedIndex);
         }
       }
     });
