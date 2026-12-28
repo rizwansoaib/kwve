@@ -404,6 +404,135 @@
     border-color: #a855f7;
     color: #f3e8ff;
   }
+  .diag-ctx-menu {
+    display: none;
+    position: fixed;
+    z-index: 1010;
+    min-width: 196px;
+    background: rgba(15, 23, 42, 0.97);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    border-radius: 10px;
+    padding: 5px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+    flex-direction: column;
+    gap: 2px;
+  }
+  .diag-ctx-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 6px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .diag-ctx-item:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.22);
+    color: #fff;
+  }
+  .diag-ctx-item.danger { color: #fda4af; }
+  .diag-ctx-item.danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.22); color: #fff; }
+  .diag-ctx-item:disabled { opacity: 0.38; cursor: not-allowed; }
+  .diag-ctx-kbd { font-size: 10px; color: #94a3b8; font-weight: 600; }
+  .diag-ctx-sep { height: 1px; background: rgba(148, 163, 184, 0.16); margin: 3px 4px; }
+  /* Multi-Scene Sequencer & Time Control Bar */
+  .scene-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 16px;
+    background: rgba(11, 16, 32, 0.92);
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .scene-list-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 220px;
+    overflow-x: auto;
+    padding: 1px 0;
+  }
+  .scene-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s;
+  }
+  .scene-pill:hover { color: var(--text-main); border-color: var(--border-strong); }
+  .scene-pill.active {
+    background: rgba(99, 102, 241, 0.24);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4);
+  }
+  .scene-pill .s-dur {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+  .scene-pill.active .s-dur { color: #c7d2fe; }
+  .scene-time-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .dur-pill {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .dur-pill:hover { color: #fff; border-color: var(--border-strong); }
+  .dur-pill.active {
+    background: rgba(6, 182, 212, 0.22);
+    border-color: #22d3ee;
+    color: #cffafe;
+  }
+  .dur-num-inp {
+    width: 52px !important;
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+    text-align: center;
+  }
+  .scene-total-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
 
   /* Preset Visual Grid */
   .preset-grid {
@@ -1856,7 +1985,8 @@
             <div class="card-head">
               <span>Live Board Elements (250)</span>
               <div style="display:flex;gap:4px;">
-                <button class="btn sm" id="diagUndoBtn" title="Undo last board edit">↩ Undo</button>
+                <button class="btn sm" id="diagUndoBtn" title="Undo last board edit (Ctrl/Cmd+Z)" disabled>↩ Undo</button>
+                <button class="btn sm" id="diagRedoBtn" title="Redo board edit (Ctrl/Cmd+Shift+Z or Ctrl+Y)" disabled>↪ Redo</button>
                 <button class="btn sm danger" id="diagClearItemsBtn">Clear</button>
               </div>
             </div>
@@ -2456,9 +2586,31 @@
         </div>
       </div>
 
+      <!-- MULTI-SCENE SEQUENCER & TIME CONTROL BAR -->
+      <div class="scene-strip" id="sceneStripBar">
+        <div class="scene-list-wrap">
+          <div id="scenePillsList" style="display:flex;align-items:center;gap:5px;"></div>
+          <button class="btn sm primary" id="addSceneBtn" title="Add a new scene to play after current scenes">+ Scene</button>
+          <button class="btn sm" id="dupSceneBtn" title="Duplicate active scene">⧉</button>
+          <button class="btn sm danger" id="delSceneBtn" title="Delete active scene" disabled>🗑</button>
+          <button class="btn sm fx-clean-btn active" id="playAllScenesBtn" title="Play all scenes sequentially one after another">▶ Play All</button>
+          <span class="scene-total-badge" id="sceneTotalBadge">Total: 9.7s</span>
+        </div>
+        <div class="scene-time-wrap">
+          <span style="font-size:10.5px;color:var(--text-muted);font-weight:600;">⏱ Scene Time:</span>
+          <button class="dur-pill active" id="durAutoBtn" data-dur="auto" title="Automatic duration based on script pace">Auto</button>
+          <button class="dur-pill" data-dur="2" title="Set scene duration to 2 seconds">2s</button>
+          <button class="dur-pill" data-dur="5" title="Set scene duration to 5 seconds">5s</button>
+          <button class="dur-pill" data-dur="10" title="Set scene duration to 10 seconds">10s</button>
+          <button class="dur-pill" data-dur="15" title="Set scene duration to 15 seconds">15s</button>
+          <input type="number" class="dur-num-inp" id="durCustomInp" min="0.5" max="180" step="0.5" placeholder="sec" title="Enter exact scene duration in seconds (e.g. 2 or 10)" />
+          <span style="font-size:10.5px;color:var(--text-muted);">s</span>
+        </div>
+      </div>
+
       <!-- SIMPLE PLAYBACK BAR -->
       <div class="player-bar">
-        <button class="btn primary icon" id="playBtn" title="Play / Pause (Space)">❚❚</button>
+        <button class="btn primary icon" id="playBtn" title="Play / Pause (Space)">▶</button>
         <button class="btn icon" id="restartBtn" title="Restart">↺</button>
 
         <div class="scrubber-wrap">
@@ -2617,6 +2769,24 @@
       <button class="btn sm danger" id="dqDeleteBtn" style="flex:1;">Delete</button>
       <button class="btn sm primary" id="dqDoneBtn" style="flex:1;">Done</button>
     </div>
+  </div>
+
+  <!-- LIVE BOARD RIGHT-CLICK CONTEXT MENU -->
+  <div id="diagContextMenu" class="diag-ctx-menu">
+    <button type="button" class="diag-ctx-item" id="ctxCopyBtn"><span>📋 Copy Element</span><span class="diag-ctx-kbd">Ctrl+C</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxCutBtn"><span>✂️ Cut Element</span><span class="diag-ctx-kbd">Ctrl+X</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxPasteBtn"><span>📥 Paste Here</span><span class="diag-ctx-kbd">Ctrl+V</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxDupBtn"><span>⧉ Duplicate</span><span class="diag-ctx-kbd">Ctrl+D</span></button>
+    <div class="diag-ctx-sep"></div>
+    <button type="button" class="diag-ctx-item" id="ctxEditBtn"><span>✏️ Live Edit</span><span class="diag-ctx-kbd">Dbl-Click</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxFrontBtn"><span>⬆ Bring to Front</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxBackBtn"><span>⬇ Send to Back</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxLockBtn"><span>🔒 Lock / Unlock</span></button>
+    <div class="diag-ctx-sep"></div>
+    <button type="button" class="diag-ctx-item" id="ctxUndoBtn"><span>↩ Undo</span><span class="diag-ctx-kbd">Ctrl+Z</span></button>
+    <button type="button" class="diag-ctx-item" id="ctxRedoBtn"><span>↪ Redo</span><span class="diag-ctx-kbd">Ctrl+Y</span></button>
+    <div class="diag-ctx-sep"></div>
+    <button type="button" class="diag-ctx-item danger" id="ctxDelBtn"><span>🗑 Delete Element</span><span class="diag-ctx-kbd">Del</span></button>
   </div>
 
   <!-- LIVE EDIT WORD POPUP (Double-Click Word on Preview Canvas) -->
@@ -4797,6 +4967,8 @@
       speed: 1,
       time: 0,
       duration: 6.5,
+      targetDuration: null,
+      playAllScenes: true,
       lastTs: 0,
       triggeredTokens: new Set(),
       triggeredSentences: new Set(),
@@ -4947,11 +5119,27 @@
       cursor = sEnd + (0.18 / paceDiv);
     });
 
+    const naturalDur = Math.max(1.0, Number((cursor + 0.2).toFixed(2)));
+    const targetDur = state.playback.targetDuration;
+    if (targetDur && targetDur >= 0.5) {
+      const ratio = targetDur / naturalDur;
+      tokens.forEach(tok => {
+        tok.start = Number((tok.start * ratio).toFixed(3));
+        tok.duration = Number(Math.max(0.08, tok.duration * ratio).toFixed(3));
+      });
+      sentences.forEach(s => {
+        s.start = Number((s.start * ratio).toFixed(3));
+        s.end = Number((s.end * ratio).toFixed(3));
+      });
+      state.playback.duration = Number(targetDur.toFixed(2));
+    } else {
+      state.playback.duration = Math.max(2.0, naturalDur);
+    }
     state.sentences = sentences;
     state.tokens = tokens;
-    state.playback.duration = Math.max(2.0, Number((cursor + 0.2).toFixed(2)));
     const scrubber = document.getElementById('scrubber');
     if (scrubber) scrubber.max = state.playback.duration;
+    if (typeof syncSceneDurationUI === 'function') syncSceneDurationUI();
   }
 
   /* =========================================================================
@@ -12362,6 +12550,10 @@
     document.getElementById('exportStatusText').textContent = `Rendering ${dim.w}×${dim.h} @ ${fps}fps (${ext.toUpperCase()})...`;
     document.getElementById('startExportBtn').disabled = true;
 
+    if (typeof saveActiveSceneSnapshot === 'function' && scenes.length > 1) {
+      saveActiveSceneSnapshot();
+      switchScene(0, true);
+    }
     seekTo(0);
     activeRecorder.start(100);
     setPlaying(true);
@@ -13109,7 +13301,20 @@
         setPlaying(false);
         updateScrubberUI();
       } else if (state.playback.time >= state.playback.duration) {
-        if (state.playback.loop && !isExporting) {
+        const multiAdvance = scenes.length > 1 && (state.playback.playAllScenes || isExporting);
+        if (multiAdvance && activeSceneIdx < scenes.length - 1) {
+          switchScene(activeSceneIdx + 1, true);
+          state.playback.time = 0;
+          state.playback.triggeredTokens.clear();
+          state.playback.triggeredSentences.clear();
+          state.playback.playing = true;
+          if (state.sfx.allSfxEnabled !== false && state.sfx.studioFxEnabled !== false && state.sfx.ambientEnabled !== false && state.sfx.ambient && state.sfx.ambient !== 'none') {
+            audio.startAmbient(state.sfx.ambient);
+          } else {
+            audio.stopAmbient();
+          }
+        } else if (state.playback.loop && !isExporting) {
+          if (multiAdvance && activeSceneIdx !== 0) switchScene(0, true);
           state.playback.time = 0;
           state.playback.triggeredTokens.clear();
           state.playback.triggeredSentences.clear();
@@ -13126,7 +13331,10 @@
     renderToContext(ctx, canvas.width, canvas.height, dt);
     if (isExporting && exportCtx && exportCanvas) {
       renderToContext(exportCtx, exportCanvas.width, exportCanvas.height, dt);
-      const pct = Math.min(100, Math.round((state.playback.time / state.playback.duration) * 100));
+      const totalDur = getTotalScenesDuration();
+      let elapsedBefore = 0;
+      for (let i = 0; i < activeSceneIdx; i++) elapsedBefore += (scenes[i].duration || 5);
+      const pct = Math.min(100, Math.round(((elapsedBefore + state.playback.time) / Math.max(0.5, totalDur)) * 100));
       document.getElementById('exportProgressFill').style.width = pct + '%';
       document.getElementById('exportPctText').textContent = pct + '%';
     }
@@ -13844,9 +14052,117 @@
   let diagElemImgCounter = 1;
   let replacingImageItemId = null;
   let diagUndoStack = [];
+  let diagRedoStack = [];
+  let diagItemClipboard = null;
+  let diagPasteCount = 0;
+  let diagCtxPos = null;
+
+  function syncDiagHistoryBtns() {
+    const uBtn = document.getElementById('diagUndoBtn');
+    const rBtn = document.getElementById('diagRedoBtn');
+    if (uBtn) uBtn.disabled = diagUndoStack.length === 0;
+    if (rBtn) rBtn.disabled = diagRedoStack.length === 0;
+  }
+
   function pushDiagUndo() {
     diagUndoStack.push(JSON.parse(JSON.stringify(state.diagram.items)));
-    if (diagUndoStack.length > 25) diagUndoStack.shift();
+    if (diagUndoStack.length > 40) diagUndoStack.shift();
+    diagRedoStack = [];
+    syncDiagHistoryBtns();
+  }
+
+  function doDiagUndo() {
+    if (!diagUndoStack.length) { toast('Nothing to undo'); return; }
+    diagRedoStack.push(JSON.parse(JSON.stringify(state.diagram.items)));
+    if (diagRedoStack.length > 40) diagRedoStack.shift();
+    state.diagram.items = diagUndoStack.pop();
+    if (!state.diagram.items.some(x => x.id === state.diagram.selectedItemId)) {
+      state.diagram.selectedItemId = null;
+    }
+    document.getElementById('diagQuickEdit').style.display = 'none';
+    renderDiagramStepUI();
+    syncDiagHistoryBtns();
+    toast('Undid last board change');
+  }
+
+  function doDiagRedo() {
+    if (!diagRedoStack.length) { toast('Nothing to redo'); return; }
+    diagUndoStack.push(JSON.parse(JSON.stringify(state.diagram.items)));
+    if (diagUndoStack.length > 40) diagUndoStack.shift();
+    state.diagram.items = diagRedoStack.pop();
+    if (!state.diagram.items.some(x => x.id === state.diagram.selectedItemId)) {
+      state.diagram.selectedItemId = null;
+    }
+    document.getElementById('diagQuickEdit').style.display = 'none';
+    renderDiagramStepUI();
+    syncDiagHistoryBtns();
+    toast('Redid board change');
+  }
+
+  function copySelectedDiagItem(itemId) {
+    const id = itemId || state.diagram.selectedItemId;
+    const it = state.diagram.items.find(x => x.id === id);
+    if (!it) { toast('Select a Live Board element to copy'); return false; }
+    diagItemClipboard = JSON.parse(JSON.stringify(it));
+    diagPasteCount = 0;
+    toast(`Copied "${it.title || it.type}" (Ctrl/Cmd+V to paste)`);
+    return true;
+  }
+
+  function cutSelectedDiagItem(itemId) {
+    const id = itemId || state.diagram.selectedItemId;
+    const it = state.diagram.items.find(x => x.id === id);
+    if (!it) return false;
+    diagItemClipboard = JSON.parse(JSON.stringify(it));
+    diagPasteCount = 0;
+    pushDiagUndo();
+    state.diagram.items = state.diagram.items.filter(x => x.id !== id);
+    if (state.diagram.selectedItemId === id) state.diagram.selectedItemId = null;
+    document.getElementById('diagQuickEdit').style.display = 'none';
+    renderDiagramStepUI();
+    toast(`Cut "${it.title || it.type}"`);
+    return true;
+  }
+
+  function pasteDiagItem(atNx = null, atNy = null) {
+    if (!diagItemClipboard) { toast('Nothing copied yet — copy a Live Board element first'); return false; }
+    pushDiagUndo();
+    const copy = JSON.parse(JSON.stringify(diagItemClipboard));
+    copy.id = 'di_' + (diagItemIdCounter++);
+    copy.locked = false;
+    const isLine = ['arrow', 'curve', 'biarrow'].includes(copy.type);
+    if (atNx != null && atNy != null) {
+      if (isLine && copy.x2 != null && copy.y2 != null) {
+        const cx = (copy.x + copy.x2) / 2, cy = (copy.y + copy.y2) / 2;
+        const dx = atNx - cx, dy = atNy - cy;
+        copy.x = Math.max(0.02, Math.min(0.96, copy.x + dx));
+        copy.y = Math.max(0.02, Math.min(0.96, copy.y + dy));
+        copy.x2 = Math.max(0.02, Math.min(0.96, copy.x2 + dx));
+        copy.y2 = Math.max(0.02, Math.min(0.96, copy.y2 + dy));
+      } else {
+        copy.x = Math.max(0.02, Math.min(0.92 - (copy.w || 0.16), atNx - (copy.w || 0.16) / 2));
+        copy.y = Math.max(0.02, Math.min(0.92 - (copy.h || 0.12), atNy - (copy.h || 0.12) / 2));
+      }
+    } else {
+      diagPasteCount++;
+      const off = ((diagPasteCount - 1) % 6 + 1) * 0.032;
+      if (isLine && copy.x2 != null && copy.y2 != null) {
+        copy.x = Math.min(0.92, copy.x + off);
+        copy.y = Math.min(0.92, copy.y + off);
+        copy.x2 = Math.min(0.95, copy.x2 + off);
+        copy.y2 = Math.min(0.95, copy.y2 + off);
+      } else {
+        copy.x = Math.min(0.86, copy.x + off);
+        copy.y = Math.min(0.86, copy.y + off);
+      }
+    }
+    state.diagram.enabled = true;
+    document.getElementById('diagEnableSwitch').classList.add('on');
+    state.diagram.items.push(copy);
+    state.diagram.selectedItemId = copy.id;
+    renderDiagramStepUI();
+    toast(`Pasted "${copy.title || copy.type}"`);
+    return true;
   }
 
   function populateDiagramTemplateSelect() {
@@ -15258,13 +15574,8 @@
     state.diagram.snapGrid = !state.diagram.snapGrid;
     e.currentTarget.classList.toggle('on', state.diagram.snapGrid);
   });
-  document.getElementById('diagUndoBtn').addEventListener('click', () => {
-    if (!diagUndoStack.length) { toast('Nothing to undo'); return; }
-    state.diagram.items = diagUndoStack.pop();
-    state.diagram.selectedItemId = null;
-    renderDiagramStepUI();
-    toast('Undid last board change');
-  });
+  document.getElementById('diagUndoBtn').addEventListener('click', doDiagUndo);
+  document.getElementById('diagRedoBtn').addEventListener('click', doDiagRedo);
   document.getElementById('diagAutoConnectBtn').addEventListener('click', () => {
     const shapes = state.diagram.items.filter(it => ['card', 'circle', 'diamond', 'sticky'].includes(it.type));
     if (shapes.length < 2) { toast('Add at least 2 cards/nodes to connect'); return; }
@@ -16317,17 +16628,395 @@
       if (ipop && ipop.style.display !== 'none') ipop.style.display = 'none';
       closeWordQuickEdit();
     }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'd' && state.diagram.enabled && state.diagram.selectedItemId) {
-      const tag = (document.activeElement?.tagName || '').toLowerCase();
-      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+    const menu = document.getElementById('diagContextMenu');
+    if (e.key === 'Escape' && menu && menu.style.display !== 'none') menu.style.display = 'none';
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable;
+    if (!isTyping && (e.metaKey || e.ctrlKey) && state.diagram.enabled) {
+      const k = e.key.toLowerCase();
+      if (k === 'd' && state.diagram.selectedItemId) {
         e.preventDefault();
         document.getElementById('diagDupItemBtn').click();
+      } else if (k === 'c' && state.diagram.selectedItemId) {
+        e.preventDefault();
+        copySelectedDiagItem();
+      } else if (k === 'x' && state.diagram.selectedItemId) {
+        e.preventDefault();
+        cutSelectedDiagItem();
+      } else if (k === 'v' && diagItemClipboard) {
+        e.preventDefault();
+        pasteDiagItem();
+      } else if (k === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        doDiagUndo();
+      } else if ((k === 'z' && e.shiftKey) || k === 'y') {
+        e.preventDefault();
+        doDiagRedo();
       }
     }
   });
 
+  // Live Board Right-Click Context Menu Logic
+  function hideDiagContextMenu() {
+    const m = document.getElementById('diagContextMenu');
+    if (m) m.style.display = 'none';
+  }
+
+  canvas.addEventListener('contextmenu', e => {
+    if (!state.diagram.enabled || !state.diagram.liveEdit) return;
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+    diagCtxPos = { nx, ny, clientX: e.clientX, clientY: e.clientY };
+    const hit = hitTestCanvasItem(nx, ny);
+    if (hit) {
+      state.diagram.selectedItemId = hit.item.id;
+      renderSelectedItemInspector();
+    }
+    const hasSel = !!hit;
+    const hasClip = !!diagItemClipboard;
+    document.getElementById('ctxCopyBtn').disabled = !hasSel;
+    document.getElementById('ctxCutBtn').disabled = !hasSel;
+    document.getElementById('ctxPasteBtn').disabled = !hasClip;
+    document.getElementById('ctxDupBtn').disabled = !hasSel;
+    document.getElementById('ctxEditBtn').disabled = !hasSel;
+    document.getElementById('ctxFrontBtn').disabled = !hasSel;
+    document.getElementById('ctxBackBtn').disabled = !hasSel;
+    document.getElementById('ctxLockBtn').disabled = !hasSel;
+    document.getElementById('ctxLockBtn').querySelector('span').textContent = (hit && hit.item.locked) ? '🔓 Unlock Element' : '🔒 Lock Element';
+    document.getElementById('ctxUndoBtn').disabled = diagUndoStack.length === 0;
+    document.getElementById('ctxRedoBtn').disabled = diagRedoStack.length === 0;
+    document.getElementById('ctxDelBtn').disabled = !hasSel;
+    const menu = document.getElementById('diagContextMenu');
+    menu.style.display = 'flex';
+    const mw = menu.offsetWidth || 205, mh = menu.offsetHeight || 340;
+    menu.style.left = Math.min(window.innerWidth - mw - 10, Math.max(8, e.clientX)) + 'px';
+    menu.style.top = Math.min(window.innerHeight - mh - 10, Math.max(8, e.clientY)) + 'px';
+  });
+
+  window.addEventListener('pointerdown', e => {
+    const menu = document.getElementById('diagContextMenu');
+    if (menu && menu.style.display !== 'none' && !e.target.closest('#diagContextMenu')) {
+      hideDiagContextMenu();
+    }
+  });
+
+  document.getElementById('ctxCopyBtn').addEventListener('click', () => { hideDiagContextMenu(); copySelectedDiagItem(); });
+  document.getElementById('ctxCutBtn').addEventListener('click', () => { hideDiagContextMenu(); cutSelectedDiagItem(); });
+  document.getElementById('ctxPasteBtn').addEventListener('click', () => {
+    hideDiagContextMenu();
+    if (diagCtxPos) pasteDiagItem(diagCtxPos.nx, diagCtxPos.ny);
+    else pasteDiagItem();
+  });
+  document.getElementById('ctxDupBtn').addEventListener('click', () => { hideDiagContextMenu(); document.getElementById('diagDupItemBtn').click(); });
+  document.getElementById('ctxEditBtn').addEventListener('click', () => {
+    hideDiagContextMenu();
+    const it = state.diagram.items.find(x => x.id === state.diagram.selectedItemId);
+    if (!it) return;
+    const pop = document.getElementById('diagQuickEdit');
+    document.getElementById('dqIcon').value = it.icon || '';
+    document.getElementById('dqTitle').value = it.title || '';
+    document.getElementById('dqSub').value = it.sub || '';
+    document.getElementById('dqBadge').value = it.tagBadge || '';
+    document.getElementById('dqColor').value = it.color || '#38bdf8';
+    document.getElementById('dqAnim').value = it.anim || 'none';
+    document.getElementById('dqBorder').value = it.border || 'solid';
+    document.getElementById('dqLockBtn').textContent = it.locked ? '🔒' : '🔓';
+    const cx = diagCtxPos ? diagCtxPos.clientX : window.innerWidth * 0.5;
+    const cy = diagCtxPos ? diagCtxPos.clientY : window.innerHeight * 0.4;
+    pop.style.left = Math.min(window.innerWidth - 290, Math.max(12, cx + 10)) + 'px';
+    pop.style.top = Math.min(window.innerHeight - 330, Math.max(12, cy + 10)) + 'px';
+    pop.style.display = 'flex';
+    document.getElementById('dqTitle').focus();
+  });
+  document.getElementById('ctxFrontBtn').addEventListener('click', () => { hideDiagContextMenu(); pushDiagUndo(); document.getElementById('diagFrontBtn').click(); });
+  document.getElementById('ctxBackBtn').addEventListener('click', () => { hideDiagContextMenu(); pushDiagUndo(); document.getElementById('diagBackBtn').click(); });
+  document.getElementById('ctxLockBtn').addEventListener('click', () => {
+    hideDiagContextMenu();
+    const it = state.diagram.items.find(x => x.id === state.diagram.selectedItemId);
+    if (!it) return;
+    pushDiagUndo();
+    it.locked = !it.locked;
+    renderSelectedItemInspector();
+    toast(it.locked ? 'Element locked' : 'Element unlocked');
+  });
+  document.getElementById('ctxUndoBtn').addEventListener('click', () => { hideDiagContextMenu(); doDiagUndo(); });
+  document.getElementById('ctxRedoBtn').addEventListener('click', () => { hideDiagContextMenu(); doDiagRedo(); });
+  document.getElementById('ctxDelBtn').addEventListener('click', () => {
+    hideDiagContextMenu();
+    if (!state.diagram.selectedItemId) return;
+    pushDiagUndo();
+    state.diagram.items = state.diagram.items.filter(x => x.id !== state.diagram.selectedItemId);
+    state.diagram.selectedItemId = null;
+    document.getElementById('diagQuickEdit').style.display = 'none';
+    renderDiagramStepUI();
+    toast('Deleted element');
+  });
+
   populateDiagramTemplateSelect();
   renderDiagramStepUI();
+
+  /* =========================================================================
+     7B. MULTI-SCENE SEQUENCER & EXACT TIME CONTROL
+     ========================================================================= */
+  let scenes = [];
+  let activeSceneIdx = 0;
+  let sceneIdCounter = 1;
+
+  function captureSceneSnapshot(existing) {
+    const tokenOverrides = {};
+    state.tokens.forEach(t => {
+      if (t.override) tokenOverrides[`${t.sIdx}:${t.wIdx}:${t.text}`] = JSON.parse(JSON.stringify(t.override));
+    });
+    return {
+      id: existing ? existing.id : ('sc_' + (sceneIdCounter++)),
+      name: existing ? existing.name : (`Scene ${scenes.length + 1}`),
+      script: state.script,
+      pace: state.pace,
+      targetDuration: state.playback.targetDuration,
+      duration: state.playback.duration,
+      preset: state.preset,
+      layout: clone(state.layout),
+      anim: clone(state.anim),
+      camera: clone(state.camera),
+      vfx: clone(state.vfx),
+      sfx: clone(state.sfx),
+      bgImage: state.bgImage,
+      diagImage: state.diagram.image,
+      diagram: {
+        enabled: state.diagram.enabled,
+        mode: state.diagram.mode,
+        category: state.diagram.category,
+        showCaptions: state.diagram.showCaptions,
+        liveEdit: state.diagram.liveEdit,
+        template: state.diagram.template,
+        heightRatio: state.diagram.heightRatio,
+        zoomStrength: state.diagram.zoomStrength,
+        itemScope: state.diagram.itemScope,
+        steps: clone(state.diagram.steps),
+        items: clone(state.diagram.items)
+      },
+      tokenOverrides
+    };
+  }
+
+  function saveActiveSceneSnapshot() {
+    if (!scenes.length) {
+      scenes.push(captureSceneSnapshot(null));
+      activeSceneIdx = 0;
+    } else if (scenes[activeSceneIdx]) {
+      scenes[activeSceneIdx] = captureSceneSnapshot(scenes[activeSceneIdx]);
+    }
+  }
+
+  function getTotalScenesDuration() {
+    if (!scenes.length) return state.playback.duration || 0;
+    let sum = 0;
+    scenes.forEach((sc, i) => {
+      sum += (i === activeSceneIdx ? state.playback.duration : (sc.duration || 5));
+    });
+    return sum;
+  }
+
+  function syncSceneDurationUI() {
+    if (scenes[activeSceneIdx]) {
+      scenes[activeSceneIdx].duration = state.playback.duration;
+      scenes[activeSceneIdx].targetDuration = state.playback.targetDuration;
+    }
+    const td = state.playback.targetDuration;
+    document.querySelectorAll('#sceneStripBar .dur-pill').forEach(btn => {
+      const v = btn.dataset.dur;
+      const isAct = (v === 'auto' && !td) || (v !== 'auto' && td != null && Math.abs(parseFloat(v) - td) < 0.01);
+      btn.classList.toggle('active', isAct);
+    });
+    const inp = document.getElementById('durCustomInp');
+    if (inp && document.activeElement !== inp) {
+      inp.value = td ? String(td) : '';
+    }
+    const tot = getTotalScenesDuration();
+    const badge = document.getElementById('sceneTotalBadge');
+    if (badge) {
+      badge.textContent = scenes.length > 1
+        ? `${scenes.length} Scenes · ${tot.toFixed(1)}s`
+        : `Total: ${tot.toFixed(1)}s`;
+    }
+    const pills = document.querySelectorAll('#scenePillsList .scene-pill');
+    if (pills[activeSceneIdx]) {
+      const durSpan = pills[activeSceneIdx].querySelector('.s-dur');
+      if (durSpan) durSpan.textContent = `${state.playback.duration.toFixed(1)}s`;
+    }
+  }
+
+  function renderSceneStrip() {
+    const list = document.getElementById('scenePillsList');
+    if (!list) return;
+    list.innerHTML = '';
+    scenes.forEach((sc, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'scene-pill' + (idx === activeSceneIdx ? ' active' : '');
+      const d = idx === activeSceneIdx ? state.playback.duration : (sc.duration || 5);
+      b.innerHTML = `<span>${escapeHtml(sc.name)}</span><span class="s-dur">${d.toFixed(1)}s</span>`;
+      b.title = `Click to edit ${sc.name} (${d.toFixed(1)}s)`;
+      b.addEventListener('click', () => {
+        if (idx === activeSceneIdx) return;
+        setPlaying(false);
+        switchScene(idx, false);
+        toast(`Switched to ${scenes[idx].name}`);
+      });
+      list.appendChild(b);
+    });
+    const delBtn = document.getElementById('delSceneBtn');
+    if (delBtn) delBtn.disabled = scenes.length <= 1;
+    const playAllBtn = document.getElementById('playAllScenesBtn');
+    if (playAllBtn) {
+      playAllBtn.classList.toggle('active', !!state.playback.playAllScenes);
+      playAllBtn.textContent = state.playback.playAllScenes ? '▶ Play All' : '▶ Single Scene';
+    }
+    syncSceneDurationUI();
+  }
+
+  function switchScene(idx, keepPlayback = false) {
+    if (idx < 0 || idx >= scenes.length) return;
+    if (!keepPlayback) saveActiveSceneSnapshot();
+    activeSceneIdx = idx;
+    const sc = scenes[idx];
+    state.script = sc.script;
+    state.pace = sc.pace || 1;
+    state.playback.targetDuration = sc.targetDuration ?? null;
+    state.preset = sc.preset || 'saas';
+    state.layout = clone(sc.layout);
+    state.anim = clone(sc.anim);
+    state.camera = clone(sc.camera);
+    state.vfx = clone(sc.vfx);
+    state.sfx = clone(sc.sfx);
+    state.bgImage = sc.bgImage || null;
+    state.diagram.enabled = !!sc.diagram.enabled;
+    state.diagram.mode = sc.diagram.mode || 'vector';
+    state.diagram.category = sc.diagram.category || 'all';
+    state.diagram.showCaptions = sc.diagram.showCaptions !== false;
+    state.diagram.liveEdit = sc.diagram.liveEdit !== false;
+    state.diagram.template = sc.diagram.template || 'neural';
+    state.diagram.heightRatio = sc.diagram.heightRatio || 0.56;
+    state.diagram.zoomStrength = sc.diagram.zoomStrength || 2.1;
+    state.diagram.itemScope = sc.diagram.itemScope || 'all';
+    state.diagram.steps = clone(sc.diagram.steps || []);
+    state.diagram.items = clone(sc.diagram.items || []);
+    state.diagram.image = sc.diagImage || null;
+    state.diagram.selectedItemId = null;
+
+    document.getElementById('scriptInput').value = state.script;
+    document.getElementById('paceSlider').value = state.pace;
+    document.getElementById('paceVal').textContent = state.pace.toFixed(2) + '×';
+    parseScript(state.script, false);
+    if (sc.tokenOverrides) {
+      state.tokens.forEach(t => {
+        const key = `${t.sIdx}:${t.wIdx}:${t.text}`;
+        if (sc.tokenOverrides[key]) t.override = clone(sc.tokenOverrides[key]);
+      });
+    }
+    sc.duration = state.playback.duration;
+    state.selectedTokenIds = [];
+    state.selectedTokenId = null;
+    if (!keepPlayback) {
+      closeWordQuickEdit();
+      document.getElementById('diagQuickEdit').style.display = 'none';
+      document.getElementById('diagImgStepQuickEdit').style.display = 'none';
+      renderPresetGrid();
+      renderWordChips();
+      renderWordEditor();
+      renderDiagramStepUI();
+      syncControlsFromState();
+      if (state.sentences.length) {
+        const s0 = state.sentences[0];
+        seekTo(Math.max(0.25, Math.min(s0.end - 0.1, s0.start + (s0.end - s0.start) * 0.75)));
+      } else {
+        seekTo(0);
+      }
+    }
+    renderSceneStrip();
+  }
+
+  function setSceneTargetDuration(sec) {
+    state.playback.targetDuration = (sec && sec >= 0.5) ? Number(sec) : null;
+    parseScript(state.script, true);
+    if (state.playback.time > state.playback.duration) {
+      state.playback.time = Math.max(0, state.playback.duration - 0.05);
+    }
+    updateScrubberUI();
+    saveActiveSceneSnapshot();
+    renderSceneStrip();
+    toast(state.playback.targetDuration
+      ? `${scenes[activeSceneIdx].name} set to ${state.playback.targetDuration}s`
+      : `${scenes[activeSceneIdx].name} set to Auto (${state.playback.duration.toFixed(1)}s)`);
+  }
+
+  document.getElementById('addSceneBtn').addEventListener('click', () => {
+    setPlaying(false);
+    saveActiveSceneSnapshot();
+    const num = scenes.length + 1;
+    const fresh = captureSceneSnapshot(null);
+    fresh.name = `Scene ${num}`;
+    fresh.script = `Scene ${num} begins here.
+Customize text, VFX, and timing.`;
+    fresh.targetDuration = null;
+    fresh.tokenOverrides = {};
+    fresh.diagram.items = [];
+    scenes.push(fresh);
+    switchScene(scenes.length - 1, false);
+    toast(`Added ${fresh.name}`);
+  });
+
+  document.getElementById('dupSceneBtn').addEventListener('click', () => {
+    setPlaying(false);
+    saveActiveSceneSnapshot();
+    const dup = captureSceneSnapshot(null);
+    dup.name = `Scene ${scenes.length + 1}`;
+    scenes.splice(activeSceneIdx + 1, 0, dup);
+    switchScene(activeSceneIdx + 1, false);
+    toast(`Duplicated as ${dup.name}`);
+  });
+
+  document.getElementById('delSceneBtn').addEventListener('click', () => {
+    if (scenes.length <= 1) return;
+    setPlaying(false);
+    const removed = scenes[activeSceneIdx].name;
+    scenes.splice(activeSceneIdx, 1);
+    const nextIdx = Math.min(activeSceneIdx, scenes.length - 1);
+    activeSceneIdx = nextIdx;
+    switchScene(nextIdx, false);
+    toast(`Deleted ${removed}`);
+  });
+
+  document.getElementById('playAllScenesBtn').addEventListener('click', () => {
+    state.playback.playAllScenes = !state.playback.playAllScenes;
+    renderSceneStrip();
+    if (state.playback.playAllScenes && scenes.length > 1) {
+      saveActiveSceneSnapshot();
+      switchScene(0, true);
+      seekTo(0);
+      setPlaying(true);
+      toast(`Playing all ${scenes.length} scenes sequentially`);
+    } else {
+      toast(state.playback.playAllScenes ? 'Sequential Play All ON' : 'Single Scene Playback Mode');
+    }
+  });
+
+  document.querySelectorAll('#sceneStripBar .dur-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.dur;
+      setSceneTargetDuration(v === 'auto' ? null : parseFloat(v));
+    });
+  });
+
+  document.getElementById('durCustomInp').addEventListener('change', e => {
+    const val = parseFloat(e.target.value);
+    if (!val || isNaN(val) || val < 0.5) {
+      setSceneTargetDuration(null);
+    } else {
+      setSceneTargetDuration(Math.min(180, Math.max(0.5, val)));
+    }
+  });
 
   /* =========================================================================
      8. INIT
@@ -16338,6 +17027,8 @@
   renderPresetGrid();
   renderWordChips();
   syncControlsFromState();
+  saveActiveSceneSnapshot();
+  renderSceneStrip();
   setPlaying(false);
   if (state.sentences.length) {
     const s0 = state.sentences[0];
