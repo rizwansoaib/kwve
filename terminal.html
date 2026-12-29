@@ -2390,6 +2390,121 @@
     border: 1px dashed rgba(74, 222, 128, 0.65);
   }
 
+  /* Global VFX Glow & Speed Tuning */
+  .video-stage { --vfx-glow-mult: 1; --vfx-speed-mult: 1; }
+  .vfx-span { filter: drop-shadow(0 0 calc(6px * var(--vfx-glow-mult, 1)) var(--vfx-glow, rgba(34,211,238,0.45))); }
+
+  /* Floating Callout Annotation Pin */
+  .vfx-callout-pin {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+    font-size: 0.72em; font-weight: 800; letter-spacing: 0.3px;
+    background: rgba(9, 13, 24, 0.92); color: #f8fafc;
+    border: 1px solid var(--vfx-color, #22d3ee);
+    box-shadow: 0 0 14px var(--vfx-glow, rgba(34,211,238,0.55));
+    vertical-align: middle; white-space: nowrap;
+    animation: calloutPop 0.38s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .vfx-callout-pin::before {
+    content: '◀'; font-size: 0.8em; color: var(--vfx-color, #22d3ee);
+  }
+  @keyframes calloutPop {
+    0% { opacity: 0; transform: translateX(-8px) scale(0.75); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  /* Stage-Wide Reactive Micro-Bursts */
+  .stage-burst-layer {
+    position: absolute; inset: 0; pointer-events: none; z-index: 38; opacity: 0;
+  }
+  .stage-burst-layer.burst-ok {
+    background: radial-gradient(circle at 50% 50%, rgba(16,185,129,0.28) 0%, rgba(52,211,153,0.12) 45%, transparent 75%);
+    animation: stageBurstAnim 0.65s ease-out forwards;
+  }
+  .stage-burst-layer.burst-err {
+    background: radial-gradient(circle at 50% 50%, rgba(244,63,94,0.34) 0%, rgba(225,29,72,0.16) 48%, transparent 78%);
+    animation: stageBurstErr 0.55s ease-out forwards;
+  }
+  .stage-burst-layer.burst-cyber {
+    background: radial-gradient(circle at 50% 50%, rgba(34,211,238,0.28) 0%, rgba(99,102,241,0.14) 48%, transparent 78%);
+    animation: stageBurstAnim 0.65s ease-out forwards;
+  }
+  @keyframes stageBurstAnim {
+    0% { opacity: 0; transform: scale(0.86); }
+    25% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 0; transform: scale(1.08); }
+  }
+  @keyframes stageBurstErr {
+    0% { opacity: 0.95; transform: translateX(-5px); }
+    25% { opacity: 0.85; transform: translateX(5px); }
+    50% { opacity: 0.55; transform: translateX(-3px); }
+    100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* Broadcast Overlays: Hook Headline, Lower-Third, Channel Watermark */
+  .stage-hook-banner {
+    position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
+    z-index: 39; pointer-events: none; display: none; max-width: 86%;
+    padding: 6px 16px; border-radius: 10px; text-align: center;
+    background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(30,27,75,0.88));
+    border: 1px solid rgba(56,189,248,0.55);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 22px rgba(56,189,248,0.25);
+    color: #f8fafc; font-weight: 800; font-size: clamp(12px, 2vw, 18px); letter-spacing: 0.2px;
+  }
+  .stage-hook-banner.visible { display: block; }
+  .stage-lower-third {
+    position: absolute; left: 5%; bottom: 23%; z-index: 39; pointer-events: none; display: none;
+    padding: 6px 14px 6px 12px; border-radius: 8px;
+    background: rgba(9, 13, 24, 0.88);
+    border-left: 3px solid var(--cyan); border-top: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    color: #e2e8f0; font-size: clamp(10px, 1.35vw, 13px); font-weight: 700; letter-spacing: 0.3px;
+  }
+  .stage-lower-third.visible { display: inline-flex; align-items: center; gap: 6px; }
+  .stage-watermark {
+    position: absolute; z-index: 40; pointer-events: none; display: none;
+    object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.55));
+  }
+  .stage-watermark.visible { display: block; }
+
+  /* Auto-Detector Pills */
+  .detector-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .detector-pill {
+    padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-dim);
+    transition: all 0.15s ease;
+  }
+  .detector-pill.active {
+    background: rgba(34,211,238,0.16); border-color: rgba(34,211,238,0.6); color: #cffafe;
+  }
+
+  /* Ctrl+K Command Palette */
+  .cmd-palette-backdrop {
+    position: fixed; inset: 0; z-index: 9998; background: rgba(4,7,14,0.72);
+    backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
+  }
+  .cmd-palette-backdrop.open { display: flex; }
+  .cmd-palette-box {
+    width: min(520px, 92vw); background: #0f1629; border: 1px solid rgba(99,102,241,0.45);
+    border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,0.75); overflow: hidden;
+  }
+  .cmd-palette-input {
+    width: 100%; padding: 13px 16px; border: none; border-bottom: 1px solid var(--border);
+    background: transparent; color: #f8fafc; font-size: 13px; outline: none;
+  }
+  .cmd-palette-list { max-height: 320px; overflow-y: auto; padding: 6px; }
+  .cmd-palette-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 11px; border-radius: 8px; cursor: pointer; font-size: 12px; color: #e2e8f0;
+  }
+  .cmd-palette-item:hover, .cmd-palette-item.selected {
+    background: rgba(99,102,241,0.22); color: #ffffff;
+  }
+  .cmd-palette-kbd {
+    font-size: 10px; font-family: var(--font-mono); color: var(--text-dim);
+    padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  }
+
   /* Broadcast Text-Safe Sharp Mode */
   .video-stage.broadcast-sharp .term-body {
     font-weight: 600 !important;
@@ -2743,6 +2858,10 @@
 
   <div class="topbar-right">
     <button class="btn btn-sm mobile-drawer-btn" id="btnToggleRight">Script</button>
+    <button class="btn btn-sm" id="btnUndo" title="Undo (Ctrl+Z)" disabled>&#8630; Undo</button>
+    <button class="btn btn-sm" id="btnRedo" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" disabled>&#8631; Redo</button>
+    <button class="btn btn-sm" id="btnCmdPalette" title="Quick Command Palette (Ctrl+K)" style="border-color:rgba(99,102,241,0.45);color:#c7d2fe">&#8984;K</button>
+    <button class="btn btn-sm" id="btnSnapPng" title="Download Crisp 4K PNG Thumbnail Snapshot" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc">📷 4K PNG</button>
     <button class="btn btn-sm" id="btnImportJson" title="Import Project JSON">Import</button>
     <button class="btn btn-sm" id="btnExportJson" title="Export Project JSON">Export JSON</button>
     <input type="file" id="jsonFileInput" accept=".json" style="display:none">
@@ -2879,6 +2998,15 @@
 
         <div class="section-card">
           <div class="section-title">Device Status Bar</div>
+          <div class="field">
+            <label>Clock Mode</label>
+            <select id="selClockMode">
+              <option value="live">🕒 Current Local Time (Auto Live)</option>
+              <option value="auto-step">⏩ Auto-Increase (+1 min per Command)</option>
+              <option value="auto-sec">⏱️ Auto-Tick (+1 sec Live)</option>
+              <option value="manual">✎ Manual Fixed Clock</option>
+            </select>
+          </div>
           <div class="field-row">
             <div class="field">
               <label>Clock</label>
@@ -3105,9 +3233,54 @@
               <input type="text" id="vfxLabel" placeholder="e.g. KEY, ALERT">
             </div>
           </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Layer 2 VFX (Stack)</label>
+              <select id="vfxType2">
+                <option value="">None (Single VFX)</option>
+                <option value="glow">Neon Bloom Glow</option>
+                <option value="popout-3d">3D Screen Pop-Out</option>
+                <option value="sonar-ping">Sonar Radar Ping</option>
+                <option value="cinema-flare">Cinema Lens Flare</option>
+                <option value="glitch">RGB Cyber Glitch</option>
+                <option value="shake-alert">Impact Shake</option>
+                <option value="neon-marquee">Neon Marquee</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Callout Pin Note</label>
+              <input type="text" id="vfxCallout" placeholder="e.g. Open Port!">
+            </div>
+          </div>
           <button class="btn btn-primary btn-sm" id="btnAddVfx">+ Add Highlight VFX Rule</button>
           <div style="font-size:10px; color:var(--text-dim); line-height:1.4">
             Tip: Drag-select any text in the terminal preview, or stack Smart Rule Packs below.
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">VFX Engine Tuning &amp; Smart Auto-Detectors</div>
+          <div class="field">
+            <label>VFX Glow Strength <span class="val" id="valVfxGlow">100%</span></label>
+            <input type="range" id="rngVfxGlow" min="0" max="200" step="10" value="100">
+          </div>
+          <div class="field">
+            <label>VFX Motion Speed <span class="val" id="valVfxSpeed">1.0x</span></label>
+            <input type="range" id="rngVfxSpeed" min="0.4" max="2.5" step="0.1" value="1.0">
+          </div>
+          <div class="toggle-row">
+            <span>Stage-Wide Reactive Micro-Bursts</span>
+            <label class="switch"><input type="checkbox" id="chkStageBursts" checked><span class="slider"></span></label>
+          </div>
+          <div class="field" style="margin-top:4px">
+            <label>1-Click Auto-Highlight Detectors</label>
+            <div class="detector-bar" id="autoDetectorBar">
+              <button type="button" class="detector-pill" data-det="autoIps">IPs</button>
+              <button type="button" class="detector-pill" data-det="autoUrls">URLs</button>
+              <button type="button" class="detector-pill" data-det="autoHttp">HTTP Codes</button>
+              <button type="button" class="detector-pill" data-det="autoCves">CVE IDs</button>
+              <button type="button" class="detector-pill" data-det="autoPaths">Paths</button>
+            </div>
           </div>
         </div>
 
@@ -3370,13 +3543,55 @@
             <label class="switch"><input type="checkbox" id="chkAutoFollow" checked><span class="slider"></span></label>
           </div>
           <div class="field">
-            <label>Platform Safe-Zone Guides (Preview Only)</label>
+            <label>Platform Safe-Zone Guides (Preview &amp; Export)</label>
             <select id="selSafeZone">
               <option value="off">Off (Clean Stage)</option>
               <option value="shorts">YouTube Shorts / Reels / TikTok (9:16)</option>
               <option value="broadcast">16:9 Broadcast Action &amp; Title Safe</option>
             </select>
           </div>
+          <div class="toggle-row">
+            <span>Include Safe-Zone in Exported Video</span>
+            <label class="switch"><input type="checkbox" id="chkSafeZoneExport" checked><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">Broadcast Overlays &amp; Watermark</div>
+          <div class="field">
+            <label>Top Hook Headline (Shorts / Video Title)</label>
+            <input type="text" id="inpHookText" placeholder="e.g. Stop running rm -rf like this!">
+          </div>
+          <div class="field">
+            <label>Animated Lower-Third Badge</label>
+            <input type="text" id="inpLowerThird" placeholder="e.g. @YourChannel • Linux Pro Tips">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Channel Logo / Watermark</label>
+              <input type="file" id="inpWatermarkFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" style="font-size:10px;padding:3px">
+            </div>
+            <div class="field">
+              <label>Corner Position</label>
+              <select id="selWatermarkPos">
+                <option value="top-right">Top Right</option>
+                <option value="top-left">Top Left</option>
+                <option value="bottom-right">Bottom Right</option>
+                <option value="bottom-left">Bottom Left</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Logo Opacity <span class="val" id="valWmOpacity">75%</span></label>
+              <input type="range" id="rngWmOpacity" min="15" max="100" step="5" value="75">
+            </div>
+            <div class="field">
+              <label>Logo Size <span class="val" id="valWmSize">56px</span></label>
+              <input type="range" id="rngWmSize" min="24" max="140" step="4" value="56">
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnClearWatermark" style="font-size:10px">Remove Watermark</button>
         </div>
 
         <div class="section-card">
@@ -3404,11 +3619,15 @@
         <div class="section-card">
           <div class="section-title">Channel Brand Kit</div>
           <div style="font-size:10px;color:var(--text-dim);line-height:1.4">
-            Save your preferred OS, prompt, font, background, audio profile, and export quality locally.
+            Save &amp; load your OS, Directory, Window Title, prompt, clock, network, background, audio, Safe-Zone, and export quality locally.
           </div>
           <div class="field-row">
             <button class="btn btn-sm" id="btnSaveBrand">Save Kit</button>
             <button class="btn btn-sm" id="btnLoadBrand">Load Kit</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+            <span id="sessionSaveStatus" style="font-size:10px;color:var(--green)">● Last session auto-saved</span>
+            <button class="btn btn-sm" id="btnResetSession" title="Clear saved last session and reset to default template" style="padding:3px 7px;font-size:10px">Reset Session</button>
           </div>
         </div>
       </div>
@@ -3432,6 +3651,10 @@
           <div class="sz-broadcast-box"></div>
           <div class="sz-broadcast-title"></div>
         </div>
+        <div class="stage-burst-layer" id="stageBurstLayer"></div>
+        <div class="stage-hook-banner" id="stageHookBanner"></div>
+        <div class="stage-lower-third" id="stageLowerThird"></div>
+        <img class="stage-watermark" id="stageWatermark" alt="Channel Watermark">
 
         <!-- Animated Fake Mouse for OS Drag-Select -->
         <svg class="fake-mouse" id="fakeMouse" viewBox="0 0 24 24" fill="none">
@@ -5740,8 +5963,9 @@
     root: false,
     customPrompt: '',
     clock: '09:41',
+    clockMode: 'live',
     battery: 87,
-    net: '5G',
+    net: 'Wi-Fi',
     tabs: 'zsh, ssh prod',
     bg: 'bg-mesh-cyber',
     showGrid: true,
@@ -5766,12 +5990,27 @@
     broadcastSharp: false,
     autoFollow: true,
     safeZone: 'off',
+    safeZoneExport: true,
     introFx: 'zoom-blur',
     outroFx: 'none',
     winFxDur: 0.85,
     outroHold: 0.8,
     winFxSfx: true,
     vfxPunch: true,
+    vfxGlow: 100,
+    vfxSpeed: 1.0,
+    stageBursts: true,
+    autoIps: false,
+    autoUrls: false,
+    autoHttp: false,
+    autoCves: false,
+    autoPaths: false,
+    hookText: '',
+    lowerThird: '',
+    watermarkData: '',
+    watermarkPos: 'top-right',
+    watermarkOpacity: 75,
+    watermarkSize: 56,
     soundProfile: 'mech',
     volume: 0.45,
     zoom: 100,
@@ -5803,6 +6042,11 @@
   let playbackStartPerf = 0;
   let outroStartPerf = 0;
   let vfxFocusUntil = 0;
+  let stageBurstInfo = { kind: '', until: 0 };
+  const watermarkImgObj = new Image();
+  let watermarkImgLoaded = false;
+  watermarkImgObj.onload = () => { watermarkImgLoaded = true; };
+  watermarkImgObj.onerror = () => { watermarkImgLoaded = false; };
 
   function logMarker(kind, label) {
     const sec = Math.max(0, (performance.now() - playbackStartPerf) / 1000);
@@ -6158,6 +6402,75 @@
     }
   }
 
+  /* ==================== CLOCK & AUTO NETWORK HELPERS ==================== */
+  function formatLocalClock(withSec = false) {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    return withSec ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
+  }
+
+  function incrementClockStr(str, deltaMin = 0, deltaSec = 0) {
+    const parts = String(str || '09:41').trim().split(':').map(n => parseInt(n, 10));
+    let h = Number.isFinite(parts[0]) ? parts[0] : 9;
+    let m = Number.isFinite(parts[1]) ? parts[1] : 41;
+    let s = Number.isFinite(parts[2]) ? parts[2] : 0;
+    const hasSec = parts.length >= 3 || deltaSec !== 0;
+    let totalSec = ((h * 3600 + m * 60 + s + deltaMin * 60 + deltaSec) % 86400 + 86400) % 86400;
+    const nh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const nm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const ns = String(totalSec % 60).padStart(2, '0');
+    return hasSec ? `${nh}:${nm}:${ns}` : `${nh}:${nm}`;
+  }
+
+  function refreshClockDisplays() {
+    const clk = state.clock || formatLocalClock(false);
+    const mob = $('mobClock');
+    if (mob) mob.textContent = clk;
+    const mac = $('macClock');
+    if (mac) {
+      const spans = mac.querySelectorAll('span');
+      if (spans.length) spans[spans.length - 1].textContent = clk;
+    }
+    const win = $('winClock');
+    if (win) {
+      const spans = win.querySelectorAll('span');
+      if (spans.length) spans[spans.length - 1].textContent = clk;
+    }
+    const inp = $('inpClock');
+    if (inp && document.activeElement !== inp) inp.value = clk;
+  }
+
+  function applyAutoNetForAspect(aspect) {
+    if (aspect === '16:9') {
+      state.net = 'Wi-Fi';
+    } else if (aspect === '9:16') {
+      state.net = '5G';
+    }
+    const inpNet = $('inpNet');
+    if (inpNet) inpNet.value = state.net;
+  }
+
+  function startClockTicker() {
+    if (state.clockMode === 'live') {
+      state.clock = formatLocalClock(false);
+      refreshClockDisplays();
+    }
+    setInterval(() => {
+      if (state.clockMode === 'live') {
+        const next = formatLocalClock(false);
+        if (next !== state.clock) {
+          state.clock = next;
+          refreshClockDisplays();
+        }
+      } else if (state.clockMode === 'auto-sec') {
+        state.clock = incrementClockStr(state.clock, 0, 1);
+        refreshClockDisplays();
+      }
+    }, 1000);
+  }
+
   /* ==================== STAGE SIZING ==================== */
   function resizeStage() {
     const vp = $('stageViewport');
@@ -6279,6 +6592,42 @@
     stage.classList.toggle('broadcast-sharp', !!state.broadcastSharp);
     stage.classList.toggle('sz-shorts', state.safeZone === 'shorts');
     stage.classList.toggle('sz-broadcast', state.safeZone === 'broadcast');
+    stage.style.setProperty('--vfx-glow-mult', String((state.vfxGlow ?? 100) / 100));
+    stage.style.setProperty('--vfx-speed-mult', String(state.vfxSpeed || 1));
+
+    const hookEl = $('stageHookBanner');
+    if (hookEl) {
+      const ht = (state.hookText || '').trim();
+      hookEl.textContent = ht;
+      hookEl.classList.toggle('visible', !!ht);
+    }
+    const ltEl = $('stageLowerThird');
+    if (ltEl) {
+      const lt = (state.lowerThird || '').trim();
+      ltEl.textContent = lt;
+      ltEl.classList.toggle('visible', !!lt);
+    }
+    const wmEl = $('stageWatermark');
+    if (wmEl) {
+      if (state.watermarkData) {
+        if (wmEl.src !== state.watermarkData) {
+          wmEl.src = state.watermarkData;
+          watermarkImgObj.src = state.watermarkData;
+        }
+        wmEl.classList.add('visible');
+        wmEl.style.opacity = String((state.watermarkOpacity || 75) / 100);
+        wmEl.style.width = (state.watermarkSize || 56) + 'px';
+        wmEl.style.height = 'auto';
+        const pos = state.watermarkPos || 'top-right';
+        wmEl.style.top = pos.startsWith('top') ? '16px' : 'auto';
+        wmEl.style.bottom = pos.startsWith('bottom') ? '16px' : 'auto';
+        wmEl.style.left = pos.endsWith('left') ? '16px' : 'auto';
+        wmEl.style.right = pos.endsWith('right') ? '16px' : 'auto';
+      } else {
+        wmEl.classList.remove('visible');
+        watermarkImgLoaded = false;
+      }
+    }
     stage.style.perspective = (state.perspective || 1400) + 'px';
     stage.style.setProperty('--pop-z', (state.popZ || 48) + 'px');
     stage.style.setProperty('--cam-speed', String(state.camSpeed || 1));
@@ -6395,8 +6744,20 @@
     });
   }
 
+  function triggerStageBurst(kind) {
+    if (!state.stageBursts) return;
+    const layer = $('stageBurstLayer');
+    if (layer) {
+      layer.className = 'stage-burst-layer';
+      void layer.offsetWidth;
+      layer.classList.add('burst-' + kind);
+    }
+    stageBurstInfo = { kind, until: performance.now() + 650 };
+  }
+
   function applyVfxToLine(lineEl, rawText, lineKind = 'out') {
-    if (!state.vfx.length) return false;
+    const hasAuto = state.autoIps || state.autoUrls || state.autoHttp || state.autoCves || state.autoPaths;
+    if (!state.vfx.length && !hasAuto) return false;
     let triggered = false;
     let firstRule = null;
     let hasDrag = false;
@@ -6420,18 +6781,20 @@
 
       const glow = rule.color + '88';
       const mode = rule.mode || 'contains';
+      const extraCls = rule.type2 ? (' vfx-' + rule.type2) : '';
+      const calloutHtml = rule.callout ? `<span class="vfx-callout-pin" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${esc(rule.callout)}</span>` : '';
 
       if (mode === 'line' || mode === 'not') {
-        const cls = 'vfx-' + rule.type;
+        const cls = 'vfx-' + rule.type + extraCls;
         const inner = lineEl.innerHTML;
         if (rule.type === 'badge') {
           const lbl = esc(rule.label || 'ALERT');
-          lineEl.innerHTML = `<span class="vfx-span vfx-box" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${inner}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>`;
+          lineEl.innerHTML = `<span class="vfx-span vfx-box${extraCls}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${inner}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>${calloutHtml}`;
         } else if (rule.type === 'strike-fix') {
           const lbl = esc(rule.label || 'PATCHED');
-          lineEl.innerHTML = `<span class="vfx-span vfx-strike-fix">${inner}</span><span class="vfx-fix-pill">→ ${lbl}</span>`;
+          lineEl.innerHTML = `<span class="vfx-span vfx-strike-fix${extraCls}">${inner}</span><span class="vfx-fix-pill">→ ${lbl}</span>${calloutHtml}`;
         } else {
-          lineEl.innerHTML = `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${inner}</span>`;
+          lineEl.innerHTML = `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${inner}</span>${calloutHtml}`;
           if (rule.type === 'drag-select') hasDrag = true;
         }
         return;
@@ -6443,21 +6806,42 @@
       if (rule.type === 'badge') {
         const lbl = esc(rule.label || 'ALERT');
         wrapLineTextNodes(lineEl, regex, m =>
-          `<span class="vfx-span vfx-box" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>`
+          `<span class="vfx-span vfx-box${extraCls}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span><span class="vfx-badge-pill" style="--vfx-color:${rule.color}">${lbl}</span>${calloutHtml}`
         );
       } else if (rule.type === 'strike-fix') {
         const lbl = esc(rule.label || 'PATCHED');
         wrapLineTextNodes(lineEl, regex, m =>
-          `<span class="vfx-span vfx-strike-fix">${m}</span><span class="vfx-fix-pill">→ ${lbl}</span>`
+          `<span class="vfx-span vfx-strike-fix${extraCls}">${m}</span><span class="vfx-fix-pill">→ ${lbl}</span>${calloutHtml}`
         );
       } else {
-        const cls = 'vfx-' + rule.type;
+        const cls = 'vfx-' + rule.type + extraCls;
         wrapLineTextNodes(lineEl, regex, m =>
-          `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span>`
+          `<span class="vfx-span ${cls}" data-vfx-id="${rule.id}" data-vfx-color="${rule.color}" style="--vfx-color:${rule.color};--vfx-glow:${glow}">${m}</span>${calloutHtml}`
         );
         if (rule.type === 'drag-select') hasDrag = true;
       }
     });
+
+    // 1-Click Smart Auto-Detectors (IPs, URLs, HTTP Codes, CVEs, Paths)
+    if (hasAuto) {
+      const runAuto = (re, cls, col) => {
+        if (!re.test(rawText)) return;
+        re.lastIndex = 0;
+        wrapLineTextNodes(lineEl, re, m =>
+          `<span class="vfx-span ${cls}" data-vfx-color="${col}" style="--vfx-color:${col};--vfx-glow:${col}88">${m}</span>`
+        );
+        triggered = true;
+      };
+      if (state.autoCves) runAuto(/\bCVE-\d{4}-\d{4,7}\b/gi, 'vfx-cyber-breach', '#fb7185');
+      if (state.autoIps) runAuto(/\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?\b/g, 'vfx-glow', '#22d3ee');
+      if (state.autoUrls) runAuto(/https?:\/\/[^\s"'<>]+/gi, 'vfx-underline', '#38bdf8');
+      if (state.autoHttp) {
+        runAuto(/\b20[0-6]\s?(?:OK|Created|Accepted)?\b/g, 'vfx-box', '#4ade80');
+        runAuto(/\b4\d{2}\s?(?:Bad Request|Unauthorized|Forbidden|Not Found)?\b/g, 'vfx-box', '#facc15');
+        runAuto(/\b5\d{2}\s?(?:Internal Server Error|Bad Gateway|Unavailable)?\b/g, 'vfx-shake-alert', '#fb7185');
+      }
+      if (state.autoPaths) runAuto(/(?:~\/|\/(?:etc|var|usr|opt|home|root|proc|sys|dev|srv)\/)[\w./-]+/g, 'vfx-marker', '#c084fc');
+    }
 
     if (hasDrag) {
       dragSpan = lineEl.querySelector('.vfx-drag-select');
@@ -6468,6 +6852,17 @@
       if (firstRule) {
         playVfxSfx(firstRule.type);
         logMarker('VFX', `${firstRule.type}: ${firstRule.match}`);
+      }
+      // Stage-Wide Reactive Micro-Bursts
+      if (state.stageBursts) {
+        const up = String(rawText || '').toUpperCase();
+        if (/\b(ERROR|CRITICAL|FAILED|BREACH|DENIED|VULN|PANIC|500|502|503)\b/.test(up)) {
+          triggerStageBurst('err');
+        } else if (/\b(SUCCESS|DEPLOYED|PASSED|READY|200 OK|DONE|PATCHED|COMPLETE)\b/.test(up)) {
+          triggerStageBurst('ok');
+        } else if (/\b(ROOT|ADMIN|QUANTUM|NEURAL|GPU|AI|UNLOCKED)\b/.test(up)) {
+          triggerStageBurst('cyber');
+        }
       }
       if (state.autoFollow) vfxFocusUntil = performance.now() + 950;
       if (state.vfxPunch) {
@@ -6586,6 +6981,10 @@
 
     for (let i = 0; i < state.blocks.length; i++) {
       if (token !== playToken) return;
+      if (i > 0 && state.clockMode === 'auto-step') {
+        state.clock = incrementClockStr(state.clock, 1, 0);
+        refreshClockDisplays();
+      }
       const blk = state.blocks[i];
       setPlayingCard(i);
 
@@ -6987,6 +7386,19 @@
           <select data-vf="scope" style="padding:3px 3px;font-size:10px;max-width:48px" title="Scope (All / Output / Command)">${sOpts}</select>
           <input type="text" data-vf="label" value="${esc(r.label || '')}" placeholder="Tag" style="padding:3px 4px;font-size:10px;max-width:52px">
         </div>
+        <div style="display:flex;gap:4px">
+          <select data-vf="type2" style="padding:2px 4px;font-size:10px;flex:1" title="Secondary Stacked VFX Layer">
+            <option value="" ${!r.type2?'selected':''}>Layer 2: None</option>
+            <option value="glow" ${r.type2==='glow'?'selected':''}>+ Neon Glow</option>
+            <option value="popout-3d" ${r.type2==='popout-3d'?'selected':''}>+ 3D Pop-Out</option>
+            <option value="sonar-ping" ${r.type2==='sonar-ping'?'selected':''}>+ Sonar Ping</option>
+            <option value="cinema-flare" ${r.type2==='cinema-flare'?'selected':''}>+ Cinema Flare</option>
+            <option value="glitch" ${r.type2==='glitch'?'selected':''}>+ RGB Glitch</option>
+            <option value="shake-alert" ${r.type2==='shake-alert'?'selected':''}>+ Impact Shake</option>
+            <option value="neon-marquee" ${r.type2==='neon-marquee'?'selected':''}>+ Neon Marquee</option>
+          </select>
+          <input type="text" data-vf="callout" value="${esc(r.callout || '')}" placeholder="◀ Callout pin..." style="padding:2px 5px;font-size:10px;flex:1.15" title="Floating Callout Pin Note">
+        </div>
       `;
       div.querySelectorAll('[data-vf-bool]').forEach(el => {
         el.addEventListener('change', () => {
@@ -7030,6 +7442,8 @@
       blocks: t.blocks.map(b => ({ ...b, id: uid() })),
       vfx: t.vfx.map(v => ({ ...v, id: uid() }))
     });
+    applyAutoNetForAspect(state.aspect);
+    if (state.clockMode === 'live') state.clock = formatLocalClock(false);
     syncControlsFromState();
     applyVisuals();
     renderScriptList();
@@ -7047,9 +7461,12 @@
     $('inpTitle').value = state.title;
     $('chkRoot').checked = state.root;
     $('inpCustomPrompt').value = state.customPrompt || '';
+    if ($('selClockMode')) $('selClockMode').value = state.clockMode || 'live';
     $('inpClock').value = state.clock;
     $('inpBattery').value = state.battery;
     $('inpNet').value = state.net;
+    if ($('selSafeZone')) $('selSafeZone').value = state.safeZone || 'off';
+    if ($('chkSafeZoneExport')) $('chkSafeZoneExport').checked = state.safeZoneExport !== false;
     $('inpTabs').value = state.tabs;
     $('rngWpm').value = state.wpm;
     $('valWpm').textContent = state.wpm + ' WPM';
@@ -7076,6 +7493,17 @@
     $('valOutroHold').textContent = (state.outroHold || 0.8).toFixed(2) + 's';
     $('chkWinFxSfx').checked = state.winFxSfx !== false;
     $('chkVfxPunch').checked = state.vfxPunch !== false;
+    if ($('rngVfxGlow')) { $('rngVfxGlow').value = state.vfxGlow ?? 100; $('valVfxGlow').textContent = (state.vfxGlow ?? 100) + '%'; }
+    if ($('rngVfxSpeed')) { $('rngVfxSpeed').value = state.vfxSpeed || 1; $('valVfxSpeed').textContent = Number(state.vfxSpeed || 1).toFixed(1) + 'x'; }
+    if ($('chkStageBursts')) $('chkStageBursts').checked = state.stageBursts !== false;
+    document.querySelectorAll('#autoDetectorBar .detector-pill').forEach(p => {
+      p.classList.toggle('active', !!state[p.dataset.det]);
+    });
+    if ($('inpHookText')) $('inpHookText').value = state.hookText || '';
+    if ($('inpLowerThird')) $('inpLowerThird').value = state.lowerThird || '';
+    if ($('selWatermarkPos')) $('selWatermarkPos').value = state.watermarkPos || 'top-right';
+    if ($('rngWmOpacity')) { $('rngWmOpacity').value = state.watermarkOpacity || 75; $('valWmOpacity').textContent = (state.watermarkOpacity || 75) + '%'; }
+    if ($('rngWmSize')) { $('rngWmSize').value = state.watermarkSize || 56; $('valWmSize').textContent = (state.watermarkSize || 56) + 'px'; }
     $('selSound').value = state.soundProfile;
     $('rngVol').value = Math.round(state.volume * 100);
     $('valVol').textContent = Math.round(state.volume * 100) + '%';
@@ -7262,6 +7690,9 @@
         } else if (node.classList.contains('vfx-badge-pill') || node.classList.contains('vfx-fix-pill')) {
           const vCol = cs.getPropertyValue('--vfx-color').trim() || '#4ade80';
           nextVfx = { color: vCol, cls: 'pill', redact: false, pill: true };
+        } else if (node.classList.contains('vfx-callout-pin')) {
+          const vCol = cs.getPropertyValue('--vfx-color').trim() || '#22d3ee';
+          nextVfx = { color: vCol, cls: 'callout', redact: false, pill: false, callout: true };
         }
         node.childNodes.forEach(ch => walk(ch, col, bold, nextVfx));
       }
@@ -7314,8 +7745,9 @@
         ctx.fillStyle = vfx.pill ? vfx.color : (vfx.color + '38');
       }
 
+      const glowMult = (state.vfxGlow ?? 100) / 100;
       ctx.shadowColor = vfx.color;
-      ctx.shadowBlur = (12 + pulse * 10) * scale;
+      ctx.shadowBlur = (12 + pulse * 10) * scale * glowMult;
       drawRoundRect(ctx, bx, by, bw, bh, rad);
       ctx.fill();
 
@@ -7451,7 +7883,7 @@
 
     function drawFrame() {
       const elapsed = (performance.now() - startTs) / 1000;
-      const pulse = 0.5 + 0.5 * Math.sin(elapsed * 5.2);
+      const pulse = 0.5 + 0.5 * Math.sin(elapsed * 5.2 * (state.vfxSpeed || 1));
       const pal = bgPalettes[state.bg] || bgPalettes['bg-mesh-cyber'];
 
       // 1. Studio Background or Compositing Pass Clear
@@ -7760,6 +8192,139 @@
         ctx.fillRect(0, 0, W, H);
       }
 
+      // 9b. Stage-Wide Reactive Micro-Bursts (Export Sync)
+      if (state.stageBursts && stageBurstInfo.until > performance.now()) {
+        const rem = (stageBurstInfo.until - performance.now()) / 650;
+        ctx.save();
+        const bgCol = stageBurstInfo.kind === 'err' ? `rgba(244,63,94,${(0.32 * rem).toFixed(3)})`
+          : stageBurstInfo.kind === 'ok' ? `rgba(16,185,129,${(0.28 * rem).toFixed(3)})`
+          : `rgba(34,211,238,${(0.28 * rem).toFixed(3)})`;
+        const rg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.58);
+        rg.addColorStop(0, bgCol); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+
+      // 9c. Broadcast Overlays: Top Hook Headline, Lower-Third Badge, Channel Watermark
+      if (pass === 'composite' || pass === 'alpha') {
+        const ht = (state.hookText || '').trim();
+        if (ht) {
+          ctx.save();
+          const hFontSize = Math.round(Math.max(22, Math.min(44, W * 0.028)));
+          ctx.font = `800 ${hFontSize}px "Inter", system-ui, sans-serif`;
+          const twTxt = ctx.measureText(ht).width;
+          const bw = Math.min(W * 0.88, twTxt + Math.round(44 * scale));
+          const bh = Math.round(hFontSize * 1.85);
+          const bx = Math.round((W - bw) / 2);
+          const by = Math.round(H * 0.12);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          drawRoundRect(ctx, bx, by, bw, bh, Math.round(14 * scale));
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+          ctx.lineWidth = Math.max(1.5, 2 * scale);
+          ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ht, W / 2, by + bh / 2);
+          ctx.restore();
+        }
+        const lt = (state.lowerThird || '').trim();
+        if (lt) {
+          ctx.save();
+          const lFontSize = Math.round(Math.max(16, Math.min(28, W * 0.017)));
+          ctx.font = `700 ${lFontSize}px "Inter", system-ui, sans-serif`;
+          const lwTxt = ctx.measureText(lt).width;
+          const bw = Math.min(W * 0.82, lwTxt + Math.round(36 * scale));
+          const bh = Math.round(lFontSize * 2.0);
+          const bx = Math.round(W * 0.05);
+          const by = Math.round(H * 0.77 - bh);
+          ctx.fillStyle = 'rgba(9, 13, 24, 0.88)';
+          drawRoundRect(ctx, bx, by, bw, bh, Math.round(10 * scale));
+          ctx.fill();
+          ctx.fillStyle = '#22d3ee';
+          ctx.fillRect(bx, by, Math.max(4, Math.round(5 * scale)), bh);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lt, bx + Math.round(18 * scale), by + bh / 2);
+          ctx.restore();
+        }
+        if (state.watermarkData && watermarkImgLoaded && watermarkImgObj.naturalWidth > 0) {
+          ctx.save();
+          ctx.globalAlpha = (state.watermarkOpacity || 75) / 100;
+          const wmW = Math.round((state.watermarkSize || 56) * scale * 1.45);
+          const wmH = Math.round(wmW * (watermarkImgObj.naturalHeight / watermarkImgObj.naturalWidth));
+          const m = Math.round(28 * scale);
+          const pos = state.watermarkPos || 'top-right';
+          const wx = pos.endsWith('left') ? m : (W - wmW - m);
+          const wy = pos.startsWith('top') ? m : (H - wmH - m);
+          ctx.drawImage(watermarkImgObj, wx, wy, wmW, wmH);
+          ctx.restore();
+        }
+      }
+
+      // 10. Platform Safe-Zone Guides (Burned into Exported Video when Enabled)
+      if (state.safeZone && state.safeZone !== 'off' && state.safeZoneExport !== false) {
+        ctx.save();
+        const lw = Math.max(1.5, Math.round(2 * scale));
+        const dashLen = Math.round(10 * scale);
+        const gapLen = Math.round(7 * scale);
+        ctx.setLineDash([dashLen, gapLen]);
+        ctx.lineWidth = lw;
+        const lblFont = `700 ${Math.max(12, Math.round(16 * scale))}px "Inter", system-ui, sans-serif`;
+        ctx.font = lblFont;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (state.safeZone === 'shorts') {
+          const topH = Math.round(H * 0.11);
+          const botH = Math.round(H * 0.22);
+          const rightW = Math.round(W * 0.16);
+          const rightTop = Math.round(H * 0.42);
+          const rightH = Math.round(H * 0.34);
+
+          const drawDangerZone = (x, y, w, h, label, vertical) => {
+            ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+            ctx.fillRect(x, y, w, h);
+            ctx.strokeStyle = 'rgba(251, 113, 133, 0.78)';
+            ctx.strokeRect(x + lw / 2, y + lw / 2, Math.max(1, w - lw), Math.max(1, h - lw));
+            ctx.fillStyle = '#fda4af';
+            if (vertical) {
+              ctx.save();
+              ctx.translate(x + w / 2, y + h / 2);
+              ctx.rotate(Math.PI / 2);
+              ctx.fillText(label, 0, 0);
+              ctx.restore();
+            } else {
+              ctx.fillText(label, x + w / 2, y + h / 2);
+            }
+          };
+
+          drawDangerZone(0, 0, W, topH, 'TOP UI SAFE ZONE', false);
+          drawDangerZone(W - rightW, rightTop, rightW, rightH, 'LIKE / SHARE', true);
+          drawDangerZone(0, H - botH, W, botH, 'SHORTS / REELS CAPTIONS & TITLE ZONE', false);
+        } else if (state.safeZone === 'broadcast') {
+          const ax = Math.round(W * 0.05), ay = Math.round(H * 0.05);
+          const tx = Math.round(W * 0.10), ty = Math.round(H * 0.10);
+
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+          ctx.strokeRect(ax, ay, W - ax * 2, H - ay * 2);
+          ctx.strokeStyle = 'rgba(74, 222, 128, 0.78)';
+          ctx.strokeRect(tx, ty, W - tx * 2, H - ty * 2);
+
+          ctx.setLineDash([]);
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+          ctx.fillText('ACTION SAFE (90%)', ax + Math.round(10 * scale), ay + Math.round(8 * scale));
+          ctx.fillStyle = 'rgba(74, 222, 128, 0.92)';
+          ctx.fillText('TITLE SAFE (80%)', tx + Math.round(10 * scale), ty + Math.round(8 * scale));
+        }
+        ctx.restore();
+      }
+
       if (isRecording) animId = requestAnimationFrame(drawFrame);
     }
 
@@ -7784,6 +8349,121 @@
     btn.classList.remove('recording');
     btn.innerHTML = '&#9679; Export MP4';
     showToast(`Exported ${qCfg.label} 60fps ${ext.toUpperCase()}${hasAudioTrack ? ' with 256kbps audio!' : '!'}`);
+  }
+
+  /* ==================== 4K PNG THUMBNAIL SNAPSHOT ==================== */
+  function snapPngThumbnail() {
+    const sizes = { '16:9': [3840, 2160], '9:16': [2160, 3840], '1:1': [2160, 2160], '4:5': [2160, 2700] };
+    const [W, H] = sizes[state.aspect] || [3840, 2160];
+    const scale = Math.min(W, H) / 1080;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const prof = OS_PROFILES[state.os] || OS_PROFILES.kali;
+    const isPhone = ['samsung','pixel','iphone','linuxphone'].includes(state.device);
+
+    // Background gradient
+    const bgMap = {
+      'bg-mesh-cyber': ['#070b1a','#1e1b4b','#0e7490'], 'bg-mesh-matrix': ['#02150f','#064e3b','#042f2e'],
+      'bg-mesh-sunset': ['#1a0728','#581c87','#9f1239'], 'bg-mesh-ocean': ['#051126','#1e3a8a','#0369a1'],
+      'bg-mesh-obsidian': ['#070709','#18181b','#09090b'], 'bg-chroma-green': ['#00b140','#00b140','#00b140'],
+      'bg-chroma-blue': ['#0047bb','#0047bb','#0047bb'], 'bg-mesh-aurora': ['#050b14','#064e3b','#1e1b4b'],
+      'bg-mesh-synthwave': ['#090616','#3b0764','#083344'], 'bg-mesh-volcano': ['#0d0606','#450a0a','#431407'],
+      'bg-mesh-midnight': ['#060913','#0f172a','#1e3a8a'], 'bg-mesh-emerald': ['#020c09','#064e3b','#022c22'],
+      'bg-mesh-nebula': ['#0a0514','#3b0764','#4c0519'], 'bg-mesh-titanium': ['#0f172a','#1e293b','#0f172a'],
+      'bg-mesh-gold': ['#0c0a06','#451a03','#1c1917']
+    };
+    const pal = bgMap[state.bg] || bgMap['bg-mesh-cyber'];
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, pal[0]); grad.addColorStop(0.5, pal[1]); grad.addColorStop(1, pal[2]);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Terminal Window
+    const padX = isPhone ? Math.round(W * (W > H ? 0.24 : 0.08)) : Math.round(W * 0.055);
+    const padY = Math.round(H * 0.065);
+    const tw = W - padX * 2, th = H - padY * 2;
+    const radius = Math.round((isPhone ? 34 : 18) * scale);
+    const chromeH = Math.round((isPhone ? 60 : 54) * scale);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.72)'; ctx.shadowBlur = Math.round(64 * scale); ctx.shadowOffsetY = Math.round(24 * scale);
+    ctx.fillStyle = prof.bg;
+    drawRoundRect(ctx, padX, padY, tw, th, radius);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = prof.chromeBg;
+    drawRoundRect(ctx, padX, padY, tw, chromeH, [radius, radius, 0, 0]);
+    ctx.fill();
+
+    // Title
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `600 ${Math.round(18 * scale)}px "Inter", system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(state.title || prof.name, padX + tw / 2, padY + chromeH / 2);
+
+    // Render visible lines from main terminal
+    const fSize = Math.round(Math.max(20, state.fontSize * 1.48 * scale));
+    const lHeight = Math.round(fSize * 1.56);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 ${fSize}px "JetBrains Mono", Menlo, Consolas, monospace`;
+    const lines = Array.from($('termBodyMain').querySelectorAll('.term-line'));
+    const maxVis = Math.max(1, Math.floor((th - chromeH - Math.round(48 * scale)) / lHeight));
+    const slice = lines.slice(-maxVis);
+    slice.forEach((el, idx) => {
+      const y = Math.round(padY + chromeH + 40 * scale + idx * lHeight);
+      const txt = (el.textContent || '').slice(0, 120);
+      const hasVfx = !!el.querySelector('.vfx-span');
+      ctx.fillStyle = hasVfx ? '#22d3ee' : prof.fg;
+      ctx.fillText(txt, padX + Math.round(28 * scale), y);
+    });
+
+    // Hook Banner & Lower Third
+    const ht = (state.hookText || '').trim();
+    if (ht) {
+      const hfs = Math.round(Math.max(36, W * 0.03));
+      ctx.font = `800 ${hfs}px "Inter", system-ui, sans-serif`;
+      const bw = Math.min(W * 0.88, ctx.measureText(ht).width + Math.round(64 * scale));
+      const bh = Math.round(hfs * 1.85);
+      const bx = Math.round((W - bw) / 2), by = Math.round(H * 0.12);
+      ctx.fillStyle = 'rgba(15,23,42,0.9)';
+      drawRoundRect(ctx, bx, by, bw, bh, Math.round(18 * scale)); ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.75)'; ctx.lineWidth = Math.max(2, 3 * scale); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(ht, W / 2, by + bh / 2);
+    }
+    const lt = (state.lowerThird || '').trim();
+    if (lt) {
+      const lfs = Math.round(Math.max(24, W * 0.018));
+      ctx.font = `700 ${lfs}px "Inter", system-ui, sans-serif`;
+      const bw = Math.min(W * 0.82, ctx.measureText(lt).width + Math.round(48 * scale));
+      const bh = Math.round(lfs * 2.0);
+      const bx = Math.round(W * 0.05), by = Math.round(H * 0.77 - bh);
+      ctx.fillStyle = 'rgba(9,13,24,0.9)';
+      drawRoundRect(ctx, bx, by, bw, bh, Math.round(12 * scale)); ctx.fill();
+      ctx.fillStyle = '#22d3ee'; ctx.fillRect(bx, by, Math.round(8 * scale), bh);
+      ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(lt, bx + Math.round(24 * scale), by + bh / 2);
+    }
+    if (state.watermarkData && watermarkImgLoaded && watermarkImgObj.naturalWidth > 0) {
+      ctx.save();
+      ctx.globalAlpha = (state.watermarkOpacity || 75) / 100;
+      const wmW = Math.round((state.watermarkSize || 56) * scale * 1.45);
+      const wmH = Math.round(wmW * (watermarkImgObj.naturalHeight / watermarkImgObj.naturalWidth));
+      const m = Math.round(32 * scale);
+      const pos = state.watermarkPos || 'top-right';
+      const wx = pos.endsWith('left') ? m : (W - wmW - m);
+      const wy = pos.startsWith('top') ? m : (H - wmH - m);
+      ctx.drawImage(watermarkImgObj, wx, wy, wmW, wmH);
+      ctx.restore();
+    }
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `termstudio-4k-${state.os}-${state.aspect.replace(':','x')}.png`;
+    a.click();
+    showToast(`Saved 4K PNG Thumbnail (${W}×${H})!`);
   }
 
   /* ==================== EVENT WIRING ==================== */
@@ -7821,12 +8501,14 @@
     $('drawerBackdrop').addEventListener('click', closeDrawers);
     $('timelineBar').addEventListener('click', runPlayback);
 
-    // Aspect Ratio
+    // Aspect Ratio (Auto-Network: 16:9 -> Wi-Fi only, 9:16 -> 5G)
     $('aspectGroup').addEventListener('click', e => {
       const b = e.target.closest('.pill-btn');
       if (!b) return;
       state.aspect = b.dataset.aspect;
       document.querySelectorAll('#aspectGroup .pill-btn').forEach(x => x.classList.toggle('active', x === b));
+      applyAutoNetForAspect(state.aspect);
+      applyVisuals();
       resizeStage();
     });
 
@@ -7845,7 +8527,28 @@
     $('inpTitle').addEventListener('input', e => { state.title = e.target.value; applyVisuals(); });
     $('chkRoot').addEventListener('change', e => { state.root = e.target.checked; runPlayback(); });
     $('inpCustomPrompt').addEventListener('input', e => { state.customPrompt = e.target.value; });
-    $('inpClock').addEventListener('input', e => { state.clock = e.target.value; applyVisuals(); });
+    $('selClockMode').addEventListener('change', e => {
+      state.clockMode = e.target.value;
+      if (state.clockMode === 'live') {
+        state.clock = formatLocalClock(false);
+        showToast('Clock synced to current local time');
+      } else if (state.clockMode === 'auto-sec') {
+        state.clock = formatLocalClock(true);
+        showToast('Clock auto-ticking every second');
+      } else if (state.clockMode === 'auto-step') {
+        showToast('Clock will auto-increase +1 min after each command');
+      }
+      refreshClockDisplays();
+      applyVisuals();
+    });
+    $('inpClock').addEventListener('input', e => {
+      state.clock = e.target.value;
+      if (state.clockMode === 'live') {
+        state.clockMode = 'manual';
+        $('selClockMode').value = 'manual';
+      }
+      applyVisuals();
+    });
     $('inpBattery').addEventListener('input', e => { state.battery = Math.min(100, Math.max(1, Number(e.target.value) || 85)); applyVisuals(); });
     $('inpNet').addEventListener('change', e => { state.net = e.target.value; applyVisuals(); });
     $('inpTabs').addEventListener('input', e => { state.tabs = e.target.value; applyVisuals(); });
@@ -7983,8 +8686,11 @@
         scope,
         enabled: true,
         color: $('vfxColor').value,
-        label: $('vfxLabel').value.trim()
+        label: $('vfxLabel').value.trim(),
+        type2: $('vfxType2') ? $('vfxType2').value : '',
+        callout: $('vfxCallout') ? $('vfxCallout').value.trim() : ''
       });
+      if ($('vfxCallout')) $('vfxCallout').value = '';
       $('vfxMatch').value = '';
       $('vfxLabel').value = '';
       renderVfxList();
@@ -8374,10 +9080,10 @@
 
     // 1-Click Studio Rigs in OS & Device Tab
     const QUICK_RIGS = {
-      mac:     { os: 'macos_zsh', device: 'macbook', aspect: '16:9', net: 'Wi-Fi 7' },
-      win:     { os: 'win_ps',    device: 'win11',   aspect: '16:9', net: 'Ethernet' },
-      kali:    { os: 'kali',      device: 'frameless', aspect: '16:9', net: 'VPN 5G', root: true },
-      iphone:  { os: 'ios_ish',   device: 'iphone',  aspect: '9:16', net: '5G + Wi-Fi' },
+      mac:     { os: 'macos_zsh', device: 'macbook', aspect: '16:9', net: 'Wi-Fi' },
+      win:     { os: 'win_ps',    device: 'win11',   aspect: '16:9', net: 'Wi-Fi' },
+      kali:    { os: 'kali',      device: 'frameless', aspect: '16:9', net: 'Wi-Fi', root: true },
+      iphone:  { os: 'ios_ish',   device: 'iphone',  aspect: '9:16', net: '5G' },
       samsung: { os: 'termux',    device: 'samsung', aspect: '9:16', net: '5G' }
     };
     $('quickRigBar').querySelectorAll('.rig-pill').forEach(btn => {
@@ -8617,6 +9323,10 @@
       state.safeZone = e.target.value;
       applyVisuals();
     });
+    $('chkSafeZoneExport').addEventListener('change', e => {
+      state.safeZoneExport = e.target.checked;
+      showToast(state.safeZoneExport ? 'Safe-Zone Guides will appear in exported video' : 'Safe-Zone Guides set to Preview Only');
+    });
 
     const downloadText = (filename, content, mimeType) => {
       const blob = new Blob([content], { type: mimeType });
@@ -8720,24 +9430,38 @@
     $('btnSaveBrand').addEventListener('click', () => {
       try {
         const kit = {
-          os: state.os, device: state.device, bg: state.bg, fontSize: state.fontSize,
-          user: state.user, host: state.host, customPrompt: state.customPrompt,
+          os: state.os, device: state.device, aspect: state.aspect, bg: state.bg, fontSize: state.fontSize,
+          user: state.user, host: state.host, dir: state.dir, title: state.title, root: state.root,
+          customPrompt: state.customPrompt, tabs: state.tabs,
+          clock: state.clock, clockMode: state.clockMode, battery: state.battery, net: state.net,
           soundProfile: state.soundProfile, ambience: state.ambience,
-          exportQuality: state.exportQuality, broadcastSharp: state.broadcastSharp
+          exportQuality: state.exportQuality, broadcastSharp: state.broadcastSharp,
+          safeZone: state.safeZone, safeZoneExport: state.safeZoneExport,
+          introFx: state.introFx, outroFx: state.outroFx, winFxDur: state.winFxDur,
+          outroHold: state.outroHold, winFxSfx: state.winFxSfx, motionMode: state.motionMode,
+          vfxGlow: state.vfxGlow, vfxSpeed: state.vfxSpeed, stageBursts: state.stageBursts,
+          autoIps: state.autoIps, autoUrls: state.autoUrls, autoHttp: state.autoHttp,
+          autoCves: state.autoCves, autoPaths: state.autoPaths,
+          hookText: state.hookText, lowerThird: state.lowerThird,
+          watermarkData: state.watermarkData, watermarkPos: state.watermarkPos,
+          watermarkOpacity: state.watermarkOpacity, watermarkSize: state.watermarkSize
         };
         localStorage.setItem('termstudio_brand_kit_v1', JSON.stringify(kit));
-        showToast('Channel Brand Kit saved!');
+        showToast('Channel Brand Kit saved (with Directory & Window Title)!');
       } catch (_) { showToast('Browser storage blocked in sandbox mode.'); }
     });
     $('btnLoadBrand').addEventListener('click', () => {
       try {
         const raw = localStorage.getItem('termstudio_brand_kit_v1');
         if (!raw) { showToast('No saved Brand Kit yet.'); return; }
-        Object.assign(state, JSON.parse(raw));
+        const kit = JSON.parse(raw);
+        Object.assign(state, kit);
+        if (state.clockMode === 'live') state.clock = formatLocalClock(false);
         syncControlsFromState();
+        resizeStage();
         applyVisuals();
         runPlayback();
-        showToast('Loaded your Channel Brand Kit!');
+        showToast('Loaded Channel Brand Kit (Directory & Window Title restored)!');
       } catch (_) { showToast('Could not read saved Brand Kit.'); }
     });
 
@@ -8963,10 +9687,354 @@
     });
   }
 
+  /* ==================== SESSION HISTORY (UNDO / REDO) & AUTO-SAVE ==================== */
+  const LAST_SESSION_KEY = 'termstudio_last_session_v1';
+  const MAX_HISTORY = 100;
+  let historyStack = [];
+  let historyIdx = -1;
+  let isRestoringHistory = false;
+  let snapshotTimer = null;
+
+  function updateHistoryButtons() {
+    const u = $('btnUndo');
+    const r = $('btnRedo');
+    if (u) {
+      u.disabled = historyIdx <= 0;
+      u.title = historyIdx > 0 ? `Undo (Ctrl+Z) · ${historyIdx} step${historyIdx === 1 ? '' : 's'}` : 'Undo (Ctrl+Z)';
+    }
+    if (r) {
+      const rem = Math.max(0, historyStack.length - 1 - historyIdx);
+      r.disabled = rem <= 0;
+      r.title = rem > 0 ? `Redo (Ctrl+Y / Ctrl+Shift+Z) · ${rem} step${rem === 1 ? '' : 's'}` : 'Redo (Ctrl+Y / Ctrl+Shift+Z)';
+    }
+  }
+
+  function saveLastSession() {
+    try {
+      const payload = { savedAt: Date.now(), state };
+      localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(payload));
+      const badge = $('sessionSaveStatus');
+      if (badge) {
+        const t = formatLocalClock(true);
+        badge.textContent = `● Session saved ${t}`;
+        badge.style.color = 'var(--green)';
+      }
+    } catch (_) {
+      const badge = $('sessionSaveStatus');
+      if (badge) {
+        badge.textContent = '○ Session memory only (storage blocked)';
+        badge.style.color = 'var(--text-dim)';
+      }
+    }
+  }
+
+  function commitSnapshot(force = false) {
+    if (isRestoringHistory) return;
+    let snap = '';
+    try { snap = JSON.stringify(state); } catch (_) { return; }
+    if (!force && historyIdx >= 0 && historyStack[historyIdx] === snap) {
+      saveLastSession();
+      return;
+    }
+    if (historyIdx < historyStack.length - 1) {
+      historyStack = historyStack.slice(0, historyIdx + 1);
+    }
+    historyStack.push(snap);
+    if (historyStack.length > MAX_HISTORY) {
+      historyStack.shift();
+    }
+    historyIdx = historyStack.length - 1;
+    updateHistoryButtons();
+    saveLastSession();
+  }
+
+  function scheduleSnapshot(delay = 220) {
+    if (isRestoringHistory) return;
+    clearTimeout(snapshotTimer);
+    snapshotTimer = setTimeout(() => commitSnapshot(false), delay);
+  }
+
+  function restoreHistoryAt(idx) {
+    if (idx < 0 || idx >= historyStack.length) return;
+    isRestoringHistory = true;
+    clearTimeout(snapshotTimer);
+    try {
+      const parsed = JSON.parse(historyStack[idx]);
+      Object.assign(state, parsed);
+      if (state.clockMode === 'live') state.clock = formatLocalClock(false);
+      syncControlsFromState();
+      resizeStage();
+      applyVisuals();
+      renderScriptList();
+      renderVfxList();
+      historyIdx = idx;
+      updateHistoryButtons();
+      saveLastSession();
+      playToken++;
+      isPlaying = false;
+      stopAmbience();
+      if (state.blocks && state.blocks.length) {
+        runPlayback();
+      } else {
+        clearTerminals();
+      }
+    } catch (_) {}
+    setTimeout(() => { isRestoringHistory = false; }, 80);
+  }
+
+  function undoSession() {
+    if (historyIdx <= 0) {
+      showToast('Nothing to undo');
+      return;
+    }
+    restoreHistoryAt(historyIdx - 1);
+    showToast(`Undone (${historyIdx}/${historyStack.length - 1})`);
+  }
+
+  function redoSession() {
+    if (historyIdx >= historyStack.length - 1) {
+      showToast('Nothing to redo');
+      return;
+    }
+    restoreHistoryAt(historyIdx + 1);
+    showToast(`Redone (${historyIdx}/${historyStack.length - 1})`);
+  }
+
+  function restoreLastSessionOnBoot() {
+    try {
+      const raw = localStorage.getItem(LAST_SESSION_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      const saved = parsed && parsed.state ? parsed.state : parsed;
+      if (!saved || typeof saved !== 'object' || !Array.isArray(saved.blocks)) return false;
+      Object.assign(state, saved);
+      if (state.clockMode === 'live') state.clock = formatLocalClock(false);
+      syncControlsFromState();
+      resizeStage();
+      applyVisuals();
+      renderScriptList();
+      renderVfxList();
+      commitSnapshot(true);
+      runPlayback();
+      showToast('Restored your last session!');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function bindSessionHistoryEvents() {
+    const btnUndo = $('btnUndo');
+    const btnRedo = $('btnRedo');
+    if (btnUndo) btnUndo.addEventListener('click', undoSession);
+    if (btnRedo) btnRedo.addEventListener('click', redoSession);
+
+    const btnReset = $('btnResetSession');
+    if (btnReset) {
+      btnReset.addEventListener('click', () => {
+        try { localStorage.removeItem(LAST_SESSION_KEY); } catch (_) {}
+        loadTemplate('kali_recon');
+        historyStack = [];
+        historyIdx = -1;
+        commitSnapshot(true);
+        showToast('Session reset to default template.');
+      });
+    }
+
+    // Track whether the user actively typed inside a text field since focusing it
+    let activeTextDirty = false;
+    document.addEventListener('focusin', () => { activeTextDirty = false; });
+    document.addEventListener('input', e => {
+      const t = e.target;
+      if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['range', 'checkbox', 'radio', 'color'].includes(t.type)) || t.isContentEditable)) {
+        activeTextDirty = true;
+      }
+      scheduleSnapshot(320);
+    }, true);
+
+    document.addEventListener('change', () => scheduleSnapshot(40), true);
+    document.addEventListener('click', e => {
+      if (e.target && e.target.closest && e.target.closest('#btnUndo, #btnRedo')) return;
+      scheduleSnapshot(90);
+    }, false);
+
+    // Whole-session Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Ctrl+Shift+Z / Cmd+Shift+Z (Redo)
+    document.addEventListener('keydown', e => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const k = (e.key || '').toLowerCase();
+      const isUndo = (k === 'z' && !e.shiftKey);
+      const isRedo = (k === 'y' && !e.shiftKey) || (k === 'z' && e.shiftKey);
+      if (!isUndo && !isRedo) return;
+
+      const t = e.target;
+      const isTextField = t && (
+        t.tagName === 'TEXTAREA' ||
+        (t.tagName === 'INPUT' && !['range', 'checkbox', 'radio', 'color', 'button', 'submit'].includes(t.type)) ||
+        t.isContentEditable
+      );
+      // If actively typing inside a text field with uncommitted text edits, let native field undo work first;
+      // otherwise run whole-session Undo/Redo across the entire studio!
+      if (isTextField && activeTextDirty) return;
+
+      e.preventDefault();
+      if (isUndo) undoSession();
+      else redoSession();
+    });
+
+    // VFX Engine Tuning, Smart Auto-Detectors, Broadcast Overlays, Watermark, 4K PNG & Ctrl+K Command Palette
+    if ($('rngVfxGlow')) $('rngVfxGlow').addEventListener('input', e => {
+      state.vfxGlow = Number(e.target.value);
+      $('valVfxGlow').textContent = state.vfxGlow + '%';
+      applyVisuals();
+    });
+    if ($('rngVfxSpeed')) $('rngVfxSpeed').addEventListener('input', e => {
+      state.vfxSpeed = Number(e.target.value);
+      $('valVfxSpeed').textContent = state.vfxSpeed.toFixed(1) + 'x';
+      applyVisuals();
+    });
+    if ($('chkStageBursts')) $('chkStageBursts').addEventListener('change', e => {
+      state.stageBursts = e.target.checked;
+      if (state.stageBursts) triggerStageBurst('cyber');
+    });
+    if ($('autoDetectorBar')) $('autoDetectorBar').addEventListener('click', e => {
+      const p = e.target.closest('.detector-pill');
+      if (!p) return;
+      const key = p.dataset.det;
+      state[key] = !state[key];
+      p.classList.toggle('active', state[key]);
+      runPlayback();
+      showToast(`${p.textContent} Auto-Detector: ${state[key] ? 'ON' : 'OFF'}`);
+    });
+    if ($('inpHookText')) $('inpHookText').addEventListener('input', e => { state.hookText = e.target.value; applyVisuals(); });
+    if ($('inpLowerThird')) $('inpLowerThird').addEventListener('input', e => { state.lowerThird = e.target.value; applyVisuals(); });
+    if ($('selWatermarkPos')) $('selWatermarkPos').addEventListener('change', e => { state.watermarkPos = e.target.value; applyVisuals(); });
+    if ($('rngWmOpacity')) $('rngWmOpacity').addEventListener('input', e => {
+      state.watermarkOpacity = Number(e.target.value);
+      $('valWmOpacity').textContent = state.watermarkOpacity + '%';
+      applyVisuals();
+    });
+    if ($('rngWmSize')) $('rngWmSize').addEventListener('input', e => {
+      state.watermarkSize = Number(e.target.value);
+      $('valWmSize').textContent = state.watermarkSize + 'px';
+      applyVisuals();
+    });
+    if ($('inpWatermarkFile')) $('inpWatermarkFile').addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        state.watermarkData = String(rd.result || '');
+        watermarkImgObj.src = state.watermarkData;
+        applyVisuals();
+        scheduleSnapshot(50);
+        showToast('Channel Watermark applied!');
+      };
+      rd.readAsDataURL(f);
+    });
+    if ($('btnClearWatermark')) $('btnClearWatermark').addEventListener('click', () => {
+      state.watermarkData = '';
+      if ($('inpWatermarkFile')) $('inpWatermarkFile').value = '';
+      applyVisuals();
+      showToast('Watermark removed.');
+    });
+    if ($('btnSnapPng')) $('btnSnapPng').addEventListener('click', snapPngThumbnail);
+
+    // Ctrl+K Quick Command Palette
+    const PALETTE_ACTIONS = [
+      { label: '▶ Play / Replay Terminal Animation', kbd: 'Play', run: () => runPlayback() },
+      { label: '● Export 60fps Video (MP4 / WebM)', kbd: 'Export', run: () => $('btnRecord')?.click() },
+      { label: '📷 Snap 4K PNG Thumbnail', kbd: 'PNG', run: () => snapPngThumbnail() },
+      { label: '↶ Undo Last Action', kbd: 'Ctrl+Z', run: () => undoSession() },
+      { label: '↷ Redo Action', kbd: 'Ctrl+Y', run: () => redoSession() },
+      { label: '🖥️ Switch Aspect to 16:9 YouTube (Auto Wi-Fi)', kbd: '16:9', run: () => document.querySelector('#aspectGroup [data-aspect="16:9"]')?.click() },
+      { label: '📱 Switch Aspect to 9:16 Shorts/Reels (Auto 5G)', kbd: '9:16', run: () => document.querySelector('#aspectGroup [data-aspect="9:16"]')?.click() },
+      { label: '⬜ Switch Aspect to 1:1 Square', kbd: '1:1', run: () => document.querySelector('#aspectGroup [data-aspect="1:1"]')?.click() },
+      { label: '🎞️ Open 109 Examples Gallery', kbd: 'Gallery', run: () => $('btnExamplesView')?.click() },
+      { label: '⚡ Toggle Auto-IPs VFX Detector', kbd: 'VFX', run: () => document.querySelector('[data-det="autoIps"]')?.click() },
+      { label: '🌐 Toggle Auto-URLs VFX Detector', kbd: 'VFX', run: () => document.querySelector('[data-det="autoUrls"]')?.click() },
+      { label: '🚦 Toggle Auto-HTTP Status Codes Detector', kbd: 'VFX', run: () => document.querySelector('[data-det="autoHttp"]')?.click() },
+      { label: '☣ Toggle Auto-CVE Security Detector', kbd: 'VFX', run: () => document.querySelector('[data-det="autoCves"]')?.click() },
+      { label: '📂 Toggle Auto-Paths Detector', kbd: 'VFX', run: () => document.querySelector('[data-det="autoPaths"]')?.click() },
+      { label: '🛡️ Toggle 9:16 Shorts Safe-Zone Guides', kbd: 'NLE', run: () => { state.safeZone = state.safeZone === 'shorts' ? 'off' : 'shorts'; syncControlsFromState(); applyVisuals(); } },
+      { label: '💾 Save Channel Brand Kit', kbd: 'Kit', run: () => $('btnSaveBrand')?.click() },
+      { label: '📥 Load Channel Brand Kit', kbd: 'Kit', run: () => $('btnLoadBrand')?.click() },
+      { label: '🎥 Enter Clean Stage Mode (OBS / 4K)', kbd: 'Stage', run: () => $('btnStageMode')?.click() },
+      { label: '🔄 Reset Session to Default Template', kbd: 'Reset', run: () => $('btnResetSession')?.click() }
+    ];
+    let palIdx = 0;
+    let palFiltered = PALETTE_ACTIONS.slice();
+    const renderPalette = () => {
+      const list = $('cmdPaletteList');
+      if (!list) return;
+      list.innerHTML = '';
+      palFiltered.forEach((act, i) => {
+        const el = document.createElement('div');
+        el.className = 'cmd-palette-item' + (i === palIdx ? ' selected' : '');
+        el.innerHTML = `<span>${esc(act.label)}</span><span class="cmd-palette-kbd">${esc(act.kbd)}</span>`;
+        el.addEventListener('click', () => { closePalette(); act.run(); });
+        list.appendChild(el);
+      });
+    };
+    const openPalette = () => {
+      const bd = $('cmdPaletteBackdrop');
+      const inp = $('cmdPaletteInput');
+      if (!bd || !inp) return;
+      bd.classList.add('open');
+      inp.value = '';
+      palFiltered = PALETTE_ACTIONS.slice();
+      palIdx = 0;
+      renderPalette();
+      setTimeout(() => inp.focus(), 20);
+    };
+    const closePalette = () => { $('cmdPaletteBackdrop')?.classList.remove('open'); };
+    if ($('btnCmdPalette')) $('btnCmdPalette').addEventListener('click', openPalette);
+    if ($('cmdPaletteBackdrop')) $('cmdPaletteBackdrop').addEventListener('click', e => {
+      if (e.target === $('cmdPaletteBackdrop')) closePalette();
+    });
+    if ($('cmdPaletteInput')) {
+      $('cmdPaletteInput').addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        palFiltered = PALETTE_ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.kbd.toLowerCase().includes(q));
+        palIdx = 0;
+        renderPalette();
+      });
+      $('cmdPaletteInput').addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = Math.min(palFiltered.length - 1, palIdx + 1); renderPalette(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = Math.max(0, palIdx - 1); renderPalette(); }
+        else if (e.key === 'Enter' && palFiltered[palIdx]) { e.preventDefault(); const a = palFiltered[palIdx]; closePalette(); a.run(); }
+        else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'k') {
+        e.preventDefault();
+        if ($('cmdPaletteBackdrop')?.classList.contains('open')) closePalette();
+        else openPalette();
+      }
+    });
+
+    window.addEventListener('beforeunload', saveLastSession);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) saveLastSession();
+    });
+  }
+
   /* ==================== INIT ==================== */
   bindEvents();
-  loadTemplate('kali_recon');
+  bindSessionHistoryEvents();
+  startClockTicker();
+  if (!restoreLastSessionOnBoot()) {
+    loadTemplate('kali_recon');
+    commitSnapshot(true);
+  }
 })();
 </script>
+<!-- CTRL+K QUICK COMMAND PALETTE -->
+<div class="cmd-palette-backdrop" id="cmdPaletteBackdrop">
+  <div class="cmd-palette-box">
+    <input type="text" class="cmd-palette-input" id="cmdPaletteInput" placeholder="Type a command... (e.g. 9:16, Export MP4, 4K PNG, Auto-IPs, Kali, Undo)">
+    <div class="cmd-palette-list" id="cmdPaletteList"></div>
+  </div>
+</div>
 </body>
 </html>
